@@ -9,7 +9,7 @@ async function answer(p){/* science 答题本领 widgets have no #opt0 at first 
  await p.click('#opt0');}
 async function tap(p,s){if(await p.$(s)&&await p.isVisible(s))return p.click(s);if(await p.$(s)&&s==='#tLife')return p.$eval(s,b=>b.click());const m={'#tWp':'wp','#tCalc':'calc','#tP4':'p4'}[s];return p.evaluate(m=>__isl.startRound(m),m);}
 async function round(p,tile){await tap(p,tile);let n=0;while(await p.isVisible('#vQuiz')&&n<14){n++;await answer(p);await p.click('#bNext');}await p.click('#bHome');return n;}
-async function link(p,code){await p.click('#bStats');await p.click('#bParent');await p.waitForTimeout(200);if(!(await p.isVisible('#syncIn'))){out.push('  (already linked in this container)');return (await p.innerText('#syncCard')).replace(/\n+/g,' | ');}await p.fill('#syncIn',code);await p.click('[data-sync="go"]');await p.waitForTimeout(600);return (await p.innerText('#syncCard')).replace(/\n+/g,' | ');}
+async function link(p,code){await p.$eval('#bStats',e=>e.click());await p.click('#bParent');await p.waitForTimeout(200);if(!(await p.isVisible('#syncIn'))){out.push('  (already linked in this container)');return (await p.innerText('#syncCard')).replace(/\n+/g,' | ');}await p.fill('#syncIn',code);await p.click('[data-sync="go"]');await p.waitForTimeout(600);return (await p.innerText('#syncCard')).replace(/\n+/g,' | ');}
 (async()=>{const b=await chromium.launch();
  // mom's phone: generate a code
  const [cm,mom]=await newCtx(b,'iPhone 13');await mom.goto(H+'/#practice');await mom.waitForTimeout(400);
@@ -21,7 +21,7 @@ async function link(p,code){await p.click('#bStats');await p.click('#bParent');a
  // kid's iPad, english: practise first, then link
  const [ck,kid]=await newCtx(b,'iPad (gen 7)');await kid.goto(H+'/english/');await kid.waitForTimeout(300);
  const n1=await round(kid,'#tGram');
- await kid.click('#bStats');await kid.click('#bParent');ok(await kid.isVisible('#syncCard'),'iPad 家长看 shows sync card');
+ await kid.$eval('#bStats',e=>e.click());await kid.click('#bParent');ok(await kid.isVisible('#syncCard'),'iPad 家长看 shows sync card');
  await kid.screenshot({path:D+'/sync-kid-unlinked.png'});
  await kid.fill('#syncIn','abc');await kid.click('[data-sync="go"]');ok(/8 位/.test(await kid.innerText('#syncMsg')),'short code rejected');
  await kid.fill('#syncIn',code.toLowerCase());await kid.click('[data-sync="go"]');await kid.waitForTimeout(800);
@@ -60,7 +60,7 @@ async function link(p,code){await p.click('#bStats');await p.click('#bParent');a
  d=await dump();const after=d.sync[c].english.n;ok(after===n1+n4,'cloud english n='+after);
  await kid2.click('#bStatsBack');await kid2.click('#bMeBack');await kid2.click('#tGram');await kid2.click('#opt0');await kid2.click('#bNext');await kid2.click('#bQuit');await kid2.waitForTimeout(2200);
  d=await dump();ok(d.sync[c].english.n===after,'stale copy did not overwrite (cloud n='+d.sync[c].english.n+')');
- await kid2.click('#bStats');await kid2.click('#bParent');ok(/记录比这里多/.test(await kid2.innerText('#syncCard')),'stale copy says so');
+ await kid2.$eval('#bStats',e=>e.click());await kid2.click('#bParent');ok(/记录比这里多/.test(await kid2.innerText('#syncCard')),'stale copy says so');
  // phone without a code opening remote view
  const [cx,px]=await newCtx(b,'iPhone 13');await px.goto(H+'/english/?remote=1');await px.waitForTimeout(500);ok(/还没连上/.test(await px.innerText('#syncCard')),'remote without code explains');
  // aunt's phone enters the same code
@@ -70,7 +70,7 @@ async function link(p,code){await p.click('#bStats');await p.click('#bParent');a
  // change code flow
  await aunt.click('#syncBox details.inl summary');await aunt.click('[data-s="ask"]');ok(/重新输入新码/.test(await aunt.innerText('#syncBox')),'change code asks first');await aunt.click('[data-s="keep"]');ok(!(await aunt.isVisible('[data-s="reset"]')),'keep code');
  await fetch('http://localhost:8766/__deny');
- const [cd,kd]=await newCtx(b,'iPad (gen 7)');await kd.goto(H+'/science/');await kd.waitForTimeout(300);await kd.click('#bStats');await kd.click('#bParent');await kd.fill('#syncIn',code);await kd.click('[data-sync="go"]');await kd.waitForTimeout(600);
+ const [cd,kd]=await newCtx(b,'iPad (gen 7)');await kd.goto(H+'/science/');await kd.waitForTimeout(300);await kd.$eval('#bStats',e=>e.click());await kd.click('#bParent');await kd.fill('#syncIn',code);await kd.click('[data-sync="go"]');await kd.waitForTimeout(600);
  ok(/规则/.test(await kd.innerText('#syncMsg')),'iPad explains rules problem: '+await kd.innerText('#syncMsg'));
  await aunt.reload();await aunt.waitForTimeout(700);ok(/规则/.test(await aunt.innerText('#syncBox')),'handbook explains rules problem');
  await fetch('http://localhost:8766/__deny');

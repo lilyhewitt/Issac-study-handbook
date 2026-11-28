@@ -113,3 +113,9 @@ body{background:
 .rt-home-ic{width:3.6rem;height:3rem;flex:none}
 .rt-home-next{color:var(--ink-2);font-weight:700;line-height:1.4}
 .rt-home-next b{color:var(--ink)}
+
+/* v4.75 simpler home: tickets folded into one railway tap, try-again buttons and progress link folded into tiles */
+.en-v2 #railCard .rail-tix,.en-v2 #vHome #bRedo,.en-v2 #vHome #bWeek,.en-v2 #vHome #bStats{display:none!important}
+.en-one{cursor:pointer}.en-rail-sub{display:block;font:600 .78rem var(--f-body,system-ui);color:var(--ink-2);grid-column:1 / -1}
+.en-v2 .tiles6{display:grid}.en-v2 #rtHome{order:9}
+.en-board{cursor:pointer}.en-board-go{grid-column:1 / -1;order:9;font:700 .8rem var(--f-body,system-ui);color:var(--ink-2);margin-top:.25rem}

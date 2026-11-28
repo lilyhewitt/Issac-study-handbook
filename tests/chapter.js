@@ -10,7 +10,7 @@ const chOn=p=>p.$eval('.chpick [aria-pressed="true"]',e=>e.textContent).catch(()
  await mom.click('[data-s="new"]');await mom.waitForTimeout(400);const code=(await mom.innerText('#syncBox summary')).replace(/[^A-Z0-9]/g,'').slice(-8);
  ok(!(await mom.isVisible('.chpick button')),'no chapter buttons before the iPad has sent math records: '+(await mom.innerText('.chpick').catch(()=>'')).replace(/\n/g,' '));
  const pad=await newCtx(b,'iPad (gen 7)');await pad.goto(H+'/math/');await pad.waitForTimeout(300);
- await pad.click('#bStats');await pad.click('#bParent');await pad.waitForTimeout(200);await pad.fill('#syncIn',code);await pad.click('[data-sync="go"]');await pad.waitForTimeout(700);
+ await pad.$eval('#bStats',e=>e.click());await pad.click('#bParent');await pad.waitForTimeout(200);await pad.fill('#syncIn',code);await pad.click('[data-sync="go"]');await pad.waitForTimeout(700);
  await pad.click('#bStatsBack');if(await pad.isVisible('#bMeBack'))await pad.click('#bMeBack');await round(pad,'#tWp');await pad.waitForTimeout(2000);
  let d=await dump();ok(!!(d.sync&&d.sync[code]&&d.sync[code].math&&d.sync[code].math.v),'iPad sent math records');
  await mom.reload();await mom.waitForTimeout(500);ok(await mom.isVisible('.chpick'),'handbook shows the chapter picker');out.push('   selected: '+await chOn(mom));
@@ -32,7 +32,7 @@ const chOn=p=>p.$eval('.chpick [aria-pressed="true"]',e=>e.textContent).catch(()
  await mom.reload();await mom.waitForTimeout(500);out.push('   status after iPad used it: '+(await mom.innerText('.chpick [role="status"]')));
  ok(/现在用这几章/.test(await mom.innerText('.chpick [role="status"]')),'handbook says the iPad is using it');
  /* a later choice on the iPad itself wins over the older handbook one */
- await pad.click('#bStats');await pad.click('#bParent');await pad.waitForTimeout(200);await pad.click('#chCard [data-ch="0"]');await pad.click('#chCard [data-ch="5"]');
+ await pad.$eval('#bStats',e=>e.click());await pad.click('#bParent');await pad.waitForTimeout(200);await pad.click('#chCard [data-ch="0"]');await pad.click('#chCard [data-ch="5"]');
  ok((await pad.$$('#chCard .ch-b.on')).length===1,'on the iPad, 全部 clears the choice and a tap picks one');await pad.click('#bStatsBack');if(await pad.isVisible('#bMeBack'))await pad.click('#bMeBack');
  await round(pad,'#tWp');await pad.waitForTimeout(2000);await pad.reload();await pad.waitForTimeout(900);
  ok((await pad.innerText('#tP4')).includes('第 5 章'),'choice made on the iPad stays after reopening');

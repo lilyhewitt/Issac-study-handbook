@@ -15,7 +15,7 @@ const S=()=>p.evaluate(K=>JSON.parse(localStorage.getItem(K)),KEY);
 ok((await p.textContent('#rtHomeNext')).includes('第 1 篇'),dev+': the home strip shows the next passage');
 await p.click('#tRT');ok(await p.isVisible('#vRT')&&(await p.textContent('#rtText')).includes('Darren'),dev+': the home strip opens it');
 await p.click('#rtBack');ok(await p.isVisible('#vHome'),dev+': Back from it returns home');
-await p.click('#bStats');await p.click('#bParent');await p.waitForTimeout(300);
+await p.$eval('#bStats',e=>e.click());await p.click('#bParent');await p.waitForTimeout(300);
 ok(await p.evaluate(()=>document.querySelector('#rtStat').parentElement.querySelector('.stcard').id==='rtStat'),dev+': 大人陪读 is the first card on the parent page');
 ok(await p.isVisible('#stRT')&&await p.isVisible('#stORF'),dev+': the parent page has 一起读 and 一分钟朗读');
 // read together

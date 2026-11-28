@@ -16,4 +16,14 @@ function spGauge(){const b=document.querySelector('#vHome .board');if(!b)return;
 function spRail(){if($('railW'))$('railW').textContent=mapNextName('w');
   if($('railP')){if(TR.p)$('railP').textContent=mapNextName('p');else $('tPP').hidden=true;}}
 HOOK.home.push(spGauge,spRail);
-$('tRail').addEventListener('click',()=>mapOpen('w'));
+/* v4.75: one tap on the whole railway card goes to today's stop: word cards first, then phrases once today's new words are done. */
+function railGo(){const t=tkDay();mapOpen(t.wnew&&TR.p?'p':'w');}
+{const rc=$('railCard');rc.classList.add('en-one');rc.setAttribute('role','button');rc.setAttribute('tabindex','0');
+  rc.addEventListener('click',e=>{if(e.target.closest('.rail-t'))return;railGo();});rc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();railGo();}});
+  $('railCard').insertAdjacentHTML('beforeend','<span class="en-rail-sub">一点就出发：今天先单词卡，做完接介词词组</span>');}
+/* Try again also runs this week's top-10 missed questions; the star board opens My progress. */
+HOOK.tile.redo=()=>startRound(weekTop().length?'week':'redo');
+{const bd=document.querySelector('#vHome .board');if(bd){bd.classList.add('en-board');bd.setAttribute('role','button');bd.setAttribute('tabindex','0');
+  bd.insertAdjacentHTML('beforeend','<span class="en-board-go">⭐ 点这里看我的进步 →</span>');
+  bd.addEventListener('click',()=>$('bStats').click());bd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('bStats').click();}});}}
+HOOK.home.push(()=>{const n=S.misses.length,w=weekTop().length,el=$('redoNote');if(el)el.textContent=w?'本周常错 '+w+' 题':(n?n+' 题':'');document.body.classList.add('en-v2');});

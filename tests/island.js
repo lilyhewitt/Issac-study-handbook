@@ -73,7 +73,7 @@ ok(await p.evaluate(()=>{const n=__isl.road()[__isl.cur()];return QB.ISLAND[n.i]
 /* home: island review task, trophy shelf */
 await p.click('#islBack');await p.waitForTimeout(300);
 await p.evaluate(()=>{});await p.reload();await p.waitForTimeout(400);
-await p.click('#bStats');await p.waitForTimeout(300);ok(await p.$$eval('#islShelf .isl-cup',x=>x.length)>=10,'trophy shelf in 我的进步');
+await p.$eval('#bStats',e=>e.click());await p.waitForTimeout(300);ok(await p.$$eval('#islShelf .isl-cup',x=>x.length)>=10,'trophy shelf in 我的进步');
 await p.click('#bMeBack');await p.waitForTimeout(200);
 await p.evaluate(k=>{const S=JSON.parse(localStorage.getItem(k));S.isl.miss=['3:1','4:2'];S.misses=[];localStorage.setItem(k,JSON.stringify(S));},KEY);await p.reload();await p.waitForTimeout(400);
 ok((await p.innerText('#redoNote')).includes('2'),'错题重练 counts island mistakes');await p.click('#tRedo');await p.waitForTimeout(300);
