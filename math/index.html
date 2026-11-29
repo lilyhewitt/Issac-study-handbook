@@ -617,6 +617,11 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .isl-free{background:#A796FF;box-shadow:0 5px 0 #7F6CE0;border-radius:1.5rem;border:3px solid rgba(255,255,255,.55)}
 @media (min-width:700px){.isl-wrap{display:flex!important;flex-direction:column!important}.isl-side{position:static!important;flex-direction:row!important;align-items:flex-start!important}.isl-side>*{flex:1}.isl-map{width:100%!important;max-width:none!important}.isl-map svg{max-width:none!important}}
 .isl-n.lock{opacity:.85!important}.isl-n.lock g[style]{filter:grayscale(.25) opacity(.8)!important}
+
+/* v4.76 simpler home */
+.mt-v2 #vHome #tMe,.mt-v2 #vHome #bStats,.mt-v2 #vHome #bRedo,.mt-v2 #vHome #bWeek{display:none!important}
+.mt-v2 .tiles6.mt #tP4{grid-column:1 / -1;min-height:0}
+.mt-board{cursor:pointer}.mt-board-go{grid-column:1 / -1;order:99;font-weight:700;font-size:.85rem;color:var(--ink-2,#3a6);margin-top:.25rem}
 </style>
 <style>
 /* maths palette (v4.61): 薄荷泡泡 mint, one light look day and night. Violet = word problems / bar models, mint = calculation, pink = P4 preview.
@@ -2507,6 +2512,13 @@ window.__isl={IP:()=>IP,ICP:()=>ICP,road:islRoad,cur:islCur,startRound,S:()=>S};
 HOOK.home.push(()=>{const m=islSt().miss.length,n=S.misses.length+m;const el=$('redoNote');if(el)el.textContent=n?n+' 题':'';const t=$('tRedo');if(t)t.classList.toggle('empty',!n);});
 /* turning the iPad or phone: redraw the map for the new width */
 {let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(!$('vIsl').hidden)islDraw();},250);});}
+
+/* v4.76 simpler home: the star board opens My progress (the My stars tile and progress link are gone); Try again also runs this week's top-10 misses. */
+{const f=HOOK.tile.redo;HOOK.tile.redo=()=>{if(weekTop().length)return startRound('week');f();};}
+{const bd=document.querySelector('#vHome .board');if(bd){bd.classList.add('mt-board');bd.setAttribute('role','button');bd.setAttribute('tabindex','0');
+  bd.insertAdjacentHTML('beforeend','<span class="mt-board-go">⭐ 点这里看我的进步和奖杯 →</span>');
+  bd.addEventListener('click',()=>$('bStats').click());bd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('bStats').click();}});}}
+HOOK.home.push(()=>{document.body.classList.add('mt-v2');const w=weekTop().length,el=$('redoNote');if(w&&el)el.textContent='本周常错 '+w+' 题';});
 
 /* ---------- 线段图 tile, part 2: the 9 kinds of picture that are drawn for him (看图标数: put the numbers and the ? on it, then use it),
    and the picture book (图鉴) of all 17 kinds, every one can be opened; ⭐ 推荐 opens the kind done right the fewest times. ---------- */

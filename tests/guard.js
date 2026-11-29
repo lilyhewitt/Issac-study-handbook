@@ -30,9 +30,9 @@ for(const app of ['english','math']){
   await p.evaluate(K=>{const S=JSON.parse(localStorage.getItem(K));localStorage.setItem(K,JSON.stringify(S));},K);
   await p.goto('http://localhost:8767/'+app+'/');await p.waitForTimeout(500);
   const mN=s.misses.length;
-  if(app==='english'){ok((await p.innerText('#redoNote')).includes('本周常错'),'english: try-again tile shows 本周常错 ('+mN+' misses)');}
+  if(app!=='science'){ok((await p.innerText('#redoNote')).includes('本周常错'),app+': try-again tile shows 本周常错 ('+mN+' misses)');}
   else ok(mN>=3?await p.isVisible('#bWeek'):!(await p.isVisible('#bWeek')),app+': home shows 这周错得最多 when there are 3+ ('+mN+' misses)');
-  if(mN>=3){await p.click(app==='english'?'#tRedo':'#bWeek');await p.waitForTimeout(300);const n=await p.evaluate(()=>__round().qs.length);ok(n>=3&&n<=10,app+': it starts a round of this week\'s misses ('+n+')');}
+  if(mN>=3){await p.click(app!=='science'?'#tRedo':'#bWeek');await p.waitForTimeout(300);const n=await p.evaluate(()=>__round().qs.length);ok(n>=3&&n<=10,app+': it starts a round of this week\'s misses ('+n+')');}
   await ctx.close();}
 // automated runs without the test flag are not interrupted
 {const p=await b.newPage();await p.goto('http://localhost:8767/english/');await p.waitForTimeout(400);await p.click('.tile[data-mode="gram"]');

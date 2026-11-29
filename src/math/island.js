@@ -279,3 +279,10 @@ window.__isl={IP:()=>IP,ICP:()=>ICP,road:islRoad,cur:islCur,startRound,S:()=>S};
 HOOK.home.push(()=>{const m=islSt().miss.length,n=S.misses.length+m;const el=$('redoNote');if(el)el.textContent=n?n+' 题':'';const t=$('tRedo');if(t)t.classList.toggle('empty',!n);});
 /* turning the iPad or phone: redraw the map for the new width */
 {let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(!$('vIsl').hidden)islDraw();},250);});}
+
+/* v4.76 simpler home: the star board opens My progress (the My stars tile and progress link are gone); Try again also runs this week's top-10 misses. */
+{const f=HOOK.tile.redo;HOOK.tile.redo=()=>{if(weekTop().length)return startRound('week');f();};}
+{const bd=document.querySelector('#vHome .board');if(bd){bd.classList.add('mt-board');bd.setAttribute('role','button');bd.setAttribute('tabindex','0');
+  bd.insertAdjacentHTML('beforeend','<span class="mt-board-go">⭐ 点这里看我的进步和奖杯 →</span>');
+  bd.addEventListener('click',()=>$('bStats').click());bd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('bStats').click();}});}}
+HOOK.home.push(()=>{document.body.classList.add('mt-v2');const w=weekTop().length,el=$('redoNote');if(w&&el)el.textContent='本周常错 '+w+' 题';});
