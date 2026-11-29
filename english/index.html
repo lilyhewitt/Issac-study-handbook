@@ -697,7 +697,8 @@ body{background:
 
 /* v4.75 simpler home: tickets folded into one railway tap, try-again buttons and progress link folded into tiles */
 .en-v2 #railCard .rail-tix,.en-v2 #vHome #bRedo,.en-v2 #vHome #bWeek,.en-v2 #vHome #bStats{display:none!important}
-.en-one{cursor:pointer}.en-rail-sub{display:block;font:600 .78rem var(--f-body,system-ui);color:var(--ink-2);grid-column:1 / -1}
+.en-one{cursor:pointer}.en-rail-sub{display:block;font:600 .85rem var(--f-body,system-ui);color:var(--ink-2)}
+.en-v2 #railCard .rail-txt{min-width:10rem}
 .en-v2 .tiles6{display:grid}.en-v2 #rtHome{order:9}
 .en-board{cursor:pointer}.en-board-go{grid-column:1 / -1;order:9;font:700 .8rem var(--f-body,system-ui);color:var(--ink-2);margin-top:.25rem}
 </style>
@@ -3820,7 +3821,7 @@ HOOK.home.push(spGauge,spRail);
 function railGo(){const t=tkDay();mapOpen(t.wnew&&TR.p?'p':'w');}
 {const rc=$('railCard');rc.classList.add('en-one');rc.setAttribute('role','button');rc.setAttribute('tabindex','0');
   rc.addEventListener('click',e=>{if(e.target.closest('.rail-t'))return;railGo();});rc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();railGo();}});
-  $('railCard').insertAdjacentHTML('beforeend','<span class="en-rail-sub">一点就出发：今天先单词卡，做完接介词词组</span>');}
+  rc.querySelector('.rail-txt').insertAdjacentHTML('beforeend','<span class="en-rail-sub">一点就出发：今天先单词卡，做完接介词词组</span>');}
 /* Try again also runs this week's top-10 missed questions; the star board opens My progress. */
 HOOK.tile.redo=()=>startRound(weekTop().length?'week':'redo');
 {const bd=document.querySelector('#vHome .board');if(bd){bd.classList.add('en-board');bd.setAttribute('role','button');bd.setAttribute('tabindex','0');
