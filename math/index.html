@@ -2760,7 +2760,8 @@ function choose(i){
   $('bNext').textContent=R.i===R.qs.length-1?'See my score 看成绩':'Next 下一题';
   R.wait=0;clearInterval(R.wt);const bn=$('bNext');bn.disabled=false;
   let noWait=false;try{noWait=navigator.webdriver&&!localStorage.getItem('xx-wait-test');}catch(e){}
-  if(!ok){sh.classList.add('mid');const lab=bn.textContent;let n=noWait?0:4;R.wait=Date.now()+n*1000;bn.disabled=n>0;if(n>0){bn.textContent=lab+' ('+n+')';
+  if(!ok){try{const say=String(q.opts[q.ans]).replace(/<[^>]*>/g,'').replace(/[*_`]/g,'').replace(/_{2,}/g,' blank ');setTimeout(()=>speakText('The answer is '+say),350);}catch(e){}
+    sh.classList.add('mid');const lab=bn.textContent;let n=noWait?0:4;R.wait=Date.now()+n*1000;bn.disabled=n>0;if(n>0){bn.textContent=lab+' ('+n+')';
     R.wt=setInterval(()=>{n--;if(n>0)bn.textContent=lab+' ('+n+')';else{clearInterval(R.wt);bn.disabled=false;bn.textContent=lab;try{bn.focus({preventScroll:true});}catch(e){}}},1000);}}
   sh.hidden=false;
   if(!ok)return;
