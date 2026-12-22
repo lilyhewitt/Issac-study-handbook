@@ -159,6 +159,11 @@ html{touch-action:manipulation}
 .opt:disabled{cursor:default}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--surface);border-top:4px solid var(--good);box-shadow:0 -12px 1.875rem var(--shade);padding-top:1rem;padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px));padding-left:max(1rem,env(safe-area-inset-left,0px));padding-right:max(1rem,env(safe-area-inset-right,0px));animation:up .22s ease-out}
 .sheet.miss{border-top-color:var(--miss)}
+/* v4.77 a wrong answer: the answer card sits in the middle of the screen, and Next waits a few seconds so he reads it */
+.sheet.miss.mid{top:50%;bottom:auto;left:50%;right:auto;transform:translate(-50%,-50%);width:min(32.5rem,calc(100vw - 2rem));border:4px solid var(--miss);border-radius:1.25rem;padding:1.25rem;box-shadow:0 0 0 100vmax rgba(20,30,40,.45),0 12px 30px var(--shade);animation:midIn .25s ease-out}
+@keyframes midIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.sheet.mid #fbS{font-size:1.15rem;font-weight:800;color:var(--ink);background:color-mix(in srgb,var(--good) 18%,var(--surface));border-radius:.75rem;padding:.6rem .8rem}
+.sheet.mid .btn:disabled{opacity:.45;cursor:default}
 .sheet-in{max-width:32.5rem;margin:0 auto;display:flex;flex-direction:column;gap:0.5rem;max-height:60vh;overflow:auto}
 .fbt{margin:0;font-family:var(--f-display);font-weight:800;font-size:1.6rem;line-height:1.1;color:var(--good);display:flex;align-items:center;gap:0.5rem}
 .sheet.miss .fbt{color:var(--miss)}
@@ -2753,10 +2758,15 @@ function choose(i){
   $('fbS').innerHTML=ok?'+1 star':`The answer is (${q.ans+1}) ${fmt(q.opts[q.ans])}${q.zo&&q.zo[q.ans]&&q.zo[q.ans]!==q.opts[q.ans]?'（'+esc(q.zo[q.ans])+'）':''}`;
   $('fbE').innerHTML=hlKey(fmt((!ok&&q.why&&q.why[i]?q.why[i]+'\n':'')+q.ex));
   $('bNext').textContent=R.i===R.qs.length-1?'See my score 看成绩':'Next 下一题';
+  R.wait=0;clearInterval(R.wt);const bn=$('bNext');bn.disabled=false;
+  let noWait=false;try{noWait=navigator.webdriver&&!localStorage.getItem('xx-wait-test');}catch(e){}
+  if(!ok){sh.classList.add('mid');const lab=bn.textContent;let n=noWait?0:4;R.wait=Date.now()+n*1000;bn.disabled=n>0;if(n>0){bn.textContent=lab+' ('+n+')';
+    R.wt=setInterval(()=>{n--;if(n>0)bn.textContent=lab+' ('+n+')';else{clearInterval(R.wt);bn.disabled=false;bn.textContent=lab;try{bn.focus({preventScroll:true});}catch(e){}}},1000);}}
   sh.hidden=false;
+  if(!ok)return;
   requestAnimationFrame(()=>{document.querySelector('.app').style.paddingBottom=(sh.offsetHeight+24)+'px';const t=$('opt'+q.ans);if(t)t.scrollIntoView({block:'center',behavior:'smooth'});try{$('bNext').focus({preventScroll:true});}catch(e){}});
 }
-function next(){if(!R||!R.locked)return;R.i++;if(R.i>=R.qs.length)finish();else showQ();}
+function next(){if(!R||!R.locked||(R.wait&&Date.now()<R.wait))return;clearInterval(R.wt);R.i++;if(R.i>=R.qs.length)finish();else showQ();}
 function finish(){
   const n=R.qs.length,s=R.score,perfect=s===n&&n>=ROUND;
   if(perfect)S.stars+=2;save();
