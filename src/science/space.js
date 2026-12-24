@@ -223,7 +223,10 @@ function smMc(btn){const f=SQ.flow[SQ.fx],q=SQ.q,tip=$('smTip');let ok,say;
     $('smStep').querySelectorAll('.sm-o').forEach(b=>b.disabled=true);setTimeout(smAdv,f.s==='mcq'?2200:1300);return;}
   beep(false);SQ.tries++;SQ.qok=false;btn.classList.add('bad','shake');btn.disabled=true;tip.className='sm-tip';
   tip.textContent=SQ.tries>=2?'答案是：'+(f.s==='mcq'?q.opts[q.ans]:smPart().ans)+'。'+(say||''):(f.s==='mcq'?'再想一想：每个选项打 ✓ 或 ✗。':'再看一看表和问句。');
-  if(SQ.tries>=2){$('smStep').querySelectorAll('.sm-o').forEach(b=>b.disabled=true);setTimeout(smAdv,3200);}}
+  if(SQ.tries>=2){$('smStep').querySelectorAll('.sm-o').forEach(b=>b.disabled=true);
+    /* v4.79: the answer goes in the middle, is read aloud, and he presses Next himself */
+    const ans=String(f.s==='mcq'?q.opts[q.ans]:smPart().ans).replace(/\*\*/g,''),en=/^[\x00-\x7F’‘“”—–…]*$/.test(ans);
+    ansCard(ans,say||'',en?'The answer is '+ans:'',smAdv);}}
 function smNextQ(){const s=smSt(),it=SQ.it,key=SM[it.pi].id+':'+it.qi;
   /* every question counts for the day (streak, this week) and goes into the practice record */
   {const dk=dkey(new Date()),q=SQ.q,op=q.k==='pr'?q.parts.find(x=>x.k==='op'):null;S.days[dk]=(S.days[dk]||0)+1;
@@ -348,4 +351,4 @@ HOOK.quit=(function(old){return function(mode){if(/^tp:/.test(mode||'')&&PLN!=nu
   bd.addEventListener('click',()=>HOOK.tile.me());bd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();HOOK.tile.me();}});}}
 /* Try again: this week's most-missed come first (the separate button is not shown in science) */
 {const f=HOOK.tile.redo;HOOK.tile.redo=()=>{if(weekTop().length)return startRound('week');return f?f():startRound('redo');};}
-window.__pl={plOpen,plGo,PL_TOP,PLN:()=>PLN,bodyIndex:()=>smRoad().findIndex(n=>n.t==='s'&&SM[n.i].id==='body'),idx:id=>smRoad().findIndex(n=>n.t==='s'&&SM[n.i].id===id)};
+window.__pl={SQ:()=>{if(!SQ||!SQ.flow[SQ.fx])return null;const f=SQ.flow[SQ.fx].s;return{s:f,ans:f==='mcq'?String(SQ.q.ans):f==='mc'?String(smPart().ans):null};},plOpen,plGo,PL_TOP,PLN:()=>PLN,bodyIndex:()=>smRoad().findIndex(n=>n.t==='s'&&SM[n.i].id==='body'),idx:id=>smRoad().findIndex(n=>n.t==='s'&&SM[n.i].id===id)};

@@ -160,6 +160,11 @@ html{touch-action:manipulation}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--surface);border-top:4px solid var(--good);box-shadow:0 -12px 1.875rem var(--shade);padding-top:1rem;padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px));padding-left:max(1rem,env(safe-area-inset-left,0px));padding-right:max(1rem,env(safe-area-inset-right,0px));animation:up .22s ease-out}
 .sheet.miss{border-top-color:var(--miss)}
 /* v4.77 a wrong answer: the answer card sits in the middle of the screen, and Next waits a few seconds so he reads it */
+.ans-wrap{position:fixed;inset:0;z-index:60;background:rgba(20,30,40,.45);display:grid;place-items:center;padding:1rem}
+.ans-card{width:min(32.5rem,100%);background:var(--surface);border:4px solid var(--miss);border-radius:1.25rem;padding:1.25rem;display:flex;flex-direction:column;gap:.75rem;animation:midIn2 .25s ease-out}
+@keyframes midIn2{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ans-h{font-weight:700;color:var(--ink-2);font-size:.9rem}.ans-a{font-size:1.3rem;font-weight:800;color:var(--ink);background:color-mix(in srgb,var(--good) 18%,var(--surface));border-radius:.75rem;padding:.6rem .8rem}
+.ans-w{color:var(--ink);line-height:1.5}.ans-card .btn:disabled{opacity:.45;cursor:default}
 .sheet.miss.mid{top:50%;bottom:auto;left:50%;right:auto;transform:translate(-50%,-50%);width:min(32.5rem,calc(100vw - 2rem));border:4px solid var(--miss);border-radius:1.25rem;padding:1.25rem;box-shadow:0 0 0 100vmax rgba(20,30,40,.45),0 12px 30px var(--shade);animation:midIn .25s ease-out}
 @keyframes midIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
 .sheet.mid #fbS{font-size:1.15rem;font-weight:800;color:var(--ink);background:color-mix(in srgb,var(--good) 18%,var(--surface));border-radius:.75rem;padding:.6rem .8rem}
@@ -628,6 +633,8 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .mt-v2 #vHome #tMe,.mt-v2 #vHome #bStats,.mt-v2 #vHome #bRedo,.mt-v2 #vHome #bWeek{display:none!important}
 .mt-v2 .tiles6.mt #tP4{grid-column:1 / -1;min-height:0}
 .mt-board{cursor:pointer}.mt-board-go{grid-column:1 / -1;order:99;font-weight:700;font-size:.85rem;color:var(--ink-2,#3a6);margin-top:.25rem}
+
+.hint-ring{outline:4px solid var(--good,#2a9);outline-offset:3px;animation:pulse 1s ease-in-out 3}
 </style>
 <style>
 /* maths palette (v4.61): 薄荷泡泡 mint, one light look day and night. Violet = word problems / bar models, mint = calculation, pink = P4 preview.
@@ -2418,7 +2425,10 @@ function islRight(btn){beep(true);if(btn){btn.classList.add('good','pop');islSpa
   setTimeout(()=>{IP.sx++;if(IP.sx<IP.steps.length)islStep();else islNextQ();},k==='ans'?1500:650);}
 function islWrong(btn,why){beep(false);IP.tries++;const k=IP.steps[IP.sx];if(k==='ans'&&IP.tag!=='pa'){IP.first=false;const s=islSt(),key=IP.list[IP.i].si+':'+IP.list[IP.i].qi;if(!s.miss.includes(key))s.miss.push(key);}
   if(btn){btn.classList.add('bad','shake');btn.disabled=true;setTimeout(()=>btn.classList.remove('shake'),400);}
-  const tip=$('islTip');if(tip){tip.hidden=false;tip.className='isl-tip';tip.textContent=why||'再看一遍题目。';}}
+  const tip=$('islTip');if(tip){tip.hidden=false;tip.className='isl-tip';tip.textContent=why||'再看一遍题目。';}
+  /* v4.79: second wrong answer on the answer step: show the right answer and how to get it, read aloud; then he taps it */
+  if((k==='ans'||k==='pa')&&IP.tries>=2&&btn){const q=IP.q,good=IP.good,how=(k==='pa'&&q.pa&&q.pa.plan?q.pa.plan:q.plan)||[];
+    ansCard(String(good),Array.isArray(how)?how.join(' → '):String(how),'The answer is '+good,()=>{const o=[...document.querySelectorAll('[data-v]')].find(x=>x.dataset.v===good);if(o){o.classList.add('hint-ring');}});}}
 function islHint(){const q=IP.q,k=IP.steps[IP.sx];
   if(k==='ask')return'看最后一句问句，它问的是谁、问什么？';
   if(k==='plan')return'看划线的关键词，它们告诉你要加、减、乘还是除。';
@@ -2775,6 +2785,16 @@ function answerSay(q){const clean=t=>String(t||'').replace(/<[^>]*>/g,'').replac
   const lines=String(q.q||'').split('\n'),bl=lines.find(l=>/_{2,}/.test(l));
   if(bl&&/^[\x00-\x7F’‘“”—–…]*$/.test(a))return clean(bl.replace(/_{2,}/,a));
   return 'The answer is '+a;}
+/* v4.79 the same answer card for Space Mission and Math Island: the right answer in the middle, read aloud, Next after 4 s */
+function ansCard(ans,why,say,done){let el=$('ansCard');if(!el){el=document.createElement('div');el.id='ansCard';el.className='ans-wrap';
+    el.innerHTML='<div class="ans-card" role="dialog" aria-live="assertive"><div class="ans-h">正确答案 · The answer is</div><div class="ans-a" id="ansA"></div><div class="ans-w" id="ansW"></div><button class="btn" id="ansGo">Next 下一题</button></div>';document.body.appendChild(el);}
+  $('ansA').textContent=ans;$('ansW').textContent=why||'';$('ansW').hidden=!why;el.hidden=false;const bn=$('ansGo');
+  let n=4;try{if(navigator.webdriver&&!localStorage.getItem('xx-wait-test'))n=0;}catch(e){}
+  if(say)setTimeout(()=>speakText(say),350);
+  const lab='Next 下一题';bn.disabled=n>0;bn.textContent=n>0?lab+' ('+n+')':lab;clearInterval(el.t);
+  if(n>0)el.t=setInterval(()=>{n--;if(n>0)bn.textContent=lab+' ('+n+')';else{clearInterval(el.t);bn.disabled=false;bn.textContent=lab;}},1000);
+  bn.onclick=()=>{if(bn.disabled)return;el.hidden=true;if(done)done();};}
+window.__ansCard=ansCard;
 function next(){if(!R||!R.locked||(R.wait&&Date.now()<R.wait))return;clearInterval(R.wt);R.i++;if(R.i>=R.qs.length)finish();else showQ();}
 function finish(){
   const n=R.qs.length,s=R.score,perfect=s===n&&n>=ROUND;

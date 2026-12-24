@@ -179,7 +179,10 @@ function islRight(btn){beep(true);if(btn){btn.classList.add('good','pop');islSpa
   setTimeout(()=>{IP.sx++;if(IP.sx<IP.steps.length)islStep();else islNextQ();},k==='ans'?1500:650);}
 function islWrong(btn,why){beep(false);IP.tries++;const k=IP.steps[IP.sx];if(k==='ans'&&IP.tag!=='pa'){IP.first=false;const s=islSt(),key=IP.list[IP.i].si+':'+IP.list[IP.i].qi;if(!s.miss.includes(key))s.miss.push(key);}
   if(btn){btn.classList.add('bad','shake');btn.disabled=true;setTimeout(()=>btn.classList.remove('shake'),400);}
-  const tip=$('islTip');if(tip){tip.hidden=false;tip.className='isl-tip';tip.textContent=why||'再看一遍题目。';}}
+  const tip=$('islTip');if(tip){tip.hidden=false;tip.className='isl-tip';tip.textContent=why||'再看一遍题目。';}
+  /* v4.79: second wrong answer on the answer step: show the right answer and how to get it, read aloud; then he taps it */
+  if((k==='ans'||k==='pa')&&IP.tries>=2&&btn){const q=IP.q,good=IP.good,how=(k==='pa'&&q.pa&&q.pa.plan?q.pa.plan:q.plan)||[];
+    ansCard(String(good),Array.isArray(how)?how.join(' → '):String(how),'The answer is '+good,()=>{const o=[...document.querySelectorAll('[data-v]')].find(x=>x.dataset.v===good);if(o){o.classList.add('hint-ring');}});}}
 function islHint(){const q=IP.q,k=IP.steps[IP.sx];
   if(k==='ask')return'看最后一句问句，它问的是谁、问什么？';
   if(k==='plan')return'看划线的关键词，它们告诉你要加、减、乘还是除。';

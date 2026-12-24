@@ -69,3 +69,5 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .mt-v2 #vHome #tMe,.mt-v2 #vHome #bStats,.mt-v2 #vHome #bRedo,.mt-v2 #vHome #bWeek{display:none!important}
 .mt-v2 .tiles6.mt #tP4{grid-column:1 / -1;min-height:0}
 .mt-board{cursor:pointer}.mt-board-go{grid-column:1 / -1;order:99;font-weight:700;font-size:.85rem;color:var(--ink-2,#3a6);margin-top:.25rem}
+
+.hint-ring{outline:4px solid var(--good,#2a9);outline-offset:3px;animation:pulse 1s ease-in-out 3}
