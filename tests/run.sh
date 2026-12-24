@@ -50,6 +50,7 @@ if [ "${1:-}" != quick ]; then
   run "storage nearly full" node tests/storage-full.js
   run "slow down, break, this week's misses" node tests/guard.js
   run "wrong answer: answer in the middle, Next waits" node tests/wait.js
+  run "english: cards read and wait, example read aloud, stops unlock" node tests/engfix.js
   run "English grammar cells → P4, handbook read-together button" node tests/p4cells.js
   run "Bar path (math)" node tests/path.js
   [ -f tools/ws/.names ] && export WW_NAME=$(cut -d, -f1 tools/ws/.names)

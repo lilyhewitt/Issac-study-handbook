@@ -204,6 +204,7 @@ html{touch-action:manipulation}
 .sbtn{align-self:flex-start;min-height:2.75rem;padding:0.5rem 1rem;border-radius:0.75rem;background:var(--wp);color:var(--on-tile);font-family:var(--f-display);font-weight:800;font-size:1.05rem;box-shadow:0 3px 0 var(--wp-deep)}
 .sbtn.ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
 .btn:disabled{opacity:.45;cursor:default}
+#cNext:disabled,#ppcNext:disabled{opacity:.45;cursor:default}
 .wcard{background:var(--surface);border:2px solid var(--line);border-radius:1.5rem;padding:1.375rem 1.125rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0.75rem}
 .wc-set{font-size:.85rem;font-weight:700;color:var(--ink-2)}
 .wc-word{font-family:var(--f-display);font-weight:800;font-size:2.6rem;line-height:1.05;overflow-wrap:anywhere}
@@ -1881,7 +1882,7 @@ const pad=n=>String(n).padStart(2,'0'),dkey=d=>`${d.getFullYear()}-${pad(d.getMo
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 let S={stars:0,days:{},misses:[],recent:[],snd:false,by:{}};
 /* an edition's extra screen (maths: bar models) plugs in here: things to refresh on the home screen, and what its task in “今天的任务” starts */
-const HOOK={home:[],task:{},tasks:[],answer:[],round:null,side:null,sideBack:null,tile:{},wordsBack:null,learnMode:null,finish:null,quit:null,cardBack:null,noWordTasks:false,statsExtra:[],meExtra:[],fill:[]};
+const HOOK={home:[],task:{},tasks:[],answer:[],round:null,side:null,sideBack:null,tile:{},wordsBack:null,learnMode:null,finish:null,done:null,quit:null,cardBack:null,noWordTasks:false,statsExtra:[],meExtra:[],fill:[]};
 /* records sync, only in the GitHub copy (window.xxSync): the child's device pushes its records; REMOTE = a parent's phone reading them, read-only */
 const SYNC=window.xxSync||null,REMOTE=!!(SYNC&&SYNC.remote);
 if(!REMOTE)try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x==='object')S=Object.assign(S,x);}catch(e){}
@@ -2752,6 +2753,7 @@ function choose(i){
   if(ok){by[1]++;S.stars++;R.score++;if(q.again)S.misses=S.misses.filter(m=>QB.key(m)!==k);}
   else if(!q.wd&&!q.pp&&!S.misses.some(m=>QB.key(m)===k)){const m=JSON.parse(JSON.stringify(q));delete m.again;S.misses.push(m);if(S.misses.length>40)S.misses.shift();}
   logAnswer(q,i,ok);if(q.wd)srs(q.wd,ok);HOOK.answer.forEach(f=>f(q,ok));
+  if(R.i===R.qs.length-1&&HOOK.done)HOOK.done();
   save();beep(ok);pips();
   const sh=$('sheet');sh.className='sheet'+(ok?'':' miss');
   $('fbT').innerHTML=ok?`${pick(['Correct!','Nice one!','You got it!','Well done!'])} <svg class="ico ico-star" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>`:pick(['我们看一看 · Let\'s look','差一点 · Almost','再想想 · Good try']);
@@ -2760,13 +2762,19 @@ function choose(i){
   $('bNext').textContent=R.i===R.qs.length-1?'See my score 看成绩':'Next 下一题';
   R.wait=0;clearInterval(R.wt);const bn=$('bNext');bn.disabled=false;
   let noWait=false;try{noWait=navigator.webdriver&&!localStorage.getItem('xx-wait-test');}catch(e){}
-  if(!ok){try{const say=String(q.opts[q.ans]).replace(/<[^>]*>/g,'').replace(/[*_`]/g,'').replace(/_{2,}/g,' blank ');setTimeout(()=>speakText('The answer is '+say),350);}catch(e){}
+  if(!ok){try{const say=answerSay(q);if(say)setTimeout(()=>speakText(say),350);}catch(e){}
     sh.classList.add('mid');const lab=bn.textContent;let n=noWait?0:4;R.wait=Date.now()+n*1000;bn.disabled=n>0;if(n>0){bn.textContent=lab+' ('+n+')';
     R.wt=setInterval(()=>{n--;if(n>0)bn.textContent=lab+' ('+n+')';else{clearInterval(R.wt);bn.disabled=false;bn.textContent=lab;try{bn.focus({preventScroll:true});}catch(e){}}},1000);}}
   sh.hidden=false;
   if(!ok)return;
   requestAnimationFrame(()=>{document.querySelector('.app').style.paddingBottom=(sh.offsetHeight+24)+'px';const t=$('opt'+q.ans);if(t)t.scrollIntoView({block:'center',behavior:'smooth'});try{$('bNext').focus({preventScroll:true});}catch(e){}});
 }
+/* what to read aloud after a wrong answer: a word card reads its example sentence; a fill-in reads the sentence with the answer in it; otherwise "The answer is ..." */
+function answerSay(q){const clean=t=>String(t||'').replace(/<[^>]*>/g,'').replace(/\*\*/g,'').replace(/[*`]/g,'').trim(),a=clean(q.opts[q.ans]);
+  if(q.wd&&typeof WL!=='undefined'){const w=WL.find(x=>x.w===q.wd);if(w&&w.ex)return clean(w.ex);}
+  const lines=String(q.q||'').split('\n'),bl=lines.find(l=>/_{2,}/.test(l));
+  if(bl&&/^[\x00-\x7F’‘“”—–…]*$/.test(a))return clean(bl.replace(/_{2,}/,a));
+  return 'The answer is '+a;}
 function next(){if(!R||!R.locked||(R.wait&&Date.now()<R.wait))return;clearInterval(R.wt);R.i++;if(R.i>=R.qs.length)finish();else showQ();}
 function finish(){
   const n=R.qs.length,s=R.score,perfect=s===n&&n>=ROUND;
@@ -2835,7 +2843,7 @@ function spPick(){const t=dkey(new Date()),learned=WL.filter(w=>S.wd[w.w]&&/^[a-
         rest=QB.shuf(learned.filter(w=>S.sp[w.w]&&S.sp[w.w].due>t)).sort((a,b)=>S.sp[a.w].box-S.sp[b.w].box);
   return due.concat(fresh,rest).slice(0,SP_N);}
 /* a spell-it question inside a Words round: the spell screen, with the round's dots */
-function spInRound(q){SP={list:[q.sp],i:0,res:[],score:0,round:true};show('vSpell');$('spPlay').hidden=false;$('spDone').hidden=true;spShow();spRoundBar();}
+function spInRound(q){SP={list:[q.sp],i:0,res:[],score:0,round:true};if(R.i===R.qs.length-1&&HOOK.done)HOOK.done();show('vSpell');$('spPlay').hidden=false;$('spDone').hidden=true;spShow();spRoundBar();}
 function spRoundBar(){pips();$('spPips').innerHTML=$('pips').innerHTML;$('spNo').textContent=$('qNo').textContent;}
 function spellStart(){const list=spPick();if(!list.length){wordsView();return;}
   SP={list,i:0,res:[],score:0};show('vSpell');$('spPlay').hidden=false;$('spDone').hidden=true;spShow();}
@@ -2859,7 +2867,7 @@ function spUndo(at){if(SP.done||!SP.got.length)return;const k=at==null?SP.got.le
   SP.got.splice(k).forEach(g=>SP.tiles[g.t].used=false);spDraw();}
 function spCheck(){const w=SP.w,word=w.w,typed=SP.got.map(g=>SP.tiles[g.t].c).join('');
   if(SP.mode==='copy'){SP.mode='ok';SP.done=true;spDraw();$('spMsg').textContent='好了！这次是对的。';$('spCopy').hidden=true;$('spModel').hidden=true;$('spBack').hidden=true;$('spNext').hidden=false;speakText(word);return;}
-  const ok=typed===word;SP.res[SP.i]=ok;if(SP.round){R.res[R.i]=ok;if(ok)R.score++;}
+  const ok=typed===word;SP.res[SP.i]=ok;if(SP.round){R.res[R.i]=ok;if(ok)R.score++;if(R.i===R.qs.length-1&&HOOK.done)HOOK.done();}
   const dk=dkey(new Date());S.days[dk]=(S.days[dk]||0)+1;
   const r=S.sp[word]||(S.sp[word]={box:0,due:dk,n:0,good:0});r.n++;
   if(ok){r.good++;r.box=Math.min(r.box+1,INTV.length-1);r.due=addDays(INTV[r.box]);S.stars++;SP.score++;}else{r.box=0;r.due=addDays(1);}
@@ -2891,7 +2899,11 @@ function showCard(){const s=WS[CARD.si],w=s.words[CARD.i];
   $('cWord').textContent=w.w;$('cZh').textContent=w.zh;$('cDef').textContent=w.def;$('cEx').innerHTML=fmt(w.ex);$('cX').innerHTML=w.x||'';$('cX').hidden=!w.x;
   $('cNext').textContent=CARD.i<s.words.length-1?'Next word 下一个':'Check! 考考自己';
   $('cPips').innerHTML=s.words.map((x,j)=>`<span class="pip ${j<CARD.i?'ok':j===CARD.i?'now':''}"></span>`).join('');
-  window.scrollTo(0,0);}
+  window.scrollTo(0,0);
+  /* v4.78: he skipped the cards without looking. Each card reads the word and its example sentence, and Next waits 3 s. */
+  clearTimeout(CARD.t);const bn=$('cNext'),lab=bn.textContent;let noWait=false;try{noWait=navigator.webdriver&&!localStorage.getItem('xx-wait-test');}catch(e){}
+  setTimeout(()=>speakText(`${w.w}. ${w.ex.replace(/\*\*/g,'')}`),300);
+  if(!noWait){bn.disabled=true;bn.classList.add('wait');CARD.t=setTimeout(()=>{bn.disabled=false;bn.classList.remove('wait');},3000);}else{bn.disabled=false;}}
 function wordInfo(){const learned=WL.filter(w=>S.wd[w.w]);return{learned,mast:learned.filter(w=>wStatus(w.w)==='s2'),weak:learned.filter(w=>S.wd[w.w].bad>=2||wStatus(w.w)==='s0'),due:dueWords()};}
 
 /* answer log + parent view */

@@ -21,7 +21,11 @@ function ppCard(){const p=PPC.list[PPC.i],g=PPD[PPC.gi];
   $('ppcSet').textContent=`${g.t} · ${g.zh} · ${PPC.i+1}/${PPC.list.length}`;
   $('ppcWord').innerHTML=ppHTML(p);$('ppcZh').textContent=p.zh;$('ppcEx').innerHTML=p.pre!=null?'':fmt(p.ex);$('ppcEx').hidden=p.pre!=null;
   $('ppcNext').textContent=PPC.i<PPC.list.length-1?'Next 下一个':'Check! 考考自己';
-  $('ppcPips').innerHTML=PPC.list.map((x,j)=>`<span class="pip ${j<PPC.i?'ok':j===PPC.i?'now':''}"></span>`).join('');window.scrollTo(0,0);}
+  $('ppcPips').innerHTML=PPC.list.map((x,j)=>`<span class="pip ${j<PPC.i?'ok':j===PPC.i?'now':''}"></span>`).join('');window.scrollTo(0,0);
+  /* v4.78: read the phrase (and its sentence) aloud; Next waits 3 s */
+  clearTimeout(PPC.t);const bn=$('ppcNext');let noWait=false;try{noWait=navigator.webdriver&&!localStorage.getItem('xx-wait-test');}catch(e){}
+  const say=(p.ex&&p.pre==null?p.ex:(p.t||p.w||$('ppcWord').textContent)).replace(/<[^>]*>/g,'').replace(/\*\*/g,'');setTimeout(()=>speakText(say),300);
+  if(!noWait){bn.disabled=true;PPC.t=setTimeout(()=>{bn.disabled=false;},3000);}else bn.disabled=false;}
 /* rounds, answers, tasks and the end of a round go through the shared app's HOOK */
 HOOK.round=mode=>{
   if(/^pplearn:\d+$/.test(mode)){const gi=+mode.slice(8);ppSt();if(!S.ppg[PPD[gi].t])S.ppg[PPD[gi].t]=dkey(new Date());return QB.shuf(PPL.filter(p=>p.g===gi)).map(p=>QB.PPX.word(p));}

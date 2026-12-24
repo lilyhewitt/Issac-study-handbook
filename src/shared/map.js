@@ -76,13 +76,19 @@ HOOK.answer.push((q,ok)=>{if(!R||ok||q.again)return;const rv=/^mrv:(\w):/.exec(R
 HOOK.learnMode=si=>MAP.ctx?'mlv:'+si:'learn:'+si;
 
 /* ---------- result over the map ---------- */
+/* v4.78: the stop counts as soon as its last question is answered, even if he leaves before "See my score" or the result screen */
+function mapCommit(){const mode=R&&R.mode,cx=MAP.ctx;if(!cx||!/^(mlv:|mrv:|pplearn:)/.test(mode||''))return null;
+  const base=R.qs.filter(q=>!q.again).length,ok=R.qs.reduce((a,q,i)=>a+(!q.again&&R.res[i]?1:0),0),st=ok>=base?3:ok>=Math.ceil(base*.75)?2:1,M=S.map[cx.k];let was=true;
+  if(cx.t==='l'){const nm=TR[cx.k].name(cx.i);was=M.lv[nm]!=null;M.lv[nm]=Math.max(+M.lv[nm]||0,st);}
+  else if(cx.t==='r'){was=M.rv[cx.r]!=null;M.rv[cx.r]=Math.max(+M.rv[cx.r]||0,st);}
+  if(!was)MAP.walk=cx.idx;save();return{st,ok,base};}
+HOOK.done=()=>{mapCommit();};
 HOOK.finish=(n,s)=>{const mode=R.mode,cx=MAP.ctx;let m;if(cx&&cx.k==='w')tkDay().mnext=1;
   if(mode==='mrw'){tkDay().mrw=1;save();return false;}
   if(!cx||!/^(mlv:|mrv:|mch:|pplearn:)/.test(mode))return false;
   /* only first tries count: a word asked again after a miss is extra */
   const base=R.qs.filter(q=>!q.again).length,ok=R.qs.reduce((a,q,i)=>a+(!q.again&&R.res[i]?1:0),0),st=ok>=base?3:ok>=Math.ceil(base*.75)?2:1,M=S.map[cx.k];
-  if(cx.t==='l'){const nm=TR[cx.k].name(cx.i);const was=M.lv[nm]!=null;M.lv[nm]=Math.max(+M.lv[nm]||0,st);if(!was)MAP.walk=cx.idx;}
-  else if(cx.t==='r'){const was=M.rv[cx.r]!=null;M.rv[cx.r]=Math.max(+M.rv[cx.r]||0,st);if(!was)MAP.walk=cx.idx;}
+  if(cx.t==='l'||cx.t==='r')mapCommit();
   if(cx.t==='c'){const gold=ok>=8,id=cx.k+':'+cx.c;M.ch[cx.c]=gold||M.ch[cx.c]==='g'?'g':'s';
     let b=S.badges.find(x=>x.id===id);if(!b){b={id,b:S.badges.length%BADGES.length,g:gold,d:dkey(new Date())};S.badges.push(b);}else if(gold)b.g=true;
     save();mapOpen(cx.k,true);chestOpen(b,ok,base);return true;}
