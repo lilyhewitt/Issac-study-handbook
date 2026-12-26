@@ -1907,7 +1907,7 @@ function smFinish(){const s=smSt(),n=SQ.n,tot=SQ.list.length,ok=SQ.ok,stars=ok==
     <h2>${n.t==='s'||n.t==='r'?'插上旗子了！':ok===tot?'全对！':'练完了！'}</h2><div class="sm-stars">${[0,1,2].map(k=>`<span class="${k<stars?'on':''}" style="animation-delay:${.2+k*.25}s">★</span>`).join('')}</div>
     <div class="sm-rows"><div><b>${ok} / ${tot}</b>第一次就对</div>${SQ.mcN?`<div><b>${SQ.mcOk} / ${SQ.mcN}</b>选择题和读数</div>`:''}</div>
     ${p?`<div class="sm-medal"><span>🏅</span><div><b>星星勋章 · ${esc(p.en)}</b><small>${ok<tot?'做错的题放进错题重练了，太空站复习时会先出它们。':'这颗星全对！'}</small></div></div>`:''}
-    <div class="sm-row c">${n.t==='s'||n.t==='r'?`<button class="sm-btn" id="smNextStop">${nx&&nx.t!=='w'?'🚀 下一站：'+esc(smEn(nx))+' '+esc(smName(nx)):'回地图'}</button><button class="sm-btn gh" id="smToMap">回地图</button>`:`<button class="sm-btn" id="smHome">回首页</button>`}${n.t==='s'?'<button class="sm-btn gh" id="smAgain">再玩一次</button>':''}</div></div>`;
+    <div class="sm-row c">${n.t==='s'||n.t==='r'?`<button class="sm-btn" id="smNextStop">${nx&&nx.t!=='w'?'🚀 下一站：'+esc(smEn(nx))+' '+esc(smName(nx)):'回地图'}</button><button class="sm-btn gh" id="smToMap">回地图</button>`:`<button class="sm-btn" id="smHome">回首页</button>`}${n.t==='s'?'<button class="sm-btn gh" id="smAgain">退出 Exit</button>':''}</div></div>`;
   if(ok>=tot*.75)confetti();}
 
 /* ---------- 句式工具箱 Answer toolbox ---------- */
@@ -1938,7 +1938,7 @@ $('vSpQ').addEventListener('click',e=>{
   if(e.target.closest('#smNextStop')){smOpen(true);const L=smRoad(),c=smCur();if(c<L.length&&L[c].t!=='w')setTimeout(()=>plGo(c),SMWALK!=null?1400:0);return;}
   if(e.target.closest('#smToMap')){smOpen(true);return;}
   if(e.target.closest('#smHome')){const k=SQ&&SQ.kind;SQ=null;if(k==='t')toolOpen();else home();return;}
-  if(e.target.closest('#smAgain')){smStart(SQ.n);return;}
+  if(e.target.closest('#smAgain')){home();return;}
   if(!SQ)return;const f=SQ.flow[SQ.fx];if(!f)return;
   const o=e.target.closest('.sm-o');if(o&&!o.disabled){smMc(o);return;}
   const tp=e.target.closest('.sm-tp');if(tp&&!tp.disabled){if(f.s==='one'&&!SQ.tplOk)smOneTpl(+tp.dataset.t,tp);else if(f.s==='which')smWhich(+tp.dataset.t,tp);return;}

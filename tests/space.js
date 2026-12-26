@@ -55,7 +55,7 @@ ok(s.stars>=2&&Object.values(s.tk).some(t=>t.sp),'stars added and the planet tas
 {const dn=Math.max(0,...Object.values(s.days||{}));ok(dn>=8,'the planet counts for today (days in a row) ('+dn+')');
  const lg=s.log.filter(e=>e.t.startsWith('太空探险'));ok(lg.length===8&&lg.some(e=>!e.ok&&e.q&&e.r),'each question goes into the practice record, the wrong one with its answer');}
 /* playing again with 2 stars: tier 2, written on paper */
-await p.click('#smAgain');await p.waitForTimeout(400);
+await p.click('#smAgain');await p.waitForTimeout(300);ok(await p.isVisible('#vHome'),'退出 goes home');await p.evaluate(()=>__sp.start(__sp.SQ().n));await p.waitForTimeout(400);
 const t2=await p.evaluate(()=>{const Q=__sp.SQ();return{tier:Q.tier,title:document.getElementById('smQTitle').textContent};});
 ok(t2.tier===2&&t2.title.includes('第 2 层'),'the second time is tier 2 ('+t2.title+')');
 await playAll();ok(flows[1]==='one>ev>paper>chk'&&flows[0]==='mc>one>paper>chk','tier 2: the word blocks become writing on paper ('+flows[1]+')');

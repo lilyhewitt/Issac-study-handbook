@@ -99,9 +99,9 @@ function mapBack(){if(MAP.ctx){mapOpen(MAP.ctx.k);return true;}return false;}
 function starRow(n,big){return [0,1,2].map(i=>`<span class="mr-s${i<n?' on':''}${big?' big':''}">${STAR}</span>`).join('');}
 function mapResult(st,ok,base,cx){const what=cx.t==='l'?TR[cx.k].name(cx.i):'复习';
   $('mRes').innerHTML=`<div class="mr-card"><div class="mr-t">${esc(what)} · 完成！</div><div class="mr-stars">${starRow(st,1)}</div><div class="mr-big">${base} 题对 ${ok} 题</div>
-    <div class="mr-sub">${st<3?'再玩一次可以拿 3 颗星':'太棒了，3 颗星！'}</div><div class="mr-btns"><button class="mr-b" id="mrAgain">再玩一次</button><button class="mr-b go" id="mrGo">${cx.t==='l'||cx.t==='r'?'走到下一站 →':'回地图'}</button></div></div>`;
+    <div class="mr-sub">${st<3?'下一站继续加油！':'太棒了，3 颗星！'}</div><div class="mr-btns"><button class="mr-b" id="mrAgain">退出 Exit</button><button class="mr-b go" id="mrGo">${cx.t==='l'||cx.t==='r'?'走到下一站 →':'回地图'}</button></div></div>`;
   $('mRes').hidden=false;if(st===3)confetti();
-  $('mrAgain').onclick=()=>{$('mRes').hidden=true;MAP.walk=null;mapStart(cx);};
+  $('mrAgain').onclick=()=>{$('mRes').hidden=true;MAP.walk=null;home();};
   $('mrGo').onclick=()=>{$('mRes').hidden=true;mapDraw(true);};}
 
 /* ---------- treasure chest ---------- */

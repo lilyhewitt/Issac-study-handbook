@@ -45,7 +45,7 @@ const kinds=new Set();for(let k=0;k<6;k++){await p.evaluate(()=>{const S=JSON.pa
 ok(kinds.has('Prepositions · 介词卡')&&kinds.has('Prepositions: spot the mistake · 找错'),'review: card sentences and spot-the-mistake: '+[...kinds].join(' / '));
 /* grammar rounds: the new cells and the step-by-step pronoun cloze */
 await p.click('#ppBack');const topics=new Set();let broken=0;
-for(let r=0;r<30;r++){await p.click('.tile[data-mode="gram"]');const chips=[];while(await p.isVisible('#opts')){chips.push(await p.innerText('#qChip'));await p.click('#opt0');await p.waitForTimeout(20);if(await p.isVisible('#bNext'))await p.click('#bNext');await p.waitForTimeout(20);}
+for(let r=0;r<60;r++){await p.click('.tile[data-mode="gram"]');const chips=[];while(await p.isVisible('#opts')){chips.push(await p.innerText('#qChip'));await p.click('#opt0');await p.waitForTimeout(20);if(await p.isVisible('#bNext'))await p.click('#bNext');await p.waitForTimeout(20);}
   chips.forEach(c=>topics.add(c.split(' · 第')[0]));for(let i=0;i<chips.length;i++){const m=chips[i].match(/第 1 步，共 (\d) 步/);if(m)for(let k=1;k<+m[1];k++)if(!new RegExp('第 '+(k+1)+' 步').test(chips[i+k]||''))broken++;}
   if(await p.isVisible('#bHome'))await p.click('#bHome');await p.waitForTimeout(30);}
 const want=['were · 复数主语','was · 单数主语','While … · 过去进行时','many · a few · 可数','much · a little · 不可数','Pronoun cloze · 代词完形','Subject and verb · 主谓一致'];

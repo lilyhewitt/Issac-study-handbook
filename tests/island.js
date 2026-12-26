@@ -42,9 +42,9 @@ let s=await S();ok(s.isl.st[0]===2,'one wrong answer out of 5 → 2 stars (silve
 ok(s.isl.miss.includes('0:0'),'the wrong problem is remembered');
 ok(s.stars>=2&&s.tk&&Object.values(s.tk).some(t=>t.isl),'stars added and the island task ticked');
 ok(s.isl.sk.ans&&s.isl.sk.ans[0]>=5&&s.isl.sk.fig[0]>=4&&s.isl.sk.mk&&s.isl.sk.mk[0]>=10,'step counts kept ('+JSON.stringify(s.isl.sk)+')');
-await p.click('#islAgain');await p.waitForTimeout(300);await playAll();s=await S();
+await p.click('#islAgain');await p.waitForTimeout(300);ok(await p.isVisible('#vHome'),'退出 goes home');await p.evaluate(()=>__isl.start(__isl.IP().n));await p.waitForTimeout(300);await playAll();s=await S();
 ok(s.isl.st[0]===3,'playing again upgrades to 3 stars');
-await p.click('#islNextStop');await p.waitForTimeout(1500);
+await p.evaluate(()=>document.getElementById('tIsl').click());await p.waitForTimeout(1500);
 ok(await p.evaluate(()=>__isl.cur())===1,'the boy walks to station 2');
 /* jump ahead: stations 1–3 done → campfire */
 await p.evaluate(k=>{const S=JSON.parse(localStorage.getItem(k));S.isl.st={0:3,1:2,2:3};S.isl.miss=['1:3'];localStorage.setItem(k,JSON.stringify(S));},KEY);
