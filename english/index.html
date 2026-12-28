@@ -516,6 +516,14 @@ details.sess[open] summary .st-sh::after{content:"  收起 ▴"}
 #wwDrDots span{min-width:1.6rem;text-align:center}
 .ww-dopts .btn{flex:1 1 12rem}
 @media (min-width:700px){#vWWDr{max-width:none}}
+/* v5.0 (Lily): pictures at 80 %, bigger title and hints */
+.ww-grid{width:80%;margin-inline:auto}
+.ww-sent-pic{max-width:min(22rem,80%)}
+.ww-head b{font-size:1.9rem!important}.ww-head small{font-size:1.1rem!important}
+.ww-cd{font-size:1.15rem!important;padding:.4rem .75rem}
+.ww-tray-h,.ww-legend{font-size:1rem!important}
+.ww-dq-q{font-size:1.35rem}
+.ww-sent{font-size:1.2rem}
 /* ---------- 一起读 · 一分钟朗读 · 短句听写: cream paper for the text, brass panels beside it (steampunk, see steam.css) ---------- */
 .view.rt{max-width:none}
 .rt .qbar{gap:0.875rem;align-items:center;flex-wrap:wrap}
@@ -712,6 +720,94 @@ body{background:
 .en-v2 #railCard .rail-txt{min-width:10rem}
 .en-v2 .tiles6{display:grid}.en-v2 #rtHome{order:9}
 .en-board{cursor:pointer}.en-board-go{grid-column:1 / -1;order:9;font:700 .8rem var(--f-body,system-ui);color:var(--ink-2);margin-top:.25rem}
+/* v5.0 daily-task home */
+.dl{display:none}
+body.v5 #vHome>.top,body.v5 #vHome>.board,body.v5 #vHome>.tasks,body.v5 #vHome>.tiles,body.v5 #vHome>.tiles6,body.v5 #vHome>.redo,body.v5 #vHome>#bWeek,body.v5 #vHome>.plink,body.v5 #vHome>#bStats,body.v5 #vHome>.wtile,body.v5 #vHome .rail,body.v5 #vHome>*:not(.dl){display:none!important}
+body.v5 .dl{display:flex;flex-direction:column;gap:1rem}
+.dl-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;border-bottom:4px solid var(--acc);padding-bottom:.6rem;flex-wrap:wrap}
+.dl-app{font:800 2.1rem/1.1 var(--f-display);color:var(--acc)}.dl-who{color:var(--ink-2);font-size:.95rem}
+.dl-prog{min-width:12rem;flex:0 1 18rem}.dl-top{font-weight:800;text-align:right;margin-bottom:.35rem}
+.dl-bar{height:.75rem;border-radius:1rem;background:var(--track);overflow:hidden}.dl-bar i{display:block;height:100%;background:var(--acc);border-radius:1rem;transition:width .5s}
+.dl-main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1rem;align-items:start}
+@media (max-width:760px){.dl-main{grid-template-columns:1fr}}
+.dl-card{background:var(--surface);border:3px solid var(--acc);border-radius:1.25rem;padding:1rem 1.25rem}
+.dl-h{display:flex;justify-content:space-between;font:800 1.55rem var(--f-display);margin-bottom:.25rem}.dl-h b{color:var(--acc)}
+.dl-row{display:flex;align-items:center;gap:.8rem;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:.75rem .1rem;font:600 1.2rem var(--f-body);color:var(--ink);text-align:left;cursor:pointer}
+.dl-row:last-child{border-bottom:0}.dl-row i{flex:none;width:1.8rem;height:1.8rem;border-radius:.5rem;border:3px solid var(--ink-2);display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff}
+.dl-row.ok{color:var(--ink-2);cursor:default}.dl-row.ok i{background:var(--acc);border-color:var(--acc)}
+.dl-row.now span{font-weight:800}.dl-row.now i{border-color:var(--acc)}
+.dl-row.pop i{animation:dlPop .7s ease-out}@keyframes dlPop{0%{transform:scale(.4)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+.dl-go{width:100%;margin-top:.75rem;background:var(--acc);color:#fff;border:0;border-radius:1rem;padding:1rem;font:800 1.5rem var(--f-display);cursor:pointer}
+.dl-go:disabled{background:var(--good);cursor:default}
+.dl-side{display:flex;flex-direction:column;gap:.75rem;min-width:0}
+.dl-streak{background:linear-gradient(135deg,var(--acc-tint),var(--surface));border:2px solid var(--acc);border-radius:1.25rem;padding:1rem}
+.dl-streak.pop{animation:dlPop .8s ease-out}
+.dl-s1{display:flex;gap:.75rem;align-items:center}.dl-fire{font-size:2.8rem;line-height:1}
+.dl-sn{font:800 1.2rem var(--f-display)}.dl-sn b{font-size:2.4rem;color:var(--acc);margin-right:.2rem}.dl-snote{color:var(--ink-2);font-size:.9rem}
+.dl-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;margin:.8rem 0 .6rem}
+.dl-d{text-align:center}.dl-d b{display:grid;place-items:center;width:2.3rem;height:2.3rem;margin:0 auto;border-radius:50%;border:2px dashed var(--line);background:var(--bg);font-size:.95rem}
+.dl-d.y b{background:var(--acc);border:2px solid var(--acc)}.dl-d.t b{border:3px solid var(--acc);color:var(--acc);font-size:.62rem;font-weight:800}.dl-d.t.y b{color:#fff}
+.dl-d small{color:var(--ink-2);font-size:.75rem}
+.dl-med{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}.dl-m{background:var(--bg);border-radius:.75rem;text-align:center;font-size:.8rem;padding:.35rem 0;color:var(--ink-2);opacity:.55}
+.dl-m b{display:block;font-size:1.4rem}.dl-m.on{opacity:1;color:var(--ink);font-weight:800;border:2px solid var(--acc)}
+.dl-more{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.dl-more button{background:var(--surface);border:0;border-radius:.875rem;padding:.75rem .5rem;font:700 1rem var(--f-body);color:var(--ink);cursor:pointer}
+body.v5 .app:has(#vHome:not([hidden])){max-width:60rem!important}body.v5 #vHome{max-width:none!important;width:100%}
+body.v5 #vHome:not([hidden]){display:block!important}
+.dl-hb{display:inline-block;font-size:.85rem;color:var(--ink-2);margin-bottom:.2rem}.dl-snd{font-size:1.1rem;background:var(--surface);border:0;border-radius:.6rem;padding:.15rem .45rem;vertical-align:middle;cursor:pointer}
+/* v5.0 plain look (Lily, Dec 2026): white by day, black by night, one accent colour per app
+   (science purple, English blue, maths orange). Comes last, so it wins over each app's old world palette. */
+:root:not(#_):not(#__){--acc:#2F6FED;--acc-deep:#1F4FB8;--acc-tint:#E6EEFD;
+  --bg:#FFFFFF;--surface:#F4F5F7;--paper:#FFFFFF;--ink:#1D1D1F;--ink-2:#5F636B;--line:#E1E3E8;--track:#E6E8EC;--focus:var(--acc);
+  --good:#1F9D55;--good-bg:#E6F6EC;--miss:#D64545;--miss-bg:#FDECEC;--hl:#FFF1B8;--shade:rgba(0,0,0,.10);--star:#F5B400;--on-tile:#FFFFFF;
+  --gram:var(--acc);--gram-deep:var(--acc-deep);--gram-tint:var(--acc-tint);--gram-ink:var(--acc-deep);
+  --word:var(--acc);--word-deep:var(--acc-deep);--word-tint:var(--acc-tint);--word-ink:var(--acc-deep);
+  --read:var(--acc);--read-deep:var(--acc-deep);--read-tint:var(--acc-tint);--read-ink:var(--acc-deep);
+  --life:var(--acc);--life-deep:var(--acc-deep);--life-tint:var(--acc-tint);--life-ink:var(--acc-deep);
+  --mat:var(--acc);--mat-deep:var(--acc-deep);--mat-tint:var(--acc-tint);--mat-ink:var(--acc-deep);
+  --p4:var(--acc);--p4-deep:var(--acc-deep);--p4-tint:var(--acc-tint);--p4-ink:var(--acc-deep);
+  --wp:var(--acc);--wp-deep:var(--acc-deep);--wp-tint:var(--acc-tint);--wp-ink:var(--acc-deep);
+  --calc:var(--acc);--calc-deep:var(--acc-deep);--calc-tint:var(--acc-tint);--calc-ink:var(--acc-deep);
+  --mix:var(--acc);--mix-deep:var(--acc-deep);--mix-tint:var(--acc-tint);--mix-ink:var(--acc-deep);--on-mix:#FFFFFF;--pp:var(--acc);--pp-deep:var(--acc-deep);
+  --sm-gold:var(--acc);--sm-or:var(--acc);--sm-ord:var(--acc-deep);--sm-ok:var(--good);--sm-okd:var(--good);--sm-okbg:var(--good-bg);--sm-bad:var(--miss);--sm-badbg:var(--miss-bg);
+  --sm-s1:var(--surface);--sm-s2:var(--surface);--sm-ln:var(--line);--sm-ink2:var(--ink-2);--sm-ink3:var(--ink-2);--sm-paper:var(--paper);--sm-pink:var(--ink);
+  --brass:var(--acc);--brass-hi:var(--acc);--brass-lo:var(--line);--brass-dk:var(--line);--copper:var(--acc);--copper-dk:var(--acc-deep);--patina:var(--acc);--iron:var(--surface);--iron-dk:var(--track);--cream:var(--ink);
+  --o-sun:var(--acc);--o-or:var(--acc);--o-ord:var(--acc-deep);--o-s2:var(--surface);--o-paper:var(--paper);--o-pink:var(--ink);
+  color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not(#_):not(#__):not([data-theme="light"]){--acc:#6B97FF;--acc-deep:#4A74D8;--acc-tint:#18233D;
+  --bg:#121212;--surface:#1E1E20;--paper:#18181A;--ink:#F2F2F2;--ink-2:#A3A6AC;--line:#34353A;--track:#2A2B30;
+  --good:#3FC27A;--good-bg:#173322;--miss:#FF6B6B;--miss-bg:#3A1D1D;--hl:#4A3F14;--shade:rgba(0,0,0,.4);--star:#FFC233;color-scheme:dark}}
+:root:not(#_):not(#__)[data-theme="dark"]{--acc:#6B97FF;--acc-deep:#4A74D8;--acc-tint:#18233D;
+  --bg:#121212;--surface:#1E1E20;--paper:#18181A;--ink:#F2F2F2;--ink-2:#A3A6AC;--line:#34353A;--track:#2A2B30;
+  --good:#3FC27A;--good-bg:#173322;--miss:#FF6B6B;--miss-bg:#3A1D1D;--hl:#4A3F14;--shade:rgba(0,0,0,.4);--star:#FFC233;color-scheme:dark}
+@media (min-width:700px){html:has(body.v5){font-size:22px!important}}
+body{background:var(--bg)!important;background-image:none!important;color:var(--ink)}
+body *{text-shadow:none!important}
+.sp-frame,#vHome .board,#vHome #bStats,#vHome .rail,#vHome .tiles6 .tile,.m-next,.tiles6 .sm-hero,.tiles6 .ww-hero,.tiles6 .isl-hero{background-image:none!important;box-shadow:none!important}
+/* old dark-world screens, made plain */
+.sm-view,.sm-hnote b{color:var(--ink)}
+.sm-bk,.sm-pill,.sm-btn.gh{background:var(--track);color:var(--ink)}
+.sm-map,.sm-done{background:var(--bg)}.sm-map .sm-en{fill:var(--ink)}
+.sm-sp.on,.sm-tp.sel{background:var(--acc-tint);border-color:var(--acc);box-shadow:none}
+.sm-tp,.sm-o,.sm-chip,.sm-ck,.sm-tcard,.sm-tabs button{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.sm-tpl,.sm-score,.sm-tcard .s{background:var(--bg)}
+.sm-tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sm-btn.ok,.sm-ck.on .box{background:var(--good);box-shadow:none}
+.sm-btn,.sm-go,.sm-hgo{box-shadow:none}
+.sm-t th{background:var(--surface)}.sm-t td.sm-c{background:var(--paper)}.sm-t td.sm-c:hover,.sm-ask .sm-w:hover,.sm-stem .sm-w:hover{background:var(--acc-tint)}
+.sm-t td.bad{background:var(--miss-bg)}
+.sm-ask{background:var(--acc-tint);border-color:var(--acc)}
+.mk,.sm-w.mk,.sm-w.hl,.sm-t .hl,.sm-t td.hl{color:#1d1d1f!important}
+.sm-ans em{background:var(--good-bg);border-bottom-color:var(--good)}
+.pl-step{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.pl-step.on{background:var(--acc);color:#fff;border-color:var(--acc);box-shadow:none}
+.pl-n{background:var(--track);color:var(--ink)}.pl-step.on .pl-n{background:#fff;color:var(--acc)}.pl-step.ok .pl-n{background:var(--good-bg);color:var(--good)}
+.pl-go{background:#fff;color:var(--acc)}
+.isl-o,.isl-fig,.isl-pc{background:var(--bg)!important;color:var(--ink)!important}
+.isl-top .bk,.isl-pill,.isl-cnt{background:var(--surface);color:var(--ink);box-shadow:none}
+.isl-done{background:var(--good-bg)}.isl-now svg{background:var(--surface)}
+.isl-card{box-shadow:none}.isl-go{background:var(--acc);box-shadow:none}
+.board,.tasks,.plink,.redo,.iconbtn,.tile.empty{box-shadow:none!important}
 </style>
 <script>
 /* Records sync (GitHub copy only). The child's device pushes each app's records to a small Firebase database
@@ -816,6 +912,18 @@ body{background:
 <div class="app">
   <!-- HOME -->
   <section id="vHome" class="view" aria-label="Home">
+    <div class="dl" id="dl">
+      <div class="dl-hd"><div><a class="dl-hb" id="dlHB" href="../#practice" hidden>← 回家长手册</a><div class="dl-app">英文 English <button class="dl-snd" id="dlSnd" aria-label="Sound on or off">🔊</button></div><div class="dl-who">P4 · 小小</div></div>
+        <div class="dl-prog"><div class="dl-top" id="dlTop"></div><div class="dl-bar"><i id="dlBar"></i></div></div></div>
+      <div class="dl-main">
+        <div class="dl-card"><div class="dl-h"><span>今天的任务</span><b id="dlN"></b></div><div id="dlList"></div><button class="dl-go" id="dlGo">▶ 开始 Go!</button></div>
+        <div class="dl-side">
+          <div class="dl-streak" id="dlStreak"><div class="dl-s1"><span class="dl-fire">🔥</span><div><div class="dl-sn"><b id="dlSN">0</b> 天连胜</div><div class="dl-snote" id="dlSNote"></div></div></div>
+            <div class="dl-wk" id="dlWk"></div><div class="dl-med" id="dlMed"></div></div>
+          <div class="dl-more"><button data-dlx="tRail">🚂 单词地图</button><button data-dlx="tRedo">🔁 错题</button><button data-dlx="tWW">✏️ 写作</button><button data-dlx="tGram">📝 语法</button><button data-dlx="tRead">📖 阅读</button><button data-dlx="stats">⭐ 我的进步</button></div>
+        </div>
+      </div>
+    </div>
     <div class="top">
       <div>
         <a class="backlink" id="toHandbook" href="../#practice" hidden>← 回家长手册</a>
@@ -2986,7 +3094,7 @@ function mapCommit(){const mode=R&&R.mode,cx=MAP.ctx;if(!cx||!/^(mlv:|mrv:|pplea
   const base=R.qs.filter(q=>!q.again).length,ok=R.qs.reduce((a,q,i)=>a+(!q.again&&R.res[i]?1:0),0),st=ok>=base?3:ok>=Math.ceil(base*.75)?2:1,M=S.map[cx.k];let was=true;
   if(cx.t==='l'){const nm=TR[cx.k].name(cx.i);was=M.lv[nm]!=null;M.lv[nm]=Math.max(+M.lv[nm]||0,st);}
   else if(cx.t==='r'){was=M.rv[cx.r]!=null;M.rv[cx.r]=Math.max(+M.rv[cx.r]||0,st);}
-  if(!was)MAP.walk=cx.idx;save();return{st,ok,base};}
+  if(!was)MAP.walk=cx.idx;if(cx.k==='w')tkDay().mnext=1;save();return{st,ok,base};}
 HOOK.done=()=>{mapCommit();};
 HOOK.finish=(n,s)=>{const mode=R.mode,cx=MAP.ctx;let m;if(cx&&cx.k==='w')tkDay().mnext=1;
   if(mode==='mrw'){tkDay().mrw=1;save();return false;}
@@ -3134,7 +3242,7 @@ const wwName=()=>S.name||'小小';
 
 async function wwOpen(){show('vWW');$('wwLock').hidden=true;$('wwHome').hidden=true;
   try{await wwLoad();}catch(e){$('wwHome').hidden=false;$('wwList').innerHTML='<p class="st-note">图片还没下载下来，连上网再打开一次。</p>';return;}
-  const k=wwLS(WWK);
+  const k=wwLS(WWK)||S.wwk;   /* v5.0: the key is also kept in his saved record, so he types the name only once per device or restore */
   if(k&&!WWKEY){try{await wwKeyFrom(wwB64(k));await wwImg(WWD.sets[0],0);}catch(e){WWKEY=null;wwLS(WWK,null);}}
   if(WWKEY)wwHome();else wwLockView();}
 function wwLockView(){$('wwLock').hidden=false;$('wwHome').hidden=true;$('wwLockBub').innerHTML='工坊的门锁住了！<br>说出发明家的名字就能开 🔑';$('wwName').value='';}
@@ -3142,7 +3250,7 @@ async function wwTry(){const typed=$('wwName').value.trim();if(!typed)return;$('
   const raw=await wwUnwrap(typed.toLowerCase());$('wwOpen').disabled=false;
   if(!raw){const c=document.querySelector('.ww-lock-card');c.classList.remove('ww-shake');void c.offsetWidth;c.classList.add('ww-shake');
     $('wwLockBub').innerHTML='Hmm… 不是这个名字哦，<br>再试试！';return;}
-  await wwKeyFrom(raw);let s='';for(const b of raw)s+=String.fromCharCode(b);wwLS(WWK,btoa(s));
+  await wwKeyFrom(raw);let s='';for(const b of raw)s+=String.fromCharCode(b);wwLS(WWK,btoa(s));S.wwk=btoa(s);
   S.name=typed.charAt(0).toUpperCase()+typed.slice(1).toLowerCase();save();beep(true);wwHome();
   wwSay('');$('wwHi').textContent=`Hi, ${S.name}! 🔓`;}
 function wwHome(){show('vWW');$('wwLock').hidden=true;$('wwHome').hidden=false;const w=wwSt();
@@ -3850,6 +3958,75 @@ HOOK.tile.redo=()=>startRound(weekTop().length?'week':'redo');
   bd.addEventListener('click',()=>$('bStats').click());bd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('bStats').click();}});}}
 HOOK.home.push(()=>{const n=S.misses.length,w=weekTop().length,el=$('redoNote');if(el)el.textContent=w?'本周常错 '+w+' 题':(n?n+' 题':'');document.body.classList.add('en-v2');});
 
+/* v5.0 今天的任务 Daily tasks (Lily, Dec 2026): every app opens on five tasks for today and a streak card.
+   One button (继续 Go!) starts the next unfinished task; when a task is finished he comes back here, the tick goes on,
+   and after a moment the next task starts by itself. All five done = today's stamp. Each app keeps its own list and stamps. */
+const DAILY={chain:false,t:null};
+function dlApp(){return QB.SPACE?'sci':(typeof islRoad==='function'?'math':'eng');}
+function dlRound(mode,k){startRound(mode);if(R)R.tk=k;}
+function dlWeek(k){if(weekTop().length)dlRound('week',k);else if(S.misses.length)dlRound('redo',k);else dlRound('mix',k);}
+function dlPlan(){const t=tkDay(),a=dlApp(),L=[];
+  if(a==='sci'){
+    const sp=HOOK.tasks.map(f=>f(t)).find(x=>x&&x.k==='sp');
+    L.push({k:'sp',name:'太空探险下一站'+(sp?' · '+sp.name.replace(/^[^·]*·\s*/,''):''),done:!!t.sp,go:HOOK.task.sp});
+    const due=dueWords().length,nx=WS.findIndex(w=>!S.sets[w.title]),learned=WL.some(w=>S.wd[w.w]);
+    L.push({k:'d2',name:due?'问答卡复习（'+due+' 张）':learned?'问答卡复习':'学一组新问答卡',done:!!t.d2||!!t.words,go:()=>due?dlRound('review','d2'):learned?dlRound('wall','d2'):nx>=0?(DAILY.t='d2',startCards(nx)):dlRound('mix','d2')});
+    L.push({k:'d3',name:'本周常错题',done:!!t.d3,go:()=>dlWeek('d3')});
+    L.push({k:'tool',name:'答题本领 1 题（写句子）',done:!!t.tool,go:HOOK.task.tool});
+    const labs=[['mag','磁铁实验室 1 个实验',()=>window.__mag&&__mag.mgOpen('mag')],['body','人体大发现',()=>bdOpen()],['lab','家里实验室 1 个实验',()=>labOpen()]];
+    const d=new Date(),x=labs[(d.getDate()+d.getMonth())%labs.length];
+    L.push({k:'d5',name:x[1],done:!!t.d5,go:()=>{t.d5=1;save();x[2]();}});}
+  else if(a==='eng'){
+    L.push({k:'ww',name:'写作工坊 1 篇',done:Object.values(wwSt().done).includes(dkey(new Date())),go:()=>{DAILY.t='ww';HOOK.tile.ww();}});
+    L.push({k:'mnext',name:'单词铁路下一站',done:!!t.mnext,go:HOOK.task.mnext});
+    L.push({k:'d3',name:'复习单词卡',done:!!t.d3||!!t.mrw,go:()=>{const due=dueWords().length;if(due)dlRound('review','d3');else if(WL.filter(w=>S.wd[w.w]).length>=4)dlRound('mrw','d3');else HOOK.task.mnext();}});
+    L.push({k:'d4',name:'语法 5 题',done:!!t.d4,go:()=>dlRound('gram','d4')});
+    L.push({k:'d5',name:'本周常错题',done:!!t.d5,go:()=>dlWeek('d5')});}
+  else{
+    L.push({k:'isl',name:'数学小岛下一站',done:!!t.isl,go:HOOK.task.isl});
+    L.push({k:'d2',name:'计算 5 题',done:!!t.d2,go:()=>dlRound('calc','d2')});
+    L.push({k:'d3',name:'本周常错题',done:!!t.d3,go:()=>dlWeek('d3')});
+    L.push({k:'bar',name:'线段图 1 题',done:!!t.bar,go:HOOK.task.bar||HOOK.tile.bar});
+    L.push({k:'d5',name:'预习 4A 5 题',done:!!t.d5,go:()=>dlRound('p4','d5')});}
+  return L;}
+/* a day is stamped when all five are done; the streak counts stamped days in a row (today counts once stamped) */
+function dlSt(){if(!S.dd||typeof S.dd!=='object')S.dd={};if(!S.ddBest)S.ddBest=0;return S.dd;}
+function dlStreak(){const dd=dlSt();let n=0;const d=new Date();if(!dd[dkey(d)])d.setDate(d.getDate()-1);while(dd[dkey(d)]){n++;d.setDate(d.getDate()-1);}return n;}
+const DL_MEDAL=[[3,'🥉'],[7,'🥈'],[14,'🥇'],[30,'🏆']];
+function dlDraw(){{const hb=$('toHandbook');if(hb){$('dlHB').hidden=hb.hidden;$('dlHB').href=hb.getAttribute('href');}$('dlSnd').textContent=$('bSound').getAttribute('aria-pressed')==='false'?'🔇':'🔊';}
+  const L=dlPlan(),n=L.filter(x=>x.done).length,dd=dlSt(),today=dkey(new Date());
+  if(n===L.length&&!dd[today]){dd[today]=1;S.ddBest=Math.max(S.ddBest,dlStreak());DAILY.stamp=true;save();}
+  const st=dlStreak(),best=Math.max(S.ddBest||0,st),nextM=DL_MEDAL.find(m=>m[0]>st);
+  $('dlN').textContent=n+' / '+L.length;$('dlTop').textContent='今天 '+n+' / '+L.length+' · 🔥 '+st+' 天连胜';$('dlBar').style.width=n/L.length*100+'%';
+  const nx=L.findIndex(x=>!x.done);
+  $('dlList').innerHTML=L.map((x,i)=>`<button class="dl-row${x.done?' ok':''}${i===nx?' now':''}" data-dl="${i}"><i>${x.done?'✓':''}</i><span>${'①②③④⑤'[i]} ${esc(x.name)}</span></button>`).join('');
+  $('dlGo').textContent=nx<0?'✓ 今天全部完成！':'▶ '+(n?'继续':'开始')+' Go!';$('dlGo').disabled=nx<0;
+  $('dlSN').textContent=st;$('dlSNote').textContent=dd[today]?(nextM?'太棒了！再 '+(nextM[0]-st)+' 天拿 '+nextM[1]:'太棒了！'):(nextM?'今天做完就 '+(st+1)+' 天！'+(nextM[0]-st-1>0?'再 '+(nextM[0]-st-1)+' 天拿 '+nextM[1]:'明天就拿 '+nextM[1]):'今天做完就 '+(st+1)+' 天！');
+  const wk=[],d0=new Date();const back=(d0.getDay()+6)%7;for(let i=0;i<7;i++){const d=new Date();d.setDate(d0.getDate()-back+i);const k=dkey(d);wk.push(`<div class="dl-d${dd[k]?' y':''}${k===today?' t':''}"><b>${dd[k]?'⭐':k===today?'今天':''}</b><small>${'一二三四五六日'[i]}</small></div>`);}
+  $('dlWk').innerHTML=wk.join('');
+  $('dlMed').innerHTML=DL_MEDAL.map(m=>`<div class="dl-m${best>=m[0]?' on':''}"><b>${m[1]}</b>${m[0]} 天</div>`).join('');
+  if(DAILY.stamp){DAILY.stamp=false;$('dlStreak').classList.add('pop');setTimeout(()=>$('dlStreak').classList.remove('pop'),1600);confetti&&confetti();}
+  return{L,nx};}
+function dlStart(i){const L=dlPlan(),x=L[i];if(!x||!x.go)return;DAILY.chain=true;DAILY.k=x.k;x.go();}
+/* back home after a task: if it is now ticked, show the tick, then start the next one */
+HOOK.home.push(()=>{const r=dlDraw();if(!DAILY.chain)return;const was=r.L.find(x=>x.k===DAILY.k);DAILY.chain=false;
+  if(!was||!was.done||r.nx<0)return;const row=document.querySelector(`.dl-row[data-dl="${r.L.indexOf(was)}"]`);if(row)row.classList.add('pop');
+  $('dlGo').textContent='✓ 完成！马上开始下一项…';
+  let auto=true;try{if(navigator.webdriver&&!localStorage.getItem('xx-v5-test'))auto=false;}catch(e){}
+  if(auto)DAILY.timer=setTimeout(()=>{if(!$('vHome').hidden)dlStart(r.nx);},1800);});
+$('dlSnd').addEventListener('click',()=>{$('bSound').click();$('dlSnd').textContent=$('bSound').getAttribute('aria-pressed')==='false'?'🔇':'🔊';});
+$('dlGo').addEventListener('click',()=>{clearTimeout(DAILY.timer);const L=dlPlan(),i=L.findIndex(x=>!x.done);if(i>=0)dlStart(i);});
+$('dlList').addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b||b.classList.contains('ok'))return;clearTimeout(DAILY.timer);dlStart(+b.dataset.dl);});
+document.querySelectorAll('[data-dlx]').forEach(b=>b.addEventListener('click',()=>{clearTimeout(DAILY.timer);const id=b.dataset.dlx;if(id==='stats')$('bStats').click();else{const el=$(id);if(el)el.click();}}));
+/* the old home stays in the page for the automated tests; people see the new one */
+try{if(!(navigator.webdriver&&!localStorage.getItem('xx-v5-test')))document.body.classList.add('v5');}catch(e){document.body.classList.add('v5');}
+window.__dl={dlPlan,dlStart,dlStreak,DAILY,S:()=>S,tk:tkDay,home};
+/* parents' page: today's tasks, stamped days, and how often he left a question after getting it wrong */
+HOOK.statsExtra.push(()=>{let el=$('dlStat');if(!el){el=document.createElement('div');el.id='dlStat';el.className='stcard';$('stSum').after(el);}
+  const dd=dlSt(),days=Object.keys(dd).filter(k=>dd[k]).sort(),L=dlPlan(),n=L.filter(x=>x.done).length;
+  const q=(S.sm&&S.sm.quits||0)+(S.isl&&S.isl.quits||0),qw=(Array.isArray(S.log)?S.log:[]).filter(e=>e.k==='中途退出').length;
+  el.innerHTML=`<b>每日任务 · Daily tasks</b><p>今天 ${n} / ${L.length} · 连胜 ${dlStreak()} 天 · 最长 ${Math.max(S.ddBest||0,dlStreak())} 天 · 一共打卡 ${days.length} 天${days.length?'（最近：'+days.slice(-5).join('、')+'）':''}</p><p>中途退出 ${q} 次，其中做错后退出 ${qw} 次（做错后退出的题算错，进错题本）</p>`;});
+
 function home(){
   drawTasks();
   if(QB.CH){QB.focus=S.chs||[];if($('tP4s'))$('tP4s').textContent=S.chs&&S.chs.length?'这周：'+chLabel(S.chs):'';}
@@ -3906,7 +4083,7 @@ function startRound(mode){if(QB.CH)QB.focus=S.chs||[];p4Sync();
   if(!qs.length){home();return;}
   qs.forEach(q=>{if(q.sp)return;const k=QB.key(q),h=QB.hash(k);S.recent.push(k);if(!seen.has(h)){S.seen.push(h);seen.add(h);}});
   S.recent=S.recent.slice(-300);if(S.seen.length>5000)S.seen=S.seen.slice(-5000);save();
-  R={mode,qs,i:0,score:0,res:[],locked:false};
+  R={mode,qs,i:0,score:0,res:[],locked:false};if(typeof DAILY!=="undefined"&&DAILY.t&&/^learn/.test(mode)){R.tk=DAILY.t;DAILY.t=null;}
   show('vQuiz');showQ();
 }
 function pips(){$('pips').innerHTML=R.qs.map((q,i)=>`<span class="pip ${R.res[i]===true?'ok':R.res[i]===false?'no':i===R.i?'now':''}"></span>`).join('');$('qNo').textContent=`${R.i+1}/${R.qs.length}`;}

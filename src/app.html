@@ -706,7 +706,7 @@ function startRound(mode){if(QB.CH)QB.focus=S.chs||[];p4Sync();
   if(!qs.length){home();return;}
   qs.forEach(q=>{if(q.sp)return;const k=QB.key(q),h=QB.hash(k);S.recent.push(k);if(!seen.has(h)){S.seen.push(h);seen.add(h);}});
   S.recent=S.recent.slice(-300);if(S.seen.length>5000)S.seen=S.seen.slice(-5000);save();
-  R={mode,qs,i:0,score:0,res:[],locked:false};
+  R={mode,qs,i:0,score:0,res:[],locked:false};if(typeof DAILY!=="undefined"&&DAILY.t&&/^learn/.test(mode)){R.tk=DAILY.t;DAILY.t=null;}
   show('vQuiz');showQ();
 }
 function pips(){$('pips').innerHTML=R.qs.map((q,i)=>`<span class="pip ${R.res[i]===true?'ok':R.res[i]===false?'no':i===R.i?'now':''}"></span>`).join('');$('qNo').textContent=`${R.i+1}/${R.qs.length}`;}

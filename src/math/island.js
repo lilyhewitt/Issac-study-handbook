@@ -112,7 +112,8 @@ function islStart(node){const s=islSt(),L=islRoad(),n=typeof node==='number'?L[n
   else if(n.t==='d'&&n.miss){kind='d';list=islSt().miss.slice(0,6).map(k=>({si:+k.split(':')[0],qi:+k.split(':')[1]})).filter(x=>ISL[x.si]&&ISL[x.si].qs[x.qi]);}
   else if(n.t==='d'){kind='d';list=islMix(n.from,5);}
   else return;
-  if(!list.length)return;IP={n,kind,list,i:0,ok:0,combo:0,first:true,again:n.t==='s'&&!!s.st[n.i]};show('vIslQ');islQ();}
+  if(!list.length)return;let i0=0;if(kind==='s'&&s.resume&&s.resume.si===n.i&&s.resume.i>0&&s.resume.i<list.length)i0=s.resume.i;if(kind==='s')s.resume=null;
+  IP={n,kind,list,i:i0,ok:0,combo:0,first:true,again:n.t==='s'&&!!s.st[n.i]};show('vIslQ');islQ();}
 /* mixed review: problems he got wrong first, then the rest, from the given stations */
 function islMix(from,k){const s=islSt(),all=[];from.forEach(si=>ISL[si].qs.forEach((q,qi)=>all.push({si,qi})));
   const miss=islShuf(all.filter(x=>s.miss.includes(x.si+':'+x.qi))),rest=islShuf(all.filter(x=>!s.miss.includes(x.si+':'+x.qi)));
@@ -181,7 +182,7 @@ function islWrong(btn,why){beep(false);IP.tries++;const k=IP.steps[IP.sx];if(k==
   if(btn){btn.classList.add('bad','shake');btn.disabled=true;setTimeout(()=>btn.classList.remove('shake'),400);}
   const tip=$('islTip');if(tip){tip.hidden=false;tip.className='isl-tip';tip.textContent=why||'再看一遍题目。';}
   /* v4.79: second wrong answer on the answer step: show the right answer and how to get it, read aloud; then he taps it */
-  if((k==='ans'||k==='pa')&&IP.tries>=2&&btn){const q=IP.q,good=IP.good,how=(k==='pa'&&q.pa&&q.pa.plan?q.pa.plan:q.plan)||[];
+  if((k==='ans'||k==='pa')&&IP.tries>=1&&btn){const q=IP.q,good=IP.good,how=(k==='pa'&&q.pa&&q.pa.plan?q.pa.plan:q.plan)||[];
     ansCard(String(good),Array.isArray(how)?how.join(' → '):String(how),'The answer is '+good,()=>{const o=[...document.querySelectorAll('[data-v]')].find(x=>x.dataset.v===good);if(o){o.classList.add('hint-ring');}});}}
 function islHint(){const q=IP.q,k=IP.steps[IP.sx];
   if(k==='ask')return'看最后一句问句，它问的是谁、问什么？';
@@ -226,7 +227,12 @@ function islChestEnd(){const s=islSt(),b=ICP.ok===3?'gold':'silver',old=s.ch[ICP
 
 /* ---------- events ---------- */
 $('islBack').addEventListener('click',home);
-$('islQBack').addEventListener('click',()=>{IP=null;ICP=null;islOpen();});
+/* v5.0: leaving after a wrong answer counts it as wrong; the stop starts again from where he left */
+$('islQBack').addEventListener('click',()=>{if(IP&&IP.n&&IP.n.t==='s'){const s=islSt();s.resume={si:IP.n.i,i:IP.i};
+    if(IP.first===false){const it=IP.list[IP.i],key=it.si+':'+it.qi;if(!s.miss.includes(key))s.miss.push(key);s.resume.i=IP.i+1;
+      const dk=dkey(new Date());if(!Array.isArray(S.log))S.log=[];S.log.push({d:dk,ts:Date.now(),c:'wp',t:'数学小岛 · Math Island',k:'中途退出',h:QB.hash('isl:'+key),ok:0,q:String(ISL[it.si].qs[it.qi].q||'').slice(0,160),a:'（做错后退出）',r:String(ISL[it.si].qs[it.qi].ans||'')});}
+    s.quits=(s.quits||0)+1;save();}
+  IP=null;ICP=null;islOpen();});
 $('islSide').addEventListener('click',e=>{if(e.target.closest('#islGo'))islStart(islCur());if(e.target.closest('#islBar'))barStart();});
 $('islMap').addEventListener('click',e=>{const n=e.target.closest('.isl-n'),c=e.target.closest('.isl-c');
   if(c){if(c.classList.contains('lock')){c.classList.remove('shake');void c.getBBox();c.classList.add('shake');return;}islChest(+c.dataset.c);return;}

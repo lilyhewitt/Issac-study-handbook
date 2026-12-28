@@ -81,7 +81,7 @@ function mapCommit(){const mode=R&&R.mode,cx=MAP.ctx;if(!cx||!/^(mlv:|mrv:|pplea
   const base=R.qs.filter(q=>!q.again).length,ok=R.qs.reduce((a,q,i)=>a+(!q.again&&R.res[i]?1:0),0),st=ok>=base?3:ok>=Math.ceil(base*.75)?2:1,M=S.map[cx.k];let was=true;
   if(cx.t==='l'){const nm=TR[cx.k].name(cx.i);was=M.lv[nm]!=null;M.lv[nm]=Math.max(+M.lv[nm]||0,st);}
   else if(cx.t==='r'){was=M.rv[cx.r]!=null;M.rv[cx.r]=Math.max(+M.rv[cx.r]||0,st);}
-  if(!was)MAP.walk=cx.idx;save();return{st,ok,base};}
+  if(!was)MAP.walk=cx.idx;if(cx.k==='w')tkDay().mnext=1;save();return{st,ok,base};}
 HOOK.done=()=>{mapCommit();};
 HOOK.finish=(n,s)=>{const mode=R.mode,cx=MAP.ctx;let m;if(cx&&cx.k==='w')tkDay().mnext=1;
   if(mode==='mrw'){tkDay().mrw=1;save();return false;}

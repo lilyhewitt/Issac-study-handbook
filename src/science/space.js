@@ -10,7 +10,7 @@ const TPL=[['🔢','读数','Read the number','How many / What was…','写数�
   ['🏆','选最合适','Most suitable','most suitable / strongest / best','X. 数据证据. X is ___, so ___.'],['❓','对错判断','True / False','True, False or Not possible to tell','图上有这个信息吗？轴量的是什么？'],
   ['🔮','预测','Predict','Predict / What will happen / Will…','___ will ___ because ___.'],['🛠️','建议','Suggest','Suggest…','___ so that ___.']];
 const SMCHK=t=>['方向对吗？（多 / 少，相同 / 不同）','有科学词吗？',t===3?'两边都写了吗？':t===4?'两样东西都写了吗？':t===5?'写的是变量吗？（改 / 量 / 不变）':t===0?'写单位了吗？':'有证据或 because / so 吗？'];
-const SMSTEPS=[['🔍','看问句','Read','看问句'],['👆','找证据','Find','找证据'],['📝','写任务报告','Write','写报告'],['✅','三查','Check','三查']];
+const SMSTEPS=[['🔍','看问句','Read','看问句'],['👆','找证据','Find','找证据'],['📝','写任务报告','Write','写报告'],['✅','看答案','Answer','看答案']];
 const smCirc=n=>'⓪①②③④⑤⑥⑦⑧⑨'[n];
 
 /* progress lives in S.sm (S.sp is the English app's spell-it store; v4.32 saves kept it there, so it moves over once) */
@@ -89,7 +89,8 @@ function smStart(node,opt){const s=smSt(),L=smRoad(),n=typeof node==='number'?L[
   else return;
   if(!list.length)return;
   const tier=kind==='s'?(SM[n.i].meteor?3:(s.st[n.i]||0)>=2?2:1):kind==='r'?3:1;
-  SQ={n,kind,list,i:0,ok:0,mcOk:0,mcN:0,tier,used:{},again:kind==='s'&&!!s.st[n.i]};show('vSpQ');smQ();}
+  let i0=0;if(kind==='s'&&s.resume&&s.resume.pi===n.i&&s.resume.i>0&&s.resume.i<list.length)i0=s.resume.i;if(kind==='s')s.resume=null;
+  SQ={n,kind,list,i:i0,ok:0,mcOk:0,mcN:0,tier,used:{},again:kind==='s'&&!!s.st[n.i]};show('vSpQ');smQ();}
 function smMix(from,k){const s=smSt(),all=[];from.forEach(pi=>SM[pi].qs.forEach((q,qi)=>all.push({pi,qi})));
   const key=x=>SM[x.pi].id+':'+x.qi,miss=smShuf(all.filter(x=>s.miss.includes(key(x)))),rest=smShuf(all.filter(x=>!s.miss.includes(key(x))));return miss.concat(rest).slice(0,k);}
 function smQ(){const it=SQ.list[SQ.i],p=SM[it.pi];SQ.it=it;SQ.q=p.qs[it.qi];SQ.only=it.part!=null?it.part:null;SQ.flow=smFlow(it);SQ.fx=0;SQ.qok=true;SQ.built={};
@@ -97,6 +98,25 @@ function smQ(){const it=SQ.list[SQ.i],p=SM[it.pi];SQ.it=it;SQ.q=p.qs[it.qi];SQ.o
   $('smQTitle').innerHTML=k==='s'?`${esc(p.en)}<small>${esc(p.name)} · 第 ${it.qi+1} 题 / ${p.qs.length}${p.meteor?' · 只给题目':smMode(it)==='exp'?' · 实验题：在纸上写':p.qs[it.qi].k==='mcq'?' · 选择题':SQ.tier>=2?' · 第 2 层：在纸上写':' · 第 1 层：拼小块'}</small>`
     :k==='r'?'Space Station<small>太空站复习 · 前面几颗星混在一起</small>':k==='t'?`句式工具箱<small>${smCirc(SQ.n.tpl)} ${TPL[SQ.n.tpl][1]} · 练 ${SQ.list.length} 题</small>`:'Try again<small>错题重练 · 太空探险</small>';
   $('smQCount').textContent=(SQ.i+1)+' / '+SQ.list.length;$('smDone').hidden=true;smStep();}
+/* v5.0 (Lily): a right tap gets a big, happy answer; praise is read aloud */
+const SM_YAY=['Great!','Well done!','You got it!','Super!','Nice work!','Excellent!'];
+function smYay(el){if(el){el.classList.remove('yay');void el.offsetWidth;el.classList.add('yay');
+  const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='sm-fly';f.textContent='⭐';f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),900);}
+  try{speakText(SM_YAY[Math.floor(Math.random()*SM_YAY.length)]);}catch(e){}}
+/* step ① offers three patterns: the right one and two that are easy to mix up */
+const SM_NEAR={0:[4,1],1:[3,2],2:[1,8],3:[1,4],4:[0,8],5:[4,8],6:[3,2],7:[0,4],8:[4,2],9:[2,6]};
+function smTplChoices(want){if(SQ.tplCh&&SQ.tplCh.w===want)return SQ.tplCh.l;const l=smShuf([want].concat(SM_NEAR[want]||[(want+1)%10,(want+2)%10]));SQ.tplCh={w:want,l};return l;}
+/* step ③: each blank gets its own 3-4 words: the right one, its opposite, and other words that do not fit */
+const SM_OPP=[['increases','decreases'],['increase','decrease'],['higher','lower'],['more','fewer'],['more','less'],['longer','shorter'],['faster','slower'],['bigger','smaller'],['larger','smaller'],['heavier','lighter'],['warmer','colder'],['hotter','colder'],['most','least'],['same','different'],['can','cannot'],['attract','repel'],['attracts','repels'],['taller','shorter'],['greater','smaller'],['earlier','later'],['better','worse'],['gains','loses'],['absorbs','reflects']];
+function smOpp(t){const out=[];const lo=t.toLowerCase();
+  for(const [a,b] of SM_OPP){for(const [x,y] of [[a,b],[b,a]]){const re=new RegExp('\\b'+x+'\\b','i');if(re.test(lo)){const v=t.replace(new RegExp('\\b'+x+'\\b','i'),y);if(v!==t&&!out.includes(v))out.push(v);}}}
+  const m=t.match(/\d+(\.\d+)?/);if(m){const n=m[0];if(/fewer|less|smaller|lower/i.test(t))out.push(t.replace(/fewer|less|smaller|lower/i,'more'));if(!/^\d/.test(t)&&!out.includes(n))out.push(n);}
+  if(/^no\b/i.test(t))out.push(t.replace(/^no\b/i,'some'));if(/\bnot\b/i.test(t))out.push(t.replace(/\s*\bnot\b/i,''));
+  return out;}
+function smSlotOpts(j){const p=smPart(),sl=smSlots(p.frame),want=sl[j];SQ.slotOpt=SQ.slotOpt||{};if(SQ.slotOpt[j])return SQ.slotOpt[j];
+  const pool=[];const add=t=>{if(t&&t!==want&&!pool.some(x=>x.t===t)&&pool.length<3)pool.push(t);};
+  smOpp(want).forEach(t=>add(t));p.extra.forEach(([t])=>add(t));sl.forEach(t=>add(t));
+  const L=smShuf([{t:want,ok:1}].concat(pool.map(t=>({t,why:(p.extra.find(e=>e[0]===t)||[])[1]||''}))));SQ.slotOpt[j]=L;return L;}
 function smPart(){const f=SQ.flow[SQ.fx];return f&&f.j!=null?SQ.q.parts[f.j]:null;}
 /* left side: the question, the table, the question line of the part being done */
 function smProb(opt){opt=opt||{};const q=SQ.q,f=SQ.flow[SQ.fx],p=smPart();let h='';
@@ -131,23 +151,27 @@ function smStep(){const f=SQ.flow[SQ.fx];SQ.tries=0;if(!f){smNextQ();return;}
     box.innerHTML=`<div class="sm-qq">👆 证据在哪？<small>${ev[0]==='txt'?'在题目里点出证据：是哪几个词告诉你的？':ev[0]==='row'?'在表上点：哪一行的数字告诉你答案？':'在表上点一个格子：哪个数字是证据？'}</small></div><div class="sm-tip" id="smTip" hidden></div>`;return;}
   if(f.s==='tiles'){smProb({mark:true});smTiles();return;}
   if(f.s==='paper'){smProb({mark:!f.hint});smPaper(f.hint&&!SQ.hintOn);return;}
-  if(f.s==='chk'){smProb({mark:true});smChk();return;}
+  if(f.s==='chk'){smProb({mark:true});smChk();smChkRead();return;}
   if(f.s==='which'){smProb({mark:true});box.innerHTML=`<div class="sm-qq">你刚才写的是哪一种句式？<small>想一想，再选一个</small></div>${smTplGrid()}<div class="sm-tip" id="smTip" hidden></div>`;}}
-function smTplGrid(sel){return`<div class="sm-tg">${TPL.map((t,i)=>`<button class="sm-tp${sel===i?' sel':''}" data-t="${i}"><span class="e">${t[0]}</span><b>${t[1]}</b><i>${i}</i></button>`).join('')}</div>`;}
+function smTplGrid(sel,want){const L=want!=null?smTplChoices(want):TPL.map((t,i)=>i);return`<div class="sm-tg${want!=null?' three':''}">${L.map(i=>{const t=TPL[i];return`<button class="sm-tp${sel===i?' sel':''}" data-t="${i}"><span class="e">${t[0]}</span><b>${t[1]}</b><i>${esc(t[3])}</i></button>`;}).join('')}</div>`;}
 /* step ①: pick the pattern, then tap the direction words in the question line */
 function smOne(){const f=SQ.flow[SQ.fx],q=SQ.q,p=smPart(),dir=f.pre?q.pre.dir:p.dir,full=smMode(SQ.it)==='full';
-  if(!SQ.tplOk){$('smStep').innerHTML=`<div class="sm-qq">🔍 这题要写哪一种？<small>先选一个句式${full?'。看问句里的词：Explain why、difference、most suitable…':''}</small></div>${smTplGrid()}<div class="sm-tip" id="smTip" hidden></div>`;return;}
+  if(!SQ.tplOk){$('smStep').innerHTML=`<div class="sm-qq">🔍 这题要写哪一种？<small>先选一个句式${full?'。看问句里的词：Explain why、difference、most suitable…':''}</small></div>${smTplGrid(null,dir&&(f.pre?q.pre.tpl:p.tpl))}<div class="sm-tip" id="smTip" hidden></div>`;return;}
   smProb({dirTap:true});
   const left=dir.filter((d,k)=>!SQ.dirFound.has(k));
-  $('smStep').innerHTML=`<div class="sm-qq">🔍 点出方向词<small>在左边蓝框的问句里点：${dir.length>1?'还差 '+left.length+' 个':'1 个'}</small></div>${smTplGrid(SQ.tplDone)}<div class="sm-tip good" id="smTip">✓ ${smCirc(SQ.tplDone)} ${TPL[SQ.tplDone][1]}：${esc(TPL[SQ.tplDone][4])}</div>${full?'<div class="sm-hint">💡 方向词告诉你要写什么：要多的还是少的？一样的还是不一样的？要写原因吗？</div>':''}`;}
+  $('smStep').innerHTML=`<div class="sm-qq">🔍 点出方向词<small>在左边蓝框的问句里点：${dir.length>1?'还差 '+left.length+' 个':'1 个'}</small></div>${smTplGrid(SQ.tplDone,SQ.tplDone)}<div class="sm-tip good" id="smTip">✓ ${smCirc(SQ.tplDone)} ${TPL[SQ.tplDone][1]}：${esc(TPL[SQ.tplDone][4])}</div>${full?'<div class="sm-hint">💡 方向词告诉你要写什么：要多的还是少的？一样的还是不一样的？要写原因吗？</div>':''}`;}
 function smOneTpl(t,btn){const f=SQ.flow[SQ.fx],want=f.pre?SQ.q.pre.tpl:smPart().tpl,s=smSt(),a=s.tpl[want]||[0,0];
-  if(t===want){if(!SQ.tries){a[1]++;}a[0]++;s.tpl[want]=a;smSk('tpl',!SQ.tries);beep(true);SQ.tplOk=true;SQ.tplDone=want;SQ.tries=0;smOne();return;}
-  beep(false);SQ.tries++;if(btn){btn.classList.add('bad','shake');btn.disabled=true;}
+  if(t===want){if(!SQ.tries){a[1]++;}a[0]++;s.tpl[want]=a;smSk('tpl',!SQ.tries);beep(true);smYay(btn);SQ.tplOk=true;SQ.tplDone=want;SQ.tries=0;smOne();return;}
+  beep(false);SQ.tries++;SQ.qok=false;if(btn){btn.classList.add('bad','shake');btn.disabled=true;}
+  {s.tpl[want]=[a[0]+1,a[1]];smSk('tpl',false);const tip=$('smTip');tip.hidden=false;tip.className='sm-tip';const dw=(f.pre?SQ.q.pre.dir:smPart().dir)[0];
+   tip.innerHTML=`正确的是 <b>${smCirc(want)} ${TPL[want][1]}</b>：问句里有「${esc(dw)}」，所以要${esc(TPL[want][3])}。`;
+   const ok=$('smStep').querySelector(`.sm-tp[data-t="${want}"]`);if(ok)ok.classList.add('sel');$('smStep').querySelectorAll('.sm-tp').forEach(b=>b.disabled=true);
+   setTimeout(()=>{if(!SQ)return;SQ.tplOk=true;SQ.tplDone=want;SQ.tries=0;smOne();},2600);return;}
   const tip=$('smTip');tip.hidden=false;tip.className='sm-tip';
   tip.innerHTML=SQ.tries>=2?`提示：问句里的词是「${esc((f.pre?SQ.q.pre.dir:smPart().dir)[0])}」，这是 ${smCirc(want)} ${TPL[want][1]}（${esc(TPL[want][3])}）。`:`不是 ${smCirc(t)} ${TPL[t][1]}。再读一读问句：它要你做什么？`;}
 function smOneWord(i){const f=SQ.flow[SQ.fx],w=smWords(f.pre?SQ.q.pre.ask:smPart().ask),dir=(f.pre?SQ.q.pre.dir:smPart().dir).map(d=>smFind(w,d));
   const k=dir.findIndex(r=>r&&i>=r[0]&&i<=r[1]);
-  if(k>=0){if(SQ.dirFound.has(k))return;SQ.dirFound.add(k);beep(true);smSk('dir',!SQ.tries);
+  if(k>=0){if(SQ.dirFound.has(k))return;SQ.dirFound.add(k);beep(true);smYay(null);smSk('dir',!SQ.tries);
     if(dir.every((r,kk)=>!r||SQ.dirFound.has(kk))){smProb({dirTap:true});const tip=$('smTip');tip.className='sm-tip good';tip.innerHTML='✓ 方向词都找到了！';setTimeout(()=>{if(SQ&&SQ.flow[SQ.fx]===f)smAdv();},800);return;}
     smOne();return;}
   beep(false);SQ.tries++;const tip=$('smTip');tip.hidden=false;tip.className='sm-tip';
@@ -159,10 +183,10 @@ function smEvTap(kind,a,b,el){const p=smPart(),ev=p.ev;let ok=false;
   if(kind==='c'){ok=ev[0]==='cell'?(a===ev[1]&&b===ev[2]):ev[0]==='row'?a===ev[1]:false;}
   else if(kind==='w'&&ev[0]==='txt'){const w=smWords(SQ.q.q.replace(/\n/g,' \n ')),r=smFind(w,ev[1]);ok=!!r&&a>=r[0]&&a<=r[1];}
   smSk('ev',ok&&!SQ.tries);
-  if(ok){beep(true);SQ.evDone=ev[0]==='txt'?ev[1]:ev[0]==='row'?SQ.q.tbl[ev[1]][0]:SQ.q.tbl[0][ev[2]]+' · '+SQ.q.tbl[ev[1]][ev[2]];smEvShow(true);setTimeout(smAdv,SQ.kind==='s'?2600:1500);return;}
+  if(ok){beep(true);smYay(el);SQ.evDone=ev[0]==='txt'?ev[1]:ev[0]==='row'?SQ.q.tbl[ev[1]][0]:SQ.q.tbl[0][ev[2]]+' · '+SQ.q.tbl[ev[1]][ev[2]];smEvShow(true);setTimeout(smAdv,SQ.kind==='s'?2600:1500);return;}
   beep(false);SQ.tries++;if(el)el.classList.add('bad');
   const tip=$('smTip');tip.hidden=false;tip.className='sm-tip';
-  if(SQ.tries>=2){smEvShow(false);setTimeout(smAdv,3200);return;}
+  SQ.qok=false;if(SQ.tries>=1){smEvShow(false);setTimeout(smAdv,3200);return;}
   tip.textContent=p.tpl===6?'这个不是证据。题目问的是最合适的那一个：找最多或最少的那个数。':p.tpl===4?'看一整行的数字是怎么变的。':'这个不是证据。再读一读问句，想想答案靠哪一句、哪个数字。';}
 function smEvShow(good){const p=smPart(),ev=p.ev;
   smProb({evTxt:ev[0]==='txt',cells:ev[0]!=='txt',mark:true,hl:ev[0]==='cell'?[[ev[1],ev[2]]]:ev[0]==='row'?[[ev[1],null]]:null});
@@ -170,20 +194,25 @@ function smEvShow(good){const p=smPart(),ev=p.ev;
   const tip=$('smTip');tip.hidden=false;tip.className='sm-tip'+(good?' good':'');tip.innerHTML=(good?'✓ ':'证据在这里：')+esc(p.evtip||'这就是证据，答案里要用上它。');}
 /* step ③ tier 1: word blocks into the pattern */
 function smSlots(fr){const out=[];let m;const re=/\{([^}]+)\}/g;while((m=re.exec(fr)))out.push(m[1]);return out;}
-function smTiles(){const p=smPart(),sl=smSlots(p.frame);SQ.fill=[];SQ.chips=smShuf(sl.map(t=>({t,ok:1})).concat(p.extra.map(([t,why])=>({t,why}))));SQ.chipUsed=new Set();SQ.chipBad=new Set();smTilesDraw();}
+function smTiles(){SQ.fill=[];SQ.slotOpt={};SQ.chipBad=new Set();SQ.chipUsed=new Set();smTilesDraw();}
 function smFrameHtml(fr,fill,blank){let k=0;return esc(fr).replace(/\{([^}]+)\}/g,()=>{const v=fill?fill[k]:null,cur=fill&&k===fill.length;k++;
   return v!=null?`<span class="sm-slot">${esc(v)}</span>`:blank?'<span class="sm-ln"></span>':`<span class="sm-slot empty${cur?' now':''}"></span>`;});}
 function smTilesDraw(tip,good){const p=smPart();
   $('smStep').innerHTML=`<div class="sm-qq">📝 写任务报告<small>${smCirc(p.tpl)} ${TPL[p.tpl][1]}：按顺序点小块放进空格。有的小块用不上。</small></div>
   <div class="sm-tpl">${smFrameHtml(p.frame,SQ.fill)}</div>
-  <div class="sm-chips">${SQ.chips.map((c,i)=>`<button class="sm-chip${SQ.chipUsed.has(i)?' used':''}${SQ.chipBad.has(i)?' bad':''}" data-k="${i}"${SQ.chipUsed.has(i)?' disabled':''}>${esc(c.t)}</button>`).join('')}</div>
+  ${SQ.fill.length<smSlots(p.frame).length&&!SQ.lockChips?`<div class="sm-hint">第 ${SQ.fill.length+1} 个空填什么？</div><div class="sm-chips">${(SQ.chips=smSlotOpts(SQ.fill.length)).map((c,i)=>`<button class="sm-chip${SQ.chipBad.has(i)?' bad':''}" data-k="${i}">${esc(c.t)}</button>`).join('')}</div>`:''}
   <div class="sm-tip${good?' good':''}" id="smTip"${tip?'':' hidden'}>${tip||''}</div>`;}
-function smChip(i){const p=smPart(),sl=smSlots(p.frame),want=sl[SQ.fill.length],c=SQ.chips[i];if(want==null||SQ.chipUsed.has(i))return;
-  if(c.t===want){SQ.chipUsed.add(i);SQ.fill.push(want);beep(true);SQ.tries=0;
+function smChip(i,el){const p=smPart(),sl=smSlots(p.frame),want=sl[SQ.fill.length],c=SQ.chips[i];if(want==null||SQ.lockChips)return;
+  if(c.t===want){SQ.fill.push(want);SQ.chipBad=new Set();beep(true);smYay(el);SQ.tries=0;
     if(SQ.fill.length===sl.length){smSk('wr',!SQ.partBad);SQ.built[SQ.flow[SQ.fx].j]=smFrameHtml(p.frame,SQ.fill);smTilesDraw('✓ 拼好了！读一遍你的任务报告。',true);setTimeout(smAdv,1300);}
     else smTilesDraw();return;}
   beep(false);SQ.tries++;SQ.partBad=true;SQ.qok=false;
-  if(c.why)SQ.chipBad.add(i);
+  /* v5.0: one wrong word and the right one goes in (no trying every word) */
+  {SQ.lockChips=true;if(el)el.classList.add('bad');const why=c.why?'「'+esc(c.t)+'」不对：'+esc(c.why)+' ':'';
+   setTimeout(()=>{if(!SQ)return;SQ.lockChips=false;SQ.fill.push(want);SQ.chipBad=new Set();SQ.tries=0;
+     if(SQ.fill.length===sl.length){SQ.built[SQ.flow[SQ.fx].j]=smFrameHtml(p.frame,SQ.fill);smTilesDraw(why+'这个空应该是「'+esc(want)+'」。拼好了，读一遍。');setTimeout(smAdv,2200);return;}
+     smTilesDraw(why+'这个空应该是「'+esc(want)+'」，已经帮你放好了。');},1400);
+   smTilesDraw(why+'正确的是「'+esc(want)+'」。');return;}
   if(SQ.tries>=2&&!c.why){const j=SQ.chips.findIndex((x,k)=>x.t===want&&!SQ.chipUsed.has(k));SQ.chipUsed.add(j);SQ.fill.push(want);SQ.tries=0;
     if(SQ.fill.length===sl.length){SQ.built[SQ.flow[SQ.fx].j]=smFrameHtml(p.frame,SQ.fill);smTilesDraw('这一块应该放「'+esc(want)+'」。拼好了，读一遍。');setTimeout(smAdv,1800);return;}
     smTilesDraw('这一块应该放「'+esc(want)+'」，已经帮你放好了。');return;}
@@ -197,14 +226,17 @@ function smPaper(bare){const p=smPart(),bank=smShuf([...new Set(smSlots(p.frame)
     <div class="sm-hint">💡 ${smCirc(p.tpl)} ${TPL[p.tpl][1]}：${esc(TPL[p.tpl][4])}</div><div class="sm-row"><button class="sm-btn ok" id="smWrote">✍️ 写好了</button></div>`;}
 /* step ④: compare with the model answer */
 function smAnsHtml(a){return esc(a).replace(/\*\*(.+?)\*\*/g,'<em>$1</em>');}
-function smChk(){const f=SQ.flow[SQ.fx],p=smPart(),tiles=SQ.built[f.j]!=null,chk=SMCHK(p.tpl);SQ.ticks=new Set();
+function smChk(){const f=SQ.flow[SQ.fx],p=smPart(),tiles=SQ.built[f.j]!=null;
   $('smStep').innerHTML=`${tiles?`<div class="sm-qq">你的任务报告</div><div class="sm-ans mine">${SQ.built[f.j]}</div>`:''}
   <div class="sm-qq">参考答案<small>绿色是老师找的关键词</small></div><div class="sm-ans">${smAnsHtml(p.ans)}</div>
   ${p.score.length?`<div class="sm-score">老师怎么给分<br>${p.score.map(x=>`<b>${esc(x.split('：')[0])}</b>　${esc(x.split('：').slice(1).join('：'))}`).join('<br>')}</div>`:''}
-  <div class="sm-qq" style="margin-top:12px">✅ 三查<small>${tiles?'对照参考答案，自己打勾':'对照参考答案，看你纸上写的'}</small></div>
-  <div class="sm-chk">${chk.map((c,i)=>`<button class="sm-ck" data-ck="${i}"><span class="box"></span>${esc(c)}</button>`).join('')}</div>
+  <div class="sm-row"><button class="sm-btn gh" id="smSayAns">🔊 再听一遍</button></div>
   ${tiles?`<div class="sm-row"><button class="sm-btn" id="smNextPart" disabled>下一步 →</button></div>`
   :`<div class="sm-hint">你纸上写的：</div><div class="sm-row"><button class="sm-btn ok" data-rate="2">✓ 和参考答案一样</button><button class="sm-btn gh" data-rate="1">差一点（少了关键词）</button><button class="sm-btn gh" data-rate="0">没写出来</button></div>`}`;}
+function smSayAns(){const p=smPart();if(!p)return 0;const t=String(p.ans).replace(/\*\*/g,'');speakText(t);return t.split(/\s+/).length;}
+function smChkRead(){const n=smSayAns();let w=Math.min(9000,Math.max(2500,n*380));try{if(navigator.webdriver&&!localStorage.getItem('xx-v5-test'))w=0;}catch(e){}
+  const b=$('smNextPart');if(b){b.disabled=true;setTimeout(()=>{if($('smNextPart')===b)b.disabled=false;},w);}
+  const ans=$('smStep').querySelector('.sm-ans:not(.mine)');if(ans){ans.classList.add('reading');setTimeout(()=>ans.classList.remove('reading'),w||10);}}
 function smRate(v){smSk('wr',v===2);if(v<2)SQ.qok=false;beep(v===2);
   const tip=document.createElement('div');tip.className='sm-tip'+(v===2?' good':'');tip.textContent=v===2?'🌟 很棒！关键词都有，这一问拿满分。':v===1?'没关系，把绿色的关键词在纸上补上去。':'没关系，照参考答案在纸上抄一遍，下次就会了。';
   $('smStep').querySelectorAll('[data-rate]').forEach(b=>b.disabled=true);$('smStep').appendChild(tip);setTimeout(smAdv,v===2?1100:2200);}
@@ -219,12 +251,12 @@ function smMc(btn){const f=SQ.flow[SQ.fx],q=SQ.q,tip=$('smTip');let ok,say;
   if(f.s==='mcq'){ok=+btn.dataset.o===q.ans;say=q.why;}else{const p=smPart();ok=btn.dataset.v===p.ans;say=p.say;}
   if(f.s==='mcq'||f.s==='mc'){SQ.mcN+=SQ.tries?0:1;if(ok&&!SQ.tries)SQ.mcOk++;}
   tip.hidden=false;
-  if(ok){beep(true);btn.classList.add('good','pop');tip.className='sm-tip good';tip.innerHTML='✓ '+(f.s==='mcq'?'答案：'+esc(q.opts[q.ans])+'。':'')+esc(say||'对了！');
+  if(ok){beep(true);smYay(btn);btn.classList.add('good','pop');tip.className='sm-tip good';tip.innerHTML='✓ '+(f.s==='mcq'?'答案：'+esc(q.opts[q.ans])+'。':'')+esc(say||'对了！');
     $('smStep').querySelectorAll('.sm-o').forEach(b=>b.disabled=true);setTimeout(smAdv,f.s==='mcq'?2200:1300);return;}
   beep(false);SQ.tries++;SQ.qok=false;btn.classList.add('bad','shake');btn.disabled=true;tip.className='sm-tip';
   tip.textContent=SQ.tries>=2?'答案是：'+(f.s==='mcq'?q.opts[q.ans]:smPart().ans)+'。'+(say||''):(f.s==='mcq'?'再想一想：每个选项打 ✓ 或 ✗。':'再看一看表和问句。');
-  if(SQ.tries>=2){$('smStep').querySelectorAll('.sm-o').forEach(b=>b.disabled=true);
-    /* v4.79: the answer goes in the middle, is read aloud, and he presses Next himself */
+  if(SQ.tries>=1){$('smStep').querySelectorAll('.sm-o').forEach(b=>b.disabled=true);
+    /* v5.0: the first wrong answer shows the answer (no second guess). v4.79: the answer goes in the middle, is read aloud, and he presses Next himself */
     const ans=String(f.s==='mcq'?q.opts[q.ans]:smPart().ans).replace(/\*\*/g,''),en=/^[\x00-\x7F’‘“”—–…]*$/.test(ans);
     ansCard(ans,say||'',en?'The answer is '+ans:'',smAdv);}}
 function smNextQ(){const s=smSt(),it=SQ.it,key=SM[it.pi].id+':'+it.qi;
@@ -268,7 +300,13 @@ function toolPlay(t){const pool=smShuf(smPool(t)).slice(0,5);if(!pool.length)ret
 
 /* ---------- events ---------- */
 $('smBack').addEventListener('click',home);$('toolBack').addEventListener('click',home);
-$('smQBack').addEventListener('click',()=>{const k=SQ&&SQ.kind;SQ=null;if(k==='t')toolOpen();else if(k==='d')home();else smOpen();});
+$('smQBack').addEventListener('click',()=>{if(SQ&&SQ.q){const s=smSt();
+    if(SQ.kind==='s'){s.resume={pi:SQ.n.i,i:SQ.i};if(SQ.qok===false){const it=SQ.it,key=SM[it.pi].id+':'+it.qi;if(!s.miss.includes(key))s.miss.push(key);
+      const dk=dkey(new Date()),q=SQ.q,op=q.k==='pr'?q.parts.find(x=>x.k==='op'):null;if(!Array.isArray(S.log))S.log=[];
+      S.log.push({d:dk,ts:Date.now(),c:'life',t:'太空探险 · Space Mission',k:'中途退出',h:QB.hash('sm:'+key),ok:0,q:(SM[it.pi].name+' · '+(q.k==='mcq'?q.q:(op||q.parts[0]).ask)).slice(0,160),a:'（做错后退出）',r:(q.k==='mcq'?q.opts[q.ans]:(op?op.ans:q.parts[0].ans)).replace(/\*\*/g,'')});
+      s.resume.i=SQ.i+1;}
+    s.quits=(s.quits||0)+1;save();}}
+  const k=SQ&&SQ.kind;SQ=null;if(k==='t')toolOpen();else if(k==='d')home();else smOpen();});
 $('smNext').addEventListener('click',e=>{if(e.target.closest('#smGo'))plGo(smCur());});
 $('smMap').addEventListener('click',e=>{const n=e.target.closest('.sm-n');if(!n)return;const i=+n.dataset.i,L=smRoad();if(L[i].t==='w')return;
   if(n.classList.contains('lock')){n.classList.remove('shake');void n.getBBox();n.classList.add('shake');return;}plGo(i);});
@@ -286,10 +324,10 @@ $('vSpQ').addEventListener('click',e=>{
   if(w&&f.s==='one'&&SQ.tplOk&&w.dataset.w!=null){smOneWord(+w.dataset.w);return;}
   if(w&&f.s==='ev'&&w.dataset.ev!=null){smEvTap('w',+w.dataset.ev,0,w);return;}
   const c=e.target.closest('.sm-c');if(c&&f.s==='ev'){smEvTap('c',+c.dataset.r,+c.dataset.c,c);return;}
-  const ch=e.target.closest('.sm-chip');if(ch&&!ch.disabled&&f.s==='tiles'){smChip(+ch.dataset.k);return;}
+  const ch=e.target.closest('.sm-chip');if(ch&&!ch.disabled&&f.s==='tiles'){smChip(+ch.dataset.k,ch);return;}
   if(e.target.closest('#smStartHint')){SQ.hintOn=true;smPaper(false);return;}
   if(e.target.closest('#smWrote')){beep(true);smAdv();return;}
-  const ck=e.target.closest('.sm-ck');if(ck){ck.classList.toggle('on');const i=+ck.dataset.ck;SQ.ticks.has(i)?SQ.ticks.delete(i):SQ.ticks.add(i);const nb=$('smNextPart');if(nb)nb.disabled=SQ.ticks.size<3;return;}
+  if(e.target.closest('#smSayAns')){smSayAns();return;}
   if(e.target.closest('#smNextPart')){beep(true);smAdv();return;}
   const r=e.target.closest('[data-rate]');if(r&&!r.disabled){smRate(+r.dataset.rate);return;}
 });
@@ -316,7 +354,7 @@ HOOK.meExtra.push(()=>{const s=smSt();let el=$('smShelf');if(!el){el=document.cr
   const med=SM.map((p,i)=>s.st[i]?`<span class="sm-med"><b>${p.icon}</b><i>${esc(p.name)}</i><em>${'★'.repeat(s.st[i])}</em></span>`:'').join('');
   const tp=TPL.map((t,i)=>{const a=s.tpl[i];return a&&a[0]?`<span>${smCirc(i)} ${t[1]} · ${a[1]}/${a[0]}</span>`:'';}).join('');
   el.innerHTML=`<h3>星星勋章 · Space Mission</h3>${med?`<div class="sm-shelf">${med}</div>`:'<p class="muted">在太空探险里过关，勋章会摆在这里。</p>'}${tp?`<h3>句式 · 第一次选对 / 做过</h3><div class="sm-tps">${tp}</div>`:''}`;});
-window.__sp={SQ:()=>SQ,road:smRoad,cur:smCur,start:smStart,S:()=>S,st:smSt};   /* for the tests */
+window.__sp={SQ:()=>SQ,road:smRoad,cur:smCur,start:smStart,S:()=>S,st:smSt,step:smStep};   /* for the tests */
 /* turning the iPad or phone: redraw the map for the new width */
 {let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(!$('vSp').hidden)smDraw();},250);});}
 

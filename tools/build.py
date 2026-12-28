@@ -137,6 +137,25 @@ def edition(app):
         i = s.index('</style>')
         s = s[:i] + read('math', 'island.css') + read('math', 'ocean.css') + s[i:]
         s = rep(s, 'function home(){', read('math', 'island-icons.js') + '\n' + read('math', 'island-data.js') + '\n' + read('math', 'island-fig.js') + '\n' + read('math', 'island.js') + '\n' + read('math', 'bar2.js') + '\n' + read('math', 'path.js') + '\nfunction home(){')
+    # v5.0 daily-task home: header with the app name, five tasks for today, streak card, small entries
+    NAME = {'science': '科学 Science', 'english': '英文 English', 'math': '数学 Math'}[app]
+    MORE = {'science': [('tSp', '🚀 闯关地图'), ('tRedo', '🔁 错题'), ('tTool', '🧰 工具箱'), ('tCards', '🃏 问答卡'), ('tLab', '🔬 实验室'), ('stats', '⭐ 我的进步')],
+            'english': [('tRail', '🚂 单词地图'), ('tRedo', '🔁 错题'), ('tWW', '✏️ 写作'), ('tGram', '📝 语法'), ('tRead', '📖 阅读'), ('stats', '⭐ 我的进步')],
+            'math':    [('tIsl', '🏝 数学小岛'), ('tRedo', '🔁 错题'), ('tBar', '📊 线段图'), ('tP4', '4A 预习'), ('stats', '⭐ 我的进步')]}[app]
+    html = read('shared', 'daily.html').replace('__APPNAME__', NAME).replace('__MORE__', ''.join('<button data-dlx="%s">%s</button>' % m for m in MORE))
+    s = rep(s, '    <div class="top">\n      <div>\n        <a class="backlink"', html + '    <div class="top">\n      <div>\n        <a class="backlink"')
+    i = s.rindex('</style>', 0, s.index('<div class="app">'))
+    s = s[:i] + read('shared', 'daily.css') + s[i:]
+    s = rep(s, 'function home(){', read('shared', 'daily.js') + '\nfunction home(){')
+    # v5.0 plain look, last so it wins: white by day, black by night, one accent per app
+    ACC = {'science': ('#7B4FE0', '#5A34B8', '#EFE9FD', '#A788FF', '#7B5CE0', '#241B3D'),
+           'english': ('#2F6FED', '#1F4FB8', '#E6EEFD', '#6B97FF', '#4A74D8', '#18233D'),
+           'math':    ('#E8731C', '#B85410', '#FDEEDF', '#FF9A4D', '#D9772E', '#3A2614')}[app]
+    css = read('shared', 'plain.css')
+    for k, v in zip(('__ACCNT__', '__ACCND__', '__ACCN__', '__ACCT__', '__ACCD__', '__ACC__'), (ACC[5], ACC[4], ACC[3], ACC[2], ACC[1], ACC[0])):
+        css = css.replace(k, v)
+    i = s.rindex('</style>', 0, s.index('<div class="app">'))
+    s = s[:i] + css + s[i:]
     return s
 
 def page(app, db):

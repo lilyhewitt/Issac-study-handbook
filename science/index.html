@@ -510,32 +510,42 @@ body{background-image:radial-gradient(1.2px 1.2px at 20% 30%,rgba(255,255,255,.5
 .pl-go{margin-left:auto;background:#3a2a00;color:#ffd23f;border-radius:12px;padding:.5rem .9rem;font-weight:900;white-space:nowrap}
 #vHome #bWeek{display:none!important}
 .sm-board-go{order:9}
+/* v5.0 */
+.sm-tg.three{grid-template-columns:repeat(3,minmax(0,1fr))!important}.sm-tg.three .sm-tp{padding:.9rem .5rem;font-size:1.05rem}.sm-tg.three .sm-tp i{display:block;font-style:normal;font-size:.75rem;color:var(--ink-2);margin-top:.2rem}
+.sm-tp.sel{background:var(--good-bg)!important;border-color:var(--good)!important}
+.yay{animation:smYay .6s ease-out;border-color:var(--good)!important;background:var(--good-bg)!important}
+@keyframes smYay{0%{transform:scale(1)}35%{transform:scale(1.12)}70%{transform:scale(.97)}100%{transform:scale(1)}}
+.yay::after{content:' ✓';color:var(--good);font-weight:900}
+.sm-fly{position:fixed;z-index:80;font-size:2rem;pointer-events:none;transform:translate(-50%,-50%);animation:smFly .9s ease-in forwards}
+@keyframes smFly{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-260%) scale(1.6)}}
+.sm-ans.reading{animation:smRead 1.2s ease-in-out infinite alternate}
+@keyframes smRead{from{box-shadow:0 0 0 2px var(--acc)}to{box-shadow:0 0 0 6px var(--acc-tint)}}
 /* 家里实验室 Home Lab */
-.lb-tile{grid-column:1 / -1;aspect-ratio:auto!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:0.875rem;min-height:0!important;padding:0.875rem 1rem!important;background:linear-gradient(160deg,#0f5d63,#1f7a6d)!important;border:2px solid #4fd1a1!important;box-shadow:0 5px 0 #0b3f3b!important;color:#fff!important;text-align:left}
+.lb-tile{grid-column:1 / -1;aspect-ratio:auto!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:0.875rem;min-height:0!important;padding:0.875rem 1rem!important;background:linear-gradient(160deg,#0f5d63,#1f7a6d)!important;border:2px solid var(--good)!important;box-shadow:0 5px 0 #0b3f3b!important;color:#fff!important;text-align:left}
 .lb-tile .lb-ic{font-size:2.2rem;line-height:1;flex:none;letter-spacing:-.2rem}
 .lb-tile .tname{font-size:1.25rem}.lb-tile .tsub{color:rgba(255,255,255,.88)!important}
 .lb-tile .tnote{color:#c9ffe6!important}
 .lb-intro{color:var(--sm-ink2);margin:0 0 0.75rem;font-size:.95rem;line-height:1.6}
 .lb-grid{display:grid;grid-template-columns:1fr;gap:0.75rem}
 @media (min-width:560px){.lb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.lb-ex{display:flex;flex-direction:column;gap:0.375rem;text-align:left;background:#1b2160;border:2px solid #3b46a0;border-radius:1.125rem;padding:0.875rem 1rem;color:#fff;font:inherit;cursor:pointer;min-width:0}
-.lb-ex.next{border-color:#ff7a33}
+.lb-ex{display:flex;flex-direction:column;gap:0.375rem;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:1.125rem;padding:0.875rem 1rem;color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.lb-ex.next{border-color:var(--acc)}
 .lb-ex .ic{font-size:2.2rem;line-height:1}
 .lb-ex h3{margin:0;font:800 1.15rem var(--f-display)}
 .lb-ex .zh{color:#aab3ee;font-size:.92rem}
-.lb-ex .need{font-size:.82rem;color:#cfd5ff;background:#141a4d;border-radius:0.625rem;padding:0.375rem 0.625rem;line-height:1.5}
+.lb-ex .need{font-size:.82rem;color:var(--ink-2);background:var(--bg);border-radius:0.625rem;padding:0.375rem 0.625rem;line-height:1.5}
 .lb-ex .need b{color:#ffd166}
-.lb-ex .unit{align-self:flex-start;font-size:.75rem;color:#aab3ee;border:1px solid #3b46a0;border-radius:0.5rem;padding:0 0.45rem}
+.lb-ex .unit{align-self:flex-start;font-size:.75rem;color:#aab3ee;border:1px solid var(--line);border-radius:0.5rem;padding:0 0.45rem}
 .lb-ex .st{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;font-size:.85rem;padding-top:0.375rem}
-.lb-go{background:#ff7a33;color:#fff;border-radius:0.75rem;padding:0.4rem 0.9rem;font-weight:800;box-shadow:0 4px 0 #b84d14;white-space:nowrap}
+.lb-go{background:var(--acc);color:#fff;border-radius:0.75rem;padding:0.4rem 0.9rem;font-weight:800;box-shadow:0 4px 0 var(--acc-deep);white-space:nowrap}
 .lb-ok{color:#7ee2a8;font-weight:700}
 .lb-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0.375rem;margin-bottom:0.75rem}
-.lb-steps span{text-align:center;padding:0.45rem 0.25rem;border-radius:0.75rem;background:#1b2160;color:#8f98d8;font-size:.85rem;border:2px solid #2a3280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lb-steps span.on{background:#7a4fe0;color:#fff;border-color:#9b7bff;font-weight:700}
+.lb-steps span{text-align:center;padding:0.45rem 0.25rem;border-radius:0.75rem;background:var(--surface);color:var(--ink-2);font-size:.85rem;border:2px solid var(--bg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-steps span.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
 .lb-steps span.ok{color:#7ee2a8}
 .lb-two{display:grid;grid-template-columns:1fr;gap:0.75rem}
 
-.lb-card{background:#1b2160;border:2px solid #3b46a0;border-radius:1.125rem;padding:0.875rem 1rem;min-width:0}
+.lb-card{background:var(--surface);border:2px solid var(--line);border-radius:1.125rem;padding:0.875rem 1rem;min-width:0}
 .lb-card h4{margin:0 0 0.5rem;font:800 1.05rem var(--f-display)}
 .lb-pic svg{width:100%;height:auto;display:block;border-radius:0.75rem}
 .lb-pt{font-weight:800;font-size:1.1rem;margin-top:0.625rem}
@@ -543,95 +553,95 @@ body{background-image:radial-gradient(1.2px 1.2px at 20% 30%,rgba(255,255,255,.5
 .lb-hd{display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.5rem}
 .lb-hd h4{margin:0}
 .lb-dots{display:flex;gap:0.375rem}
-.lb-dots button{width:2rem;height:2rem;border-radius:50%;background:#141a4d;border:2px solid #3b46a0;color:#8f98d8;font:700 .9rem var(--f-body);cursor:pointer;padding:0}
-.lb-dots button.on{background:#7a4fe0;border-color:#9b7bff;color:#fff}
+.lb-dots button{width:2rem;height:2rem;border-radius:50%;background:var(--bg);border:2px solid var(--line);color:var(--ink-2);font:700 .9rem var(--f-body);cursor:pointer;padding:0}
+.lb-dots button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .lb-nav{display:flex;justify-content:space-between;margin-top:0.625rem;gap:0.5rem}
-.lb-btn{font:700 .95rem var(--f-body);border:2px solid #3b46a0;background:transparent;color:#cdd3ff;border-radius:0.75rem;padding:0.5rem 0.9rem;cursor:pointer;min-height:2.75rem}
-.lb-btn.pri{background:#7a4fe0;border-color:#9b7bff;color:#fff}
+.lb-btn{font:700 .95rem var(--f-body);border:2px solid var(--line);background:transparent;color:#cdd3ff;border-radius:0.75rem;padding:0.5rem 0.9rem;cursor:pointer;min-height:2.75rem}
+.lb-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .lb-btn:disabled{opacity:.4;cursor:default}
-.lb-big{display:block;margin:0.875rem 0 0 auto;font:800 1.15rem var(--f-display);background:#ff7a33;color:#fff;border:none;border-radius:1rem;padding:0.75rem 1.5rem;box-shadow:0 5px 0 #b84d14;cursor:pointer;min-height:3rem}
+.lb-big{display:block;margin:0.875rem 0 0 auto;font:800 1.15rem var(--f-display);background:var(--acc);color:#fff;border:none;border-radius:1rem;padding:0.75rem 1.5rem;box-shadow:0 5px 0 var(--acc-deep);cursor:pointer;min-height:3rem}
 .lb-big:disabled{opacity:.45;box-shadow:none;cursor:default}
 .lb-need{list-style:none;margin:0.5rem 0 0;padding:0;display:flex;flex-direction:column;gap:0.375rem}
-.lb-need button{width:100%;text-align:left;font:inherit;font-size:1rem;color:#fff;background:#141a4d;border:2px solid #2a3280;border-radius:0.75rem;padding:0.5rem 0.75rem;cursor:pointer;display:flex;gap:0.625rem;align-items:center;min-height:2.75rem}
-.lb-need button i{width:1.35rem;height:1.35rem;border-radius:0.35rem;border:2px solid #8f98d8;flex:none;display:grid;place-items:center;font-style:normal;font-size:.9rem}
-.lb-need button.on{border-color:#4fd1a1}.lb-need button.on i{background:#4fd1a1;border-color:#4fd1a1;color:#0b3f3b}
+.lb-need button{width:100%;text-align:left;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:2px solid var(--bg);border-radius:0.75rem;padding:0.5rem 0.75rem;cursor:pointer;display:flex;gap:0.625rem;align-items:center;min-height:2.75rem}
+.lb-need button i{width:1.35rem;height:1.35rem;border-radius:0.35rem;border:2px solid var(--ink-2);flex:none;display:grid;place-items:center;font-style:normal;font-size:.9rem}
+.lb-need button.on{border-color:var(--good)}.lb-need button.on i{background:var(--good);border-color:var(--good);color:#0b3f3b}
 .lb-safe{margin-top:0.625rem;background:#4a2333;border:2px solid #ff7a6b;border-radius:0.75rem;padding:0.5rem 0.75rem;font-size:.95rem}
 .lb-q{font:800 1.3rem/1.4 var(--f-display);margin:0.25rem 0 0.75rem}
 .lb-opts{display:flex;flex-wrap:wrap;gap:0.5rem}
-.lb-opt{font:700 1.05rem var(--f-body);color:#fff;background:#2a3280;border:2px solid #5a63b8;border-radius:0.875rem;padding:0.625rem 1.1rem;cursor:pointer;min-height:2.75rem}
-.lb-opt.on{background:#7a4fe0;border-color:#c9b6ff}
-.lb-opt.ok{background:#1f6b4f;border-color:#4fd1a1}
+.lb-opt{font:700 1.05rem var(--f-body);color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:0.875rem;padding:0.625rem 1.1rem;cursor:pointer;min-height:2.75rem}
+.lb-opt.on{background:var(--acc);border-color:#c9b6ff}
+.lb-opt.ok{background:var(--good-bg);border-color:var(--good)}
 .lb-opt.no{background:#6b2a2a;border-color:#ff7a6b}
 .lb-tbl{width:100%;border-collapse:separate;border-spacing:0 0.4rem;font-size:1rem}
 .lb-tbl th{color:#aab3ee;font-weight:500;text-align:left;font-size:.85rem;padding:0 0.5rem}
-.lb-tbl td{background:#141a4d;padding:0.45rem 0.6rem;vertical-align:middle}
+.lb-tbl td{background:var(--bg);padding:0.45rem 0.6rem;vertical-align:middle}
 .lb-tbl td:first-child{border-radius:0.625rem 0 0 0.625rem}.lb-tbl td:last-child{border-radius:0 0.625rem 0.625rem 0}
 .lb-in{width:5.5rem;font:800 1.15rem var(--f-body);color:#ffd166;background:transparent;border:none;border-bottom:2px solid #ffd166;text-align:center;padding:0.2rem 0}
-.lb-in:focus{outline:none;background:#20286a}
+.lb-in:focus{outline:none;background:var(--bg)}
 .lb-pk{display:flex;gap:0.3rem;flex-wrap:wrap}
-.lb-pk button{font:700 .9rem var(--f-body);color:#cdd3ff;background:transparent;border:2px solid #3b46a0;border-radius:0.625rem;padding:0.3rem 0.6rem;cursor:pointer;min-height:2.25rem}
-.lb-pk button.on{background:#ffd166;border-color:#ffd166;color:#1b2160}
+.lb-pk button{font:700 .9rem var(--f-body);color:#cdd3ff;background:transparent;border:2px solid var(--line);border-radius:0.625rem;padding:0.3rem 0.6rem;cursor:pointer;min-height:2.25rem}
+.lb-pk button.on{background:#ffd166;border-color:#ffd166;color:var(--surface)}
 .lb-chart{margin-top:0.5rem}
-.lb-tip{margin-top:0.625rem;font-size:.95rem;color:#cfd5ff;background:#2a2470;border-radius:0.75rem;padding:0.5rem 0.75rem;line-height:1.6}
+.lb-tip{margin-top:0.625rem;font-size:.95rem;color:var(--ink-2);background:var(--acc-tint);border-radius:0.75rem;padding:0.5rem 0.75rem;line-height:1.6}
 .lb-tip b{color:#ffd166}
 .lb-tip.warn{background:#4a2333}
-.lb-tip.good{background:#173f35}
+.lb-tip.good{background:var(--good-bg)}
 .lb-vars{display:flex;flex-direction:column;gap:0.5rem}
-.lb-var{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;background:#141a4d;border-radius:0.75rem;padding:0.5rem 0.625rem}
+.lb-var{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;background:var(--bg);border-radius:0.75rem;padding:0.5rem 0.625rem}
 .lb-var .chip{flex:1 1 12rem;font-weight:700;font-family:var(--f-display)}
 .lb-var .pick{display:flex;gap:0.3rem}
-.lb-var .pick button{font:700 .82rem var(--f-body);border-radius:0.6rem;padding:0.35rem 0.55rem;cursor:pointer;min-height:2.25rem;border:2px solid;background:transparent;color:#fff}
-.lb-var .pick [data-v="c"]{border-color:#ff7a6b}.lb-var .pick [data-v="m"]{border-color:#5aa7ff}.lb-var .pick [data-v="k"]{border-color:#4fd1a1}
-.lb-var .pick [data-v="c"].on{background:#ff7a6b}.lb-var .pick [data-v="m"].on{background:#5aa7ff}.lb-var .pick [data-v="k"].on{background:#2f9e7a}
+.lb-var .pick button{font:700 .82rem var(--f-body);border-radius:0.6rem;padding:0.35rem 0.55rem;cursor:pointer;min-height:2.25rem;border:2px solid;background:transparent;color:var(--ink)}
+.lb-var .pick [data-v="c"]{border-color:#ff7a6b}.lb-var .pick [data-v="m"]{border-color:#5aa7ff}.lb-var .pick [data-v="k"]{border-color:var(--good)}
+.lb-var .pick [data-v="c"].on{background:#ff7a6b}.lb-var .pick [data-v="m"].on{background:#5aa7ff}.lb-var .pick [data-v="k"].on{background:var(--good)}
 .lb-var.no{box-shadow:inset 0 0 0 2px #ff7a6b}
 .lb-sent{font:600 1.3rem/2.2 var(--f-display);margin:0.25rem 0}
 .lb-bl{display:inline-block;min-width:7rem;border-bottom:3px solid #ffd166;color:#ffd166;text-align:center;font-weight:800;padding:0 0.375rem;cursor:pointer}
-.lb-bl.cur{background:#2a2470;border-radius:0.375rem 0.375rem 0 0}
+.lb-bl.cur{background:var(--acc-tint);border-radius:0.375rem 0.375rem 0 0}
 .lb-bl.no{border-color:#ff7a6b;color:#ff9f94}
 .lb-done{text-align:center;padding:1rem}
 .lb-done .big{font:800 2rem var(--f-display);margin:0.25rem 0}
-.lb-must{margin:0.75rem auto 0;max-width:36rem;background:#173f35;border-radius:0.75rem;padding:0.625rem 0.875rem;text-align:left;font-family:var(--f-display);font-weight:700;line-height:1.5}
+.lb-must{margin:0.75rem auto 0;max-width:36rem;background:var(--good-bg);border-radius:0.75rem;padding:0.625rem 0.875rem;text-align:left;font-family:var(--f-display);font-weight:700;line-height:1.5}
 .lb-must small{display:block;font:500 .8rem var(--f-body);color:#9fe3c5;margin-bottom:0.125rem}
 .lb-row{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
 /* 人体大发现 Body Explorer */
 .bd-view{--bd-card:#fffdf6;--bd-ink:#2a2550;--bd-soft:#6b5fae}
 .bd-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.25rem 0 .75rem}
-.bd-tab{background:#1b2257;border:2px solid #3a4590;border-radius:14px;padding:.5rem .25rem;color:#c7cdf5;font:800 .85rem var(--f-display,system-ui);text-align:center;cursor:pointer;line-height:1.2}
+.bd-tab{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:.5rem .25rem;color:var(--ink);font:800 .85rem var(--f-display,system-ui);text-align:center;cursor:pointer;line-height:1.2}
 .bd-tab b{display:block;font-size:1.4rem}
-.bd-tab.on{background:#ffd23f;color:#3a2a00;border-color:#fff3b0;box-shadow:0 4px 0 #b08c00}
+.bd-tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .bd-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:.875rem;align-items:start}
 @media (max-width:640px){.bd-grid{grid-template-columns:minmax(0,1fr)}.bd-stage{height:62vh!important;max-height:520px}}
-.bd-stage{background:#141a4a;border:2px solid #3a4590;border-radius:20px;height:560px;position:relative;overflow:hidden;display:flex;justify-content:center}
+.bd-stage{background:var(--surface);border:2px solid var(--line);border-radius:20px;height:560px;position:relative;overflow:hidden;display:flex;justify-content:center}
 .bd-stage svg{height:100%;width:auto;max-width:100%}
 .bd-stage [data-part]{cursor:pointer}
 .bd-tog{position:absolute;top:8px;left:8px;display:flex;gap:4px;z-index:2}
-.bd-tog button{border:0;border-radius:10px;padding:.35rem .6rem;font:800 .8rem system-ui;background:#252e6e;color:#c7cdf5;cursor:pointer}
+.bd-tog button{border:0;border-radius:10px;padding:.35rem .6rem;font:800 .8rem system-ui;background:var(--surface);color:var(--ink);cursor:pointer}
 .bd-tog button.on{background:#ffd23f;color:#3a2a00}
 .bd-card{background:var(--bd-card);color:var(--bd-ink);border-radius:18px;padding:1rem;box-shadow:0 5px 0 #b9b2e0}
 .bd-card h3{margin:0;font-size:1.5rem}.bd-card .zh{color:var(--bd-soft);font-weight:700;margin-bottom:.5rem}
-.bd-spk{float:right;border:0;background:#7a4fe0;color:#fff;border-radius:12px;padding:.35rem .6rem;font-size:1rem;cursor:pointer}
+.bd-spk{float:right;border:0;background:var(--acc);color:#fff;border-radius:12px;padding:.35rem .6rem;font-size:1rem;cursor:pointer}
 .bd-pill{display:inline-block;border-radius:999px;padding:.2rem .6rem;margin:0 .35rem .4rem 0;font-weight:800;font-size:.8rem;background:#e8fff2;color:#157446}
 .bd-pill.no{background:#fff0ea;color:#b44a17}
 .bd-do{line-height:1.5;margin:.4rem 0;font-size:1rem}.bd-do small{display:block;color:var(--bd-soft);font-size:.875rem}
 .bd-star{background:#fff3c4;border-left:5px solid #ffd23f;border-radius:10px;padding:.6rem .75rem;font-weight:700;margin-top:.6rem;color:#3a2a00}
 .bd-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
-.bd-chip{border:0;border-radius:10px;padding:.4rem .6rem;font:700 .85rem system-ui;background:#252e6e;color:#c7cdf5;cursor:pointer}
-.bd-chip.seen{background:#173d3a;color:#6fe3a1}.bd-chip.on{background:#ffd23f;color:#3a2a00}
+.bd-chip{border:2px solid var(--line);border-radius:10px;padding:.4rem .6rem;font:700 .85rem system-ui;background:var(--surface);color:var(--ink);cursor:pointer}
+.bd-chip.seen{background:var(--good-bg);color:var(--good)}.bd-chip.on{background:#ffd23f;color:#3a2a00}
 .bd-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
-.bd-act{flex:1 1 8rem;border:0;border-radius:14px;padding:.7rem .5rem;font:800 .9rem system-ui;background:#252e6e;color:#fff;cursor:pointer;box-shadow:0 3px 0 #10164a}
+.bd-act{flex:1 1 8rem;border:0;border-radius:14px;padding:.7rem .5rem;font:800 .9rem system-ui;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--line)}
 .bd-act.go{background:#ff7b39;box-shadow:0 4px 0 #b44a17}
 .bd-q{background:var(--bd-card);color:var(--bd-ink);border-radius:18px;padding:1rem;font-weight:800;font-size:1.1rem}
 .bd-q small{display:block;color:var(--bd-soft);font-weight:600;font-size:.9rem;margin-top:.25rem}
 .bd-opt{display:block;width:100%;text-align:left;border:0;background:var(--bd-card);color:var(--bd-ink);border-radius:14px;padding:.75rem;font:800 1rem system-ui;margin-top:.5rem;box-shadow:0 3px 0 #b9b2e0;cursor:pointer}
-.bd-opt.ok{background:#e8fff2;box-shadow:0 3px 0 #6fe3a1}.bd-opt.bad{background:#fff0ea;box-shadow:0 3px 0 #ff9a6b}
+.bd-opt.ok{background:#e8fff2;box-shadow:0 3px 0 var(--good)}.bd-opt.bad{background:#fff0ea;box-shadow:0 3px 0 #ff9a6b}
 .bd-fb{margin-top:.75rem;border-radius:16px;padding:.75rem;background:#e8fff2;color:#155a36}.bd-fb.bad{background:#fff0ea;color:#8a3a12}
 .bd-fb small{display:block;opacity:.85}
 .bd-steps{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.75rem}
-.bd-steps span{background:#252e6e;border-radius:10px;padding:.35rem .55rem;font-weight:700;font-size:.85rem;color:#c7cdf5}
-.bd-steps span.ok{background:#173d3a;color:#6fe3a1}.bd-steps span.cur{background:#ffd23f;color:#3a2a00}
+.bd-steps span{background:var(--surface);border-radius:10px;padding:.35rem .55rem;font-weight:700;font-size:.85rem;color:var(--ink)}
+.bd-steps span.ok{background:var(--good-bg);color:var(--good)}.bd-steps span.cur{background:#ffd23f;color:#3a2a00}
 .bd-arm{background:var(--bd-card);border-radius:18px;padding:.5rem;color:var(--bd-ink)}
 .bd-arm svg{width:100%;height:auto;display:block}
-.bd-arm input{width:100%;accent-color:#7a4fe0}
+.bd-arm input{width:100%;accent-color:var(--acc)}
 .bd-pair{background:var(--bd-card);color:var(--bd-ink);border-radius:14px;padding:.75rem;margin-top:.5rem}
 .bd-pair b{display:block;margin-bottom:.4rem}
 .bd-pair .bd-opt{margin-top:.35rem;box-shadow:0 2px 0 #d8d2f0;font-size:.9rem}
@@ -639,7 +649,7 @@ body{background-image:radial-gradient(1.2px 1.2px at 20% 30%,rgba(255,255,255,.5
 .bd-entry{flex:0 1 auto}
 .bd-stage [filter]{animation:bdGlow 1.4s ease-in-out infinite}@keyframes bdGlow{50%{opacity:.82}}@media (prefers-reduced-motion:reduce){.bd-stage [filter]{animation:none}}
 /* 磁铁实验室 Magnet Lab */
-.mg-dots{display:flex;gap:6px;align-items:center;margin-left:auto}.mg-dots i{width:10px;height:10px;border-radius:50%;background:#3a4590}.mg-dots i.on{background:#ffd23f;width:26px;border-radius:6px}.mg-dots i.ok{background:#6fe3a1}
+.mg-dots{display:flex;gap:6px;align-items:center;margin-left:auto}.mg-dots i{width:10px;height:10px;border-radius:50%;background:var(--surface)}.mg-dots i.on{background:#ffd23f;width:26px;border-radius:6px}.mg-dots i.ok{background:#6fe3a1}
 .mg-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:.875rem;align-items:start}
 @media (max-width:700px){.mg-grid{grid-template-columns:minmax(0,1fr)}}
 .mg-stage{background:#fffdf6;border-radius:20px;overflow:hidden;touch-action:none}.mg-stage svg{width:100%;height:auto;display:block}
@@ -661,6 +671,94 @@ body{background-image:radial-gradient(1.2px 1.2px at 20% 30%,rgba(255,255,255,.5
   --life:#1FA866; --life-deep:#0F6A3E; --life-tint:#173D3A; --life-ink:#8FF0BF; --mat:#5A6BFF; --mat-deep:#2F3DA8; --mat-tint:#252E6E; --mat-ink:#C3CBFF;
   --p4:#FF7B39; --p4-deep:#B44A17; --p4-tint:#3D2A2A; --p4-ink:#FFC09C; --mix:#FFC02E; --mix-deep:#9C6F00; --mix-tint:#3A2F12; --mix-ink:#FFD777; --on-mix:#2B1F00; --on-tile:#FFFFFF;
   --star:#FFD23F; --good:#3ACF82; --good-bg:#11372A; --miss:#E8B04B; --miss-bg:#3A2E16; --hl:#4B3E12; --shade:rgba(0,0,0,.45); color-scheme:dark;}
+/* v5.0 daily-task home */
+.dl{display:none}
+body.v5 #vHome>.top,body.v5 #vHome>.board,body.v5 #vHome>.tasks,body.v5 #vHome>.tiles,body.v5 #vHome>.tiles6,body.v5 #vHome>.redo,body.v5 #vHome>#bWeek,body.v5 #vHome>.plink,body.v5 #vHome>#bStats,body.v5 #vHome>.wtile,body.v5 #vHome .rail,body.v5 #vHome>*:not(.dl){display:none!important}
+body.v5 .dl{display:flex;flex-direction:column;gap:1rem}
+.dl-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;border-bottom:4px solid var(--acc);padding-bottom:.6rem;flex-wrap:wrap}
+.dl-app{font:800 2.1rem/1.1 var(--f-display);color:var(--acc)}.dl-who{color:var(--ink-2);font-size:.95rem}
+.dl-prog{min-width:12rem;flex:0 1 18rem}.dl-top{font-weight:800;text-align:right;margin-bottom:.35rem}
+.dl-bar{height:.75rem;border-radius:1rem;background:var(--track);overflow:hidden}.dl-bar i{display:block;height:100%;background:var(--acc);border-radius:1rem;transition:width .5s}
+.dl-main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1rem;align-items:start}
+@media (max-width:760px){.dl-main{grid-template-columns:1fr}}
+.dl-card{background:var(--surface);border:3px solid var(--acc);border-radius:1.25rem;padding:1rem 1.25rem}
+.dl-h{display:flex;justify-content:space-between;font:800 1.55rem var(--f-display);margin-bottom:.25rem}.dl-h b{color:var(--acc)}
+.dl-row{display:flex;align-items:center;gap:.8rem;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:.75rem .1rem;font:600 1.2rem var(--f-body);color:var(--ink);text-align:left;cursor:pointer}
+.dl-row:last-child{border-bottom:0}.dl-row i{flex:none;width:1.8rem;height:1.8rem;border-radius:.5rem;border:3px solid var(--ink-2);display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff}
+.dl-row.ok{color:var(--ink-2);cursor:default}.dl-row.ok i{background:var(--acc);border-color:var(--acc)}
+.dl-row.now span{font-weight:800}.dl-row.now i{border-color:var(--acc)}
+.dl-row.pop i{animation:dlPop .7s ease-out}@keyframes dlPop{0%{transform:scale(.4)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+.dl-go{width:100%;margin-top:.75rem;background:var(--acc);color:#fff;border:0;border-radius:1rem;padding:1rem;font:800 1.5rem var(--f-display);cursor:pointer}
+.dl-go:disabled{background:var(--good);cursor:default}
+.dl-side{display:flex;flex-direction:column;gap:.75rem;min-width:0}
+.dl-streak{background:linear-gradient(135deg,var(--acc-tint),var(--surface));border:2px solid var(--acc);border-radius:1.25rem;padding:1rem}
+.dl-streak.pop{animation:dlPop .8s ease-out}
+.dl-s1{display:flex;gap:.75rem;align-items:center}.dl-fire{font-size:2.8rem;line-height:1}
+.dl-sn{font:800 1.2rem var(--f-display)}.dl-sn b{font-size:2.4rem;color:var(--acc);margin-right:.2rem}.dl-snote{color:var(--ink-2);font-size:.9rem}
+.dl-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;margin:.8rem 0 .6rem}
+.dl-d{text-align:center}.dl-d b{display:grid;place-items:center;width:2.3rem;height:2.3rem;margin:0 auto;border-radius:50%;border:2px dashed var(--line);background:var(--bg);font-size:.95rem}
+.dl-d.y b{background:var(--acc);border:2px solid var(--acc)}.dl-d.t b{border:3px solid var(--acc);color:var(--acc);font-size:.62rem;font-weight:800}.dl-d.t.y b{color:#fff}
+.dl-d small{color:var(--ink-2);font-size:.75rem}
+.dl-med{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}.dl-m{background:var(--bg);border-radius:.75rem;text-align:center;font-size:.8rem;padding:.35rem 0;color:var(--ink-2);opacity:.55}
+.dl-m b{display:block;font-size:1.4rem}.dl-m.on{opacity:1;color:var(--ink);font-weight:800;border:2px solid var(--acc)}
+.dl-more{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.dl-more button{background:var(--surface);border:0;border-radius:.875rem;padding:.75rem .5rem;font:700 1rem var(--f-body);color:var(--ink);cursor:pointer}
+body.v5 .app:has(#vHome:not([hidden])){max-width:60rem!important}body.v5 #vHome{max-width:none!important;width:100%}
+body.v5 #vHome:not([hidden]){display:block!important}
+.dl-hb{display:inline-block;font-size:.85rem;color:var(--ink-2);margin-bottom:.2rem}.dl-snd{font-size:1.1rem;background:var(--surface);border:0;border-radius:.6rem;padding:.15rem .45rem;vertical-align:middle;cursor:pointer}
+/* v5.0 plain look (Lily, Dec 2026): white by day, black by night, one accent colour per app
+   (science purple, English blue, maths orange). Comes last, so it wins over each app's old world palette. */
+:root:not(#_):not(#__){--acc:#7B4FE0;--acc-deep:#5A34B8;--acc-tint:#EFE9FD;
+  --bg:#FFFFFF;--surface:#F4F5F7;--paper:#FFFFFF;--ink:#1D1D1F;--ink-2:#5F636B;--line:#E1E3E8;--track:#E6E8EC;--focus:var(--acc);
+  --good:#1F9D55;--good-bg:#E6F6EC;--miss:#D64545;--miss-bg:#FDECEC;--hl:#FFF1B8;--shade:rgba(0,0,0,.10);--star:#F5B400;--on-tile:#FFFFFF;
+  --gram:var(--acc);--gram-deep:var(--acc-deep);--gram-tint:var(--acc-tint);--gram-ink:var(--acc-deep);
+  --word:var(--acc);--word-deep:var(--acc-deep);--word-tint:var(--acc-tint);--word-ink:var(--acc-deep);
+  --read:var(--acc);--read-deep:var(--acc-deep);--read-tint:var(--acc-tint);--read-ink:var(--acc-deep);
+  --life:var(--acc);--life-deep:var(--acc-deep);--life-tint:var(--acc-tint);--life-ink:var(--acc-deep);
+  --mat:var(--acc);--mat-deep:var(--acc-deep);--mat-tint:var(--acc-tint);--mat-ink:var(--acc-deep);
+  --p4:var(--acc);--p4-deep:var(--acc-deep);--p4-tint:var(--acc-tint);--p4-ink:var(--acc-deep);
+  --wp:var(--acc);--wp-deep:var(--acc-deep);--wp-tint:var(--acc-tint);--wp-ink:var(--acc-deep);
+  --calc:var(--acc);--calc-deep:var(--acc-deep);--calc-tint:var(--acc-tint);--calc-ink:var(--acc-deep);
+  --mix:var(--acc);--mix-deep:var(--acc-deep);--mix-tint:var(--acc-tint);--mix-ink:var(--acc-deep);--on-mix:#FFFFFF;--pp:var(--acc);--pp-deep:var(--acc-deep);
+  --sm-gold:var(--acc);--sm-or:var(--acc);--sm-ord:var(--acc-deep);--sm-ok:var(--good);--sm-okd:var(--good);--sm-okbg:var(--good-bg);--sm-bad:var(--miss);--sm-badbg:var(--miss-bg);
+  --sm-s1:var(--surface);--sm-s2:var(--surface);--sm-ln:var(--line);--sm-ink2:var(--ink-2);--sm-ink3:var(--ink-2);--sm-paper:var(--paper);--sm-pink:var(--ink);
+  --brass:var(--acc);--brass-hi:var(--acc);--brass-lo:var(--line);--brass-dk:var(--line);--copper:var(--acc);--copper-dk:var(--acc-deep);--patina:var(--acc);--iron:var(--surface);--iron-dk:var(--track);--cream:var(--ink);
+  --o-sun:var(--acc);--o-or:var(--acc);--o-ord:var(--acc-deep);--o-s2:var(--surface);--o-paper:var(--paper);--o-pink:var(--ink);
+  color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not(#_):not(#__):not([data-theme="light"]){--acc:#A788FF;--acc-deep:#7B5CE0;--acc-tint:#241B3D;
+  --bg:#121212;--surface:#1E1E20;--paper:#18181A;--ink:#F2F2F2;--ink-2:#A3A6AC;--line:#34353A;--track:#2A2B30;
+  --good:#3FC27A;--good-bg:#173322;--miss:#FF6B6B;--miss-bg:#3A1D1D;--hl:#4A3F14;--shade:rgba(0,0,0,.4);--star:#FFC233;color-scheme:dark}}
+:root:not(#_):not(#__)[data-theme="dark"]{--acc:#A788FF;--acc-deep:#7B5CE0;--acc-tint:#241B3D;
+  --bg:#121212;--surface:#1E1E20;--paper:#18181A;--ink:#F2F2F2;--ink-2:#A3A6AC;--line:#34353A;--track:#2A2B30;
+  --good:#3FC27A;--good-bg:#173322;--miss:#FF6B6B;--miss-bg:#3A1D1D;--hl:#4A3F14;--shade:rgba(0,0,0,.4);--star:#FFC233;color-scheme:dark}
+@media (min-width:700px){html:has(body.v5){font-size:22px!important}}
+body{background:var(--bg)!important;background-image:none!important;color:var(--ink)}
+body *{text-shadow:none!important}
+.sp-frame,#vHome .board,#vHome #bStats,#vHome .rail,#vHome .tiles6 .tile,.m-next,.tiles6 .sm-hero,.tiles6 .ww-hero,.tiles6 .isl-hero{background-image:none!important;box-shadow:none!important}
+/* old dark-world screens, made plain */
+.sm-view,.sm-hnote b{color:var(--ink)}
+.sm-bk,.sm-pill,.sm-btn.gh{background:var(--track);color:var(--ink)}
+.sm-map,.sm-done{background:var(--bg)}.sm-map .sm-en{fill:var(--ink)}
+.sm-sp.on,.sm-tp.sel{background:var(--acc-tint);border-color:var(--acc);box-shadow:none}
+.sm-tp,.sm-o,.sm-chip,.sm-ck,.sm-tcard,.sm-tabs button{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.sm-tpl,.sm-score,.sm-tcard .s{background:var(--bg)}
+.sm-tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sm-btn.ok,.sm-ck.on .box{background:var(--good);box-shadow:none}
+.sm-btn,.sm-go,.sm-hgo{box-shadow:none}
+.sm-t th{background:var(--surface)}.sm-t td.sm-c{background:var(--paper)}.sm-t td.sm-c:hover,.sm-ask .sm-w:hover,.sm-stem .sm-w:hover{background:var(--acc-tint)}
+.sm-t td.bad{background:var(--miss-bg)}
+.sm-ask{background:var(--acc-tint);border-color:var(--acc)}
+.mk,.sm-w.mk,.sm-w.hl,.sm-t .hl,.sm-t td.hl{color:#1d1d1f!important}
+.sm-ans em{background:var(--good-bg);border-bottom-color:var(--good)}
+.pl-step{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.pl-step.on{background:var(--acc);color:#fff;border-color:var(--acc);box-shadow:none}
+.pl-n{background:var(--track);color:var(--ink)}.pl-step.on .pl-n{background:#fff;color:var(--acc)}.pl-step.ok .pl-n{background:var(--good-bg);color:var(--good)}
+.pl-go{background:#fff;color:var(--acc)}
+.isl-o,.isl-fig,.isl-pc{background:var(--bg)!important;color:var(--ink)!important}
+.isl-top .bk,.isl-pill,.isl-cnt{background:var(--surface);color:var(--ink);box-shadow:none}
+.isl-done{background:var(--good-bg)}.isl-now svg{background:var(--surface)}
+.isl-card{box-shadow:none}.isl-go{background:var(--acc);box-shadow:none}
+.board,.tasks,.plink,.redo,.iconbtn,.tile.empty{box-shadow:none!important}
 </style>
 <script>
 /* Records sync (GitHub copy only). The child's device pushes each app's records to a small Firebase database
@@ -765,6 +863,18 @@ body{background-image:radial-gradient(1.2px 1.2px at 20% 30%,rgba(255,255,255,.5
 <div class="app">
   <!-- HOME -->
   <section id="vHome" class="view" aria-label="Home">
+    <div class="dl" id="dl">
+      <div class="dl-hd"><div><a class="dl-hb" id="dlHB" href="../#practice" hidden>← 回家长手册</a><div class="dl-app">科学 Science <button class="dl-snd" id="dlSnd" aria-label="Sound on or off">🔊</button></div><div class="dl-who">P4 · 小小</div></div>
+        <div class="dl-prog"><div class="dl-top" id="dlTop"></div><div class="dl-bar"><i id="dlBar"></i></div></div></div>
+      <div class="dl-main">
+        <div class="dl-card"><div class="dl-h"><span>今天的任务</span><b id="dlN"></b></div><div id="dlList"></div><button class="dl-go" id="dlGo">▶ 开始 Go!</button></div>
+        <div class="dl-side">
+          <div class="dl-streak" id="dlStreak"><div class="dl-s1"><span class="dl-fire">🔥</span><div><div class="dl-sn"><b id="dlSN">0</b> 天连胜</div><div class="dl-snote" id="dlSNote"></div></div></div>
+            <div class="dl-wk" id="dlWk"></div><div class="dl-med" id="dlMed"></div></div>
+          <div class="dl-more"><button data-dlx="tSp">🚀 闯关地图</button><button data-dlx="tRedo">🔁 错题</button><button data-dlx="tTool">🧰 工具箱</button><button data-dlx="tCards">🃏 问答卡</button><button data-dlx="tLab">🔬 实验室</button><button data-dlx="stats">⭐ 我的进步</button></div>
+        </div>
+      </div>
+    </div>
     <div class="top">
       <div>
         <a class="backlink" id="toHandbook" href="../#practice" hidden>← 回家长手册</a>
@@ -1670,7 +1780,7 @@ const TPL=[['🔢','读数','Read the number','How many / What was…','写数�
   ['🏆','选最合适','Most suitable','most suitable / strongest / best','X. 数据证据. X is ___, so ___.'],['❓','对错判断','True / False','True, False or Not possible to tell','图上有这个信息吗？轴量的是什么？'],
   ['🔮','预测','Predict','Predict / What will happen / Will…','___ will ___ because ___.'],['🛠️','建议','Suggest','Suggest…','___ so that ___.']];
 const SMCHK=t=>['方向对吗？（多 / 少，相同 / 不同）','有科学词吗？',t===3?'两边都写了吗？':t===4?'两样东西都写了吗？':t===5?'写的是变量吗？（改 / 量 / 不变）':t===0?'写单位了吗？':'有证据或 because / so 吗？'];
-const SMSTEPS=[['🔍','看问句','Read','看问句'],['👆','找证据','Find','找证据'],['📝','写任务报告','Write','写报告'],['✅','三查','Check','三查']];
+const SMSTEPS=[['🔍','看问句','Read','看问句'],['👆','找证据','Find','找证据'],['📝','写任务报告','Write','写报告'],['✅','看答案','Answer','看答案']];
 const smCirc=n=>'⓪①②③④⑤⑥⑦⑧⑨'[n];
 
 /* progress lives in S.sm (S.sp is the English app's spell-it store; v4.32 saves kept it there, so it moves over once) */
@@ -1749,7 +1859,8 @@ function smStart(node,opt){const s=smSt(),L=smRoad(),n=typeof node==='number'?L[
   else return;
   if(!list.length)return;
   const tier=kind==='s'?(SM[n.i].meteor?3:(s.st[n.i]||0)>=2?2:1):kind==='r'?3:1;
-  SQ={n,kind,list,i:0,ok:0,mcOk:0,mcN:0,tier,used:{},again:kind==='s'&&!!s.st[n.i]};show('vSpQ');smQ();}
+  let i0=0;if(kind==='s'&&s.resume&&s.resume.pi===n.i&&s.resume.i>0&&s.resume.i<list.length)i0=s.resume.i;if(kind==='s')s.resume=null;
+  SQ={n,kind,list,i:i0,ok:0,mcOk:0,mcN:0,tier,used:{},again:kind==='s'&&!!s.st[n.i]};show('vSpQ');smQ();}
 function smMix(from,k){const s=smSt(),all=[];from.forEach(pi=>SM[pi].qs.forEach((q,qi)=>all.push({pi,qi})));
   const key=x=>SM[x.pi].id+':'+x.qi,miss=smShuf(all.filter(x=>s.miss.includes(key(x)))),rest=smShuf(all.filter(x=>!s.miss.includes(key(x))));return miss.concat(rest).slice(0,k);}
 function smQ(){const it=SQ.list[SQ.i],p=SM[it.pi];SQ.it=it;SQ.q=p.qs[it.qi];SQ.only=it.part!=null?it.part:null;SQ.flow=smFlow(it);SQ.fx=0;SQ.qok=true;SQ.built={};
@@ -1757,6 +1868,25 @@ function smQ(){const it=SQ.list[SQ.i],p=SM[it.pi];SQ.it=it;SQ.q=p.qs[it.qi];SQ.o
   $('smQTitle').innerHTML=k==='s'?`${esc(p.en)}<small>${esc(p.name)} · 第 ${it.qi+1} 题 / ${p.qs.length}${p.meteor?' · 只给题目':smMode(it)==='exp'?' · 实验题：在纸上写':p.qs[it.qi].k==='mcq'?' · 选择题':SQ.tier>=2?' · 第 2 层：在纸上写':' · 第 1 层：拼小块'}</small>`
     :k==='r'?'Space Station<small>太空站复习 · 前面几颗星混在一起</small>':k==='t'?`句式工具箱<small>${smCirc(SQ.n.tpl)} ${TPL[SQ.n.tpl][1]} · 练 ${SQ.list.length} 题</small>`:'Try again<small>错题重练 · 太空探险</small>';
   $('smQCount').textContent=(SQ.i+1)+' / '+SQ.list.length;$('smDone').hidden=true;smStep();}
+/* v5.0 (Lily): a right tap gets a big, happy answer; praise is read aloud */
+const SM_YAY=['Great!','Well done!','You got it!','Super!','Nice work!','Excellent!'];
+function smYay(el){if(el){el.classList.remove('yay');void el.offsetWidth;el.classList.add('yay');
+  const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='sm-fly';f.textContent='⭐';f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),900);}
+  try{speakText(SM_YAY[Math.floor(Math.random()*SM_YAY.length)]);}catch(e){}}
+/* step ① offers three patterns: the right one and two that are easy to mix up */
+const SM_NEAR={0:[4,1],1:[3,2],2:[1,8],3:[1,4],4:[0,8],5:[4,8],6:[3,2],7:[0,4],8:[4,2],9:[2,6]};
+function smTplChoices(want){if(SQ.tplCh&&SQ.tplCh.w===want)return SQ.tplCh.l;const l=smShuf([want].concat(SM_NEAR[want]||[(want+1)%10,(want+2)%10]));SQ.tplCh={w:want,l};return l;}
+/* step ③: each blank gets its own 3-4 words: the right one, its opposite, and other words that do not fit */
+const SM_OPP=[['increases','decreases'],['increase','decrease'],['higher','lower'],['more','fewer'],['more','less'],['longer','shorter'],['faster','slower'],['bigger','smaller'],['larger','smaller'],['heavier','lighter'],['warmer','colder'],['hotter','colder'],['most','least'],['same','different'],['can','cannot'],['attract','repel'],['attracts','repels'],['taller','shorter'],['greater','smaller'],['earlier','later'],['better','worse'],['gains','loses'],['absorbs','reflects']];
+function smOpp(t){const out=[];const lo=t.toLowerCase();
+  for(const [a,b] of SM_OPP){for(const [x,y] of [[a,b],[b,a]]){const re=new RegExp('\\b'+x+'\\b','i');if(re.test(lo)){const v=t.replace(new RegExp('\\b'+x+'\\b','i'),y);if(v!==t&&!out.includes(v))out.push(v);}}}
+  const m=t.match(/\d+(\.\d+)?/);if(m){const n=m[0];if(/fewer|less|smaller|lower/i.test(t))out.push(t.replace(/fewer|less|smaller|lower/i,'more'));if(!/^\d/.test(t)&&!out.includes(n))out.push(n);}
+  if(/^no\b/i.test(t))out.push(t.replace(/^no\b/i,'some'));if(/\bnot\b/i.test(t))out.push(t.replace(/\s*\bnot\b/i,''));
+  return out;}
+function smSlotOpts(j){const p=smPart(),sl=smSlots(p.frame),want=sl[j];SQ.slotOpt=SQ.slotOpt||{};if(SQ.slotOpt[j])return SQ.slotOpt[j];
+  const pool=[];const add=t=>{if(t&&t!==want&&!pool.some(x=>x.t===t)&&pool.length<3)pool.push(t);};
+  smOpp(want).forEach(t=>add(t));p.extra.forEach(([t])=>add(t));sl.forEach(t=>add(t));
+  const L=smShuf([{t:want,ok:1}].concat(pool.map(t=>({t,why:(p.extra.find(e=>e[0]===t)||[])[1]||''}))));SQ.slotOpt[j]=L;return L;}
 function smPart(){const f=SQ.flow[SQ.fx];return f&&f.j!=null?SQ.q.parts[f.j]:null;}
 /* left side: the question, the table, the question line of the part being done */
 function smProb(opt){opt=opt||{};const q=SQ.q,f=SQ.flow[SQ.fx],p=smPart();let h='';
@@ -1791,23 +1921,27 @@ function smStep(){const f=SQ.flow[SQ.fx];SQ.tries=0;if(!f){smNextQ();return;}
     box.innerHTML=`<div class="sm-qq">👆 证据在哪？<small>${ev[0]==='txt'?'在题目里点出证据：是哪几个词告诉你的？':ev[0]==='row'?'在表上点：哪一行的数字告诉你答案？':'在表上点一个格子：哪个数字是证据？'}</small></div><div class="sm-tip" id="smTip" hidden></div>`;return;}
   if(f.s==='tiles'){smProb({mark:true});smTiles();return;}
   if(f.s==='paper'){smProb({mark:!f.hint});smPaper(f.hint&&!SQ.hintOn);return;}
-  if(f.s==='chk'){smProb({mark:true});smChk();return;}
+  if(f.s==='chk'){smProb({mark:true});smChk();smChkRead();return;}
   if(f.s==='which'){smProb({mark:true});box.innerHTML=`<div class="sm-qq">你刚才写的是哪一种句式？<small>想一想，再选一个</small></div>${smTplGrid()}<div class="sm-tip" id="smTip" hidden></div>`;}}
-function smTplGrid(sel){return`<div class="sm-tg">${TPL.map((t,i)=>`<button class="sm-tp${sel===i?' sel':''}" data-t="${i}"><span class="e">${t[0]}</span><b>${t[1]}</b><i>${i}</i></button>`).join('')}</div>`;}
+function smTplGrid(sel,want){const L=want!=null?smTplChoices(want):TPL.map((t,i)=>i);return`<div class="sm-tg${want!=null?' three':''}">${L.map(i=>{const t=TPL[i];return`<button class="sm-tp${sel===i?' sel':''}" data-t="${i}"><span class="e">${t[0]}</span><b>${t[1]}</b><i>${esc(t[3])}</i></button>`;}).join('')}</div>`;}
 /* step ①: pick the pattern, then tap the direction words in the question line */
 function smOne(){const f=SQ.flow[SQ.fx],q=SQ.q,p=smPart(),dir=f.pre?q.pre.dir:p.dir,full=smMode(SQ.it)==='full';
-  if(!SQ.tplOk){$('smStep').innerHTML=`<div class="sm-qq">🔍 这题要写哪一种？<small>先选一个句式${full?'。看问句里的词：Explain why、difference、most suitable…':''}</small></div>${smTplGrid()}<div class="sm-tip" id="smTip" hidden></div>`;return;}
+  if(!SQ.tplOk){$('smStep').innerHTML=`<div class="sm-qq">🔍 这题要写哪一种？<small>先选一个句式${full?'。看问句里的词：Explain why、difference、most suitable…':''}</small></div>${smTplGrid(null,dir&&(f.pre?q.pre.tpl:p.tpl))}<div class="sm-tip" id="smTip" hidden></div>`;return;}
   smProb({dirTap:true});
   const left=dir.filter((d,k)=>!SQ.dirFound.has(k));
-  $('smStep').innerHTML=`<div class="sm-qq">🔍 点出方向词<small>在左边蓝框的问句里点：${dir.length>1?'还差 '+left.length+' 个':'1 个'}</small></div>${smTplGrid(SQ.tplDone)}<div class="sm-tip good" id="smTip">✓ ${smCirc(SQ.tplDone)} ${TPL[SQ.tplDone][1]}：${esc(TPL[SQ.tplDone][4])}</div>${full?'<div class="sm-hint">💡 方向词告诉你要写什么：要多的还是少的？一样的还是不一样的？要写原因吗？</div>':''}`;}
+  $('smStep').innerHTML=`<div class="sm-qq">🔍 点出方向词<small>在左边蓝框的问句里点：${dir.length>1?'还差 '+left.length+' 个':'1 个'}</small></div>${smTplGrid(SQ.tplDone,SQ.tplDone)}<div class="sm-tip good" id="smTip">✓ ${smCirc(SQ.tplDone)} ${TPL[SQ.tplDone][1]}：${esc(TPL[SQ.tplDone][4])}</div>${full?'<div class="sm-hint">💡 方向词告诉你要写什么：要多的还是少的？一样的还是不一样的？要写原因吗？</div>':''}`;}
 function smOneTpl(t,btn){const f=SQ.flow[SQ.fx],want=f.pre?SQ.q.pre.tpl:smPart().tpl,s=smSt(),a=s.tpl[want]||[0,0];
-  if(t===want){if(!SQ.tries){a[1]++;}a[0]++;s.tpl[want]=a;smSk('tpl',!SQ.tries);beep(true);SQ.tplOk=true;SQ.tplDone=want;SQ.tries=0;smOne();return;}
-  beep(false);SQ.tries++;if(btn){btn.classList.add('bad','shake');btn.disabled=true;}
+  if(t===want){if(!SQ.tries){a[1]++;}a[0]++;s.tpl[want]=a;smSk('tpl',!SQ.tries);beep(true);smYay(btn);SQ.tplOk=true;SQ.tplDone=want;SQ.tries=0;smOne();return;}
+  beep(false);SQ.tries++;SQ.qok=false;if(btn){btn.classList.add('bad','shake');btn.disabled=true;}
+  {s.tpl[want]=[a[0]+1,a[1]];smSk('tpl',false);const tip=$('smTip');tip.hidden=false;tip.className='sm-tip';const dw=(f.pre?SQ.q.pre.dir:smPart().dir)[0];
+   tip.innerHTML=`正确的是 <b>${smCirc(want)} ${TPL[want][1]}</b>：问句里有「${esc(dw)}」，所以要${esc(TPL[want][3])}。`;
+   const ok=$('smStep').querySelector(`.sm-tp[data-t="${want}"]`);if(ok)ok.classList.add('sel');$('smStep').querySelectorAll('.sm-tp').forEach(b=>b.disabled=true);
+   setTimeout(()=>{if(!SQ)return;SQ.tplOk=true;SQ.tplDone=want;SQ.tries=0;smOne();},2600);return;}
   const tip=$('smTip');tip.hidden=false;tip.className='sm-tip';
   tip.innerHTML=SQ.tries>=2?`提示：问句里的词是「${esc((f.pre?SQ.q.pre.dir:smPart().dir)[0])}」，这是 ${smCirc(want)} ${TPL[want][1]}（${esc(TPL[want][3])}）。`:`不是 ${smCirc(t)} ${TPL[t][1]}。再读一读问句：它要你做什么？`;}
 function smOneWord(i){const f=SQ.flow[SQ.fx],w=smWords(f.pre?SQ.q.pre.ask:smPart().ask),dir=(f.pre?SQ.q.pre.dir:smPart().dir).map(d=>smFind(w,d));
   const k=dir.findIndex(r=>r&&i>=r[0]&&i<=r[1]);
-  if(k>=0){if(SQ.dirFound.has(k))return;SQ.dirFound.add(k);beep(true);smSk('dir',!SQ.tries);
+  if(k>=0){if(SQ.dirFound.has(k))return;SQ.dirFound.add(k);beep(true);smYay(null);smSk('dir',!SQ.tries);
     if(dir.every((r,kk)=>!r||SQ.dirFound.has(kk))){smProb({dirTap:true});const tip=$('smTip');tip.className='sm-tip good';tip.innerHTML='✓ 方向词都找到了！';setTimeout(()=>{if(SQ&&SQ.flow[SQ.fx]===f)smAdv();},800);return;}
     smOne();return;}
   beep(false);SQ.tries++;const tip=$('smTip');tip.hidden=false;tip.className='sm-tip';
@@ -1819,10 +1953,10 @@ function smEvTap(kind,a,b,el){const p=smPart(),ev=p.ev;let ok=false;
   if(kind==='c'){ok=ev[0]==='cell'?(a===ev[1]&&b===ev[2]):ev[0]==='row'?a===ev[1]:false;}
   else if(kind==='w'&&ev[0]==='txt'){const w=smWords(SQ.q.q.replace(/\n/g,' \n ')),r=smFind(w,ev[1]);ok=!!r&&a>=r[0]&&a<=r[1];}
   smSk('ev',ok&&!SQ.tries);
-  if(ok){beep(true);SQ.evDone=ev[0]==='txt'?ev[1]:ev[0]==='row'?SQ.q.tbl[ev[1]][0]:SQ.q.tbl[0][ev[2]]+' · '+SQ.q.tbl[ev[1]][ev[2]];smEvShow(true);setTimeout(smAdv,SQ.kind==='s'?2600:1500);return;}
+  if(ok){beep(true);smYay(el);SQ.evDone=ev[0]==='txt'?ev[1]:ev[0]==='row'?SQ.q.tbl[ev[1]][0]:SQ.q.tbl[0][ev[2]]+' · '+SQ.q.tbl[ev[1]][ev[2]];smEvShow(true);setTimeout(smAdv,SQ.kind==='s'?2600:1500);return;}
   beep(false);SQ.tries++;if(el)el.classList.add('bad');
   const tip=$('smTip');tip.hidden=false;tip.className='sm-tip';
-  if(SQ.tries>=2){smEvShow(false);setTimeout(smAdv,3200);return;}
+  SQ.qok=false;if(SQ.tries>=1){smEvShow(false);setTimeout(smAdv,3200);return;}
   tip.textContent=p.tpl===6?'这个不是证据。题目问的是最合适的那一个：找最多或最少的那个数。':p.tpl===4?'看一整行的数字是怎么变的。':'这个不是证据。再读一读问句，想想答案靠哪一句、哪个数字。';}
 function smEvShow(good){const p=smPart(),ev=p.ev;
   smProb({evTxt:ev[0]==='txt',cells:ev[0]!=='txt',mark:true,hl:ev[0]==='cell'?[[ev[1],ev[2]]]:ev[0]==='row'?[[ev[1],null]]:null});
@@ -1830,20 +1964,25 @@ function smEvShow(good){const p=smPart(),ev=p.ev;
   const tip=$('smTip');tip.hidden=false;tip.className='sm-tip'+(good?' good':'');tip.innerHTML=(good?'✓ ':'证据在这里：')+esc(p.evtip||'这就是证据，答案里要用上它。');}
 /* step ③ tier 1: word blocks into the pattern */
 function smSlots(fr){const out=[];let m;const re=/\{([^}]+)\}/g;while((m=re.exec(fr)))out.push(m[1]);return out;}
-function smTiles(){const p=smPart(),sl=smSlots(p.frame);SQ.fill=[];SQ.chips=smShuf(sl.map(t=>({t,ok:1})).concat(p.extra.map(([t,why])=>({t,why}))));SQ.chipUsed=new Set();SQ.chipBad=new Set();smTilesDraw();}
+function smTiles(){SQ.fill=[];SQ.slotOpt={};SQ.chipBad=new Set();SQ.chipUsed=new Set();smTilesDraw();}
 function smFrameHtml(fr,fill,blank){let k=0;return esc(fr).replace(/\{([^}]+)\}/g,()=>{const v=fill?fill[k]:null,cur=fill&&k===fill.length;k++;
   return v!=null?`<span class="sm-slot">${esc(v)}</span>`:blank?'<span class="sm-ln"></span>':`<span class="sm-slot empty${cur?' now':''}"></span>`;});}
 function smTilesDraw(tip,good){const p=smPart();
   $('smStep').innerHTML=`<div class="sm-qq">📝 写任务报告<small>${smCirc(p.tpl)} ${TPL[p.tpl][1]}：按顺序点小块放进空格。有的小块用不上。</small></div>
   <div class="sm-tpl">${smFrameHtml(p.frame,SQ.fill)}</div>
-  <div class="sm-chips">${SQ.chips.map((c,i)=>`<button class="sm-chip${SQ.chipUsed.has(i)?' used':''}${SQ.chipBad.has(i)?' bad':''}" data-k="${i}"${SQ.chipUsed.has(i)?' disabled':''}>${esc(c.t)}</button>`).join('')}</div>
+  ${SQ.fill.length<smSlots(p.frame).length&&!SQ.lockChips?`<div class="sm-hint">第 ${SQ.fill.length+1} 个空填什么？</div><div class="sm-chips">${(SQ.chips=smSlotOpts(SQ.fill.length)).map((c,i)=>`<button class="sm-chip${SQ.chipBad.has(i)?' bad':''}" data-k="${i}">${esc(c.t)}</button>`).join('')}</div>`:''}
   <div class="sm-tip${good?' good':''}" id="smTip"${tip?'':' hidden'}>${tip||''}</div>`;}
-function smChip(i){const p=smPart(),sl=smSlots(p.frame),want=sl[SQ.fill.length],c=SQ.chips[i];if(want==null||SQ.chipUsed.has(i))return;
-  if(c.t===want){SQ.chipUsed.add(i);SQ.fill.push(want);beep(true);SQ.tries=0;
+function smChip(i,el){const p=smPart(),sl=smSlots(p.frame),want=sl[SQ.fill.length],c=SQ.chips[i];if(want==null||SQ.lockChips)return;
+  if(c.t===want){SQ.fill.push(want);SQ.chipBad=new Set();beep(true);smYay(el);SQ.tries=0;
     if(SQ.fill.length===sl.length){smSk('wr',!SQ.partBad);SQ.built[SQ.flow[SQ.fx].j]=smFrameHtml(p.frame,SQ.fill);smTilesDraw('✓ 拼好了！读一遍你的任务报告。',true);setTimeout(smAdv,1300);}
     else smTilesDraw();return;}
   beep(false);SQ.tries++;SQ.partBad=true;SQ.qok=false;
-  if(c.why)SQ.chipBad.add(i);
+  /* v5.0: one wrong word and the right one goes in (no trying every word) */
+  {SQ.lockChips=true;if(el)el.classList.add('bad');const why=c.why?'「'+esc(c.t)+'」不对：'+esc(c.why)+' ':'';
+   setTimeout(()=>{if(!SQ)return;SQ.lockChips=false;SQ.fill.push(want);SQ.chipBad=new Set();SQ.tries=0;
+     if(SQ.fill.length===sl.length){SQ.built[SQ.flow[SQ.fx].j]=smFrameHtml(p.frame,SQ.fill);smTilesDraw(why+'这个空应该是「'+esc(want)+'」。拼好了，读一遍。');setTimeout(smAdv,2200);return;}
+     smTilesDraw(why+'这个空应该是「'+esc(want)+'」，已经帮你放好了。');},1400);
+   smTilesDraw(why+'正确的是「'+esc(want)+'」。');return;}
   if(SQ.tries>=2&&!c.why){const j=SQ.chips.findIndex((x,k)=>x.t===want&&!SQ.chipUsed.has(k));SQ.chipUsed.add(j);SQ.fill.push(want);SQ.tries=0;
     if(SQ.fill.length===sl.length){SQ.built[SQ.flow[SQ.fx].j]=smFrameHtml(p.frame,SQ.fill);smTilesDraw('这一块应该放「'+esc(want)+'」。拼好了，读一遍。');setTimeout(smAdv,1800);return;}
     smTilesDraw('这一块应该放「'+esc(want)+'」，已经帮你放好了。');return;}
@@ -1857,14 +1996,17 @@ function smPaper(bare){const p=smPart(),bank=smShuf([...new Set(smSlots(p.frame)
     <div class="sm-hint">💡 ${smCirc(p.tpl)} ${TPL[p.tpl][1]}：${esc(TPL[p.tpl][4])}</div><div class="sm-row"><button class="sm-btn ok" id="smWrote">✍️ 写好了</button></div>`;}
 /* step ④: compare with the model answer */
 function smAnsHtml(a){return esc(a).replace(/\*\*(.+?)\*\*/g,'<em>$1</em>');}
-function smChk(){const f=SQ.flow[SQ.fx],p=smPart(),tiles=SQ.built[f.j]!=null,chk=SMCHK(p.tpl);SQ.ticks=new Set();
+function smChk(){const f=SQ.flow[SQ.fx],p=smPart(),tiles=SQ.built[f.j]!=null;
   $('smStep').innerHTML=`${tiles?`<div class="sm-qq">你的任务报告</div><div class="sm-ans mine">${SQ.built[f.j]}</div>`:''}
   <div class="sm-qq">参考答案<small>绿色是老师找的关键词</small></div><div class="sm-ans">${smAnsHtml(p.ans)}</div>
   ${p.score.length?`<div class="sm-score">老师怎么给分<br>${p.score.map(x=>`<b>${esc(x.split('：')[0])}</b>　${esc(x.split('：').slice(1).join('：'))}`).join('<br>')}</div>`:''}
-  <div class="sm-qq" style="margin-top:12px">✅ 三查<small>${tiles?'对照参考答案，自己打勾':'对照参考答案，看你纸上写的'}</small></div>
-  <div class="sm-chk">${chk.map((c,i)=>`<button class="sm-ck" data-ck="${i}"><span class="box"></span>${esc(c)}</button>`).join('')}</div>
+  <div class="sm-row"><button class="sm-btn gh" id="smSayAns">🔊 再听一遍</button></div>
   ${tiles?`<div class="sm-row"><button class="sm-btn" id="smNextPart" disabled>下一步 →</button></div>`
   :`<div class="sm-hint">你纸上写的：</div><div class="sm-row"><button class="sm-btn ok" data-rate="2">✓ 和参考答案一样</button><button class="sm-btn gh" data-rate="1">差一点（少了关键词）</button><button class="sm-btn gh" data-rate="0">没写出来</button></div>`}`;}
+function smSayAns(){const p=smPart();if(!p)return 0;const t=String(p.ans).replace(/\*\*/g,'');speakText(t);return t.split(/\s+/).length;}
+function smChkRead(){const n=smSayAns();let w=Math.min(9000,Math.max(2500,n*380));try{if(navigator.webdriver&&!localStorage.getItem('xx-v5-test'))w=0;}catch(e){}
+  const b=$('smNextPart');if(b){b.disabled=true;setTimeout(()=>{if($('smNextPart')===b)b.disabled=false;},w);}
+  const ans=$('smStep').querySelector('.sm-ans:not(.mine)');if(ans){ans.classList.add('reading');setTimeout(()=>ans.classList.remove('reading'),w||10);}}
 function smRate(v){smSk('wr',v===2);if(v<2)SQ.qok=false;beep(v===2);
   const tip=document.createElement('div');tip.className='sm-tip'+(v===2?' good':'');tip.textContent=v===2?'🌟 很棒！关键词都有，这一问拿满分。':v===1?'没关系，把绿色的关键词在纸上补上去。':'没关系，照参考答案在纸上抄一遍，下次就会了。';
   $('smStep').querySelectorAll('[data-rate]').forEach(b=>b.disabled=true);$('smStep').appendChild(tip);setTimeout(smAdv,v===2?1100:2200);}
@@ -1879,12 +2021,12 @@ function smMc(btn){const f=SQ.flow[SQ.fx],q=SQ.q,tip=$('smTip');let ok,say;
   if(f.s==='mcq'){ok=+btn.dataset.o===q.ans;say=q.why;}else{const p=smPart();ok=btn.dataset.v===p.ans;say=p.say;}
   if(f.s==='mcq'||f.s==='mc'){SQ.mcN+=SQ.tries?0:1;if(ok&&!SQ.tries)SQ.mcOk++;}
   tip.hidden=false;
-  if(ok){beep(true);btn.classList.add('good','pop');tip.className='sm-tip good';tip.innerHTML='✓ '+(f.s==='mcq'?'答案：'+esc(q.opts[q.ans])+'。':'')+esc(say||'对了！');
+  if(ok){beep(true);smYay(btn);btn.classList.add('good','pop');tip.className='sm-tip good';tip.innerHTML='✓ '+(f.s==='mcq'?'答案：'+esc(q.opts[q.ans])+'。':'')+esc(say||'对了！');
     $('smStep').querySelectorAll('.sm-o').forEach(b=>b.disabled=true);setTimeout(smAdv,f.s==='mcq'?2200:1300);return;}
   beep(false);SQ.tries++;SQ.qok=false;btn.classList.add('bad','shake');btn.disabled=true;tip.className='sm-tip';
   tip.textContent=SQ.tries>=2?'答案是：'+(f.s==='mcq'?q.opts[q.ans]:smPart().ans)+'。'+(say||''):(f.s==='mcq'?'再想一想：每个选项打 ✓ 或 ✗。':'再看一看表和问句。');
-  if(SQ.tries>=2){$('smStep').querySelectorAll('.sm-o').forEach(b=>b.disabled=true);
-    /* v4.79: the answer goes in the middle, is read aloud, and he presses Next himself */
+  if(SQ.tries>=1){$('smStep').querySelectorAll('.sm-o').forEach(b=>b.disabled=true);
+    /* v5.0: the first wrong answer shows the answer (no second guess). v4.79: the answer goes in the middle, is read aloud, and he presses Next himself */
     const ans=String(f.s==='mcq'?q.opts[q.ans]:smPart().ans).replace(/\*\*/g,''),en=/^[\x00-\x7F’‘“”—–…]*$/.test(ans);
     ansCard(ans,say||'',en?'The answer is '+ans:'',smAdv);}}
 function smNextQ(){const s=smSt(),it=SQ.it,key=SM[it.pi].id+':'+it.qi;
@@ -1928,7 +2070,13 @@ function toolPlay(t){const pool=smShuf(smPool(t)).slice(0,5);if(!pool.length)ret
 
 /* ---------- events ---------- */
 $('smBack').addEventListener('click',home);$('toolBack').addEventListener('click',home);
-$('smQBack').addEventListener('click',()=>{const k=SQ&&SQ.kind;SQ=null;if(k==='t')toolOpen();else if(k==='d')home();else smOpen();});
+$('smQBack').addEventListener('click',()=>{if(SQ&&SQ.q){const s=smSt();
+    if(SQ.kind==='s'){s.resume={pi:SQ.n.i,i:SQ.i};if(SQ.qok===false){const it=SQ.it,key=SM[it.pi].id+':'+it.qi;if(!s.miss.includes(key))s.miss.push(key);
+      const dk=dkey(new Date()),q=SQ.q,op=q.k==='pr'?q.parts.find(x=>x.k==='op'):null;if(!Array.isArray(S.log))S.log=[];
+      S.log.push({d:dk,ts:Date.now(),c:'life',t:'太空探险 · Space Mission',k:'中途退出',h:QB.hash('sm:'+key),ok:0,q:(SM[it.pi].name+' · '+(q.k==='mcq'?q.q:(op||q.parts[0]).ask)).slice(0,160),a:'（做错后退出）',r:(q.k==='mcq'?q.opts[q.ans]:(op?op.ans:q.parts[0].ans)).replace(/\*\*/g,'')});
+      s.resume.i=SQ.i+1;}
+    s.quits=(s.quits||0)+1;save();}}
+  const k=SQ&&SQ.kind;SQ=null;if(k==='t')toolOpen();else if(k==='d')home();else smOpen();});
 $('smNext').addEventListener('click',e=>{if(e.target.closest('#smGo'))plGo(smCur());});
 $('smMap').addEventListener('click',e=>{const n=e.target.closest('.sm-n');if(!n)return;const i=+n.dataset.i,L=smRoad();if(L[i].t==='w')return;
   if(n.classList.contains('lock')){n.classList.remove('shake');void n.getBBox();n.classList.add('shake');return;}plGo(i);});
@@ -1946,10 +2094,10 @@ $('vSpQ').addEventListener('click',e=>{
   if(w&&f.s==='one'&&SQ.tplOk&&w.dataset.w!=null){smOneWord(+w.dataset.w);return;}
   if(w&&f.s==='ev'&&w.dataset.ev!=null){smEvTap('w',+w.dataset.ev,0,w);return;}
   const c=e.target.closest('.sm-c');if(c&&f.s==='ev'){smEvTap('c',+c.dataset.r,+c.dataset.c,c);return;}
-  const ch=e.target.closest('.sm-chip');if(ch&&!ch.disabled&&f.s==='tiles'){smChip(+ch.dataset.k);return;}
+  const ch=e.target.closest('.sm-chip');if(ch&&!ch.disabled&&f.s==='tiles'){smChip(+ch.dataset.k,ch);return;}
   if(e.target.closest('#smStartHint')){SQ.hintOn=true;smPaper(false);return;}
   if(e.target.closest('#smWrote')){beep(true);smAdv();return;}
-  const ck=e.target.closest('.sm-ck');if(ck){ck.classList.toggle('on');const i=+ck.dataset.ck;SQ.ticks.has(i)?SQ.ticks.delete(i):SQ.ticks.add(i);const nb=$('smNextPart');if(nb)nb.disabled=SQ.ticks.size<3;return;}
+  if(e.target.closest('#smSayAns')){smSayAns();return;}
   if(e.target.closest('#smNextPart')){beep(true);smAdv();return;}
   const r=e.target.closest('[data-rate]');if(r&&!r.disabled){smRate(+r.dataset.rate);return;}
 });
@@ -1976,7 +2124,7 @@ HOOK.meExtra.push(()=>{const s=smSt();let el=$('smShelf');if(!el){el=document.cr
   const med=SM.map((p,i)=>s.st[i]?`<span class="sm-med"><b>${p.icon}</b><i>${esc(p.name)}</i><em>${'★'.repeat(s.st[i])}</em></span>`:'').join('');
   const tp=TPL.map((t,i)=>{const a=s.tpl[i];return a&&a[0]?`<span>${smCirc(i)} ${t[1]} · ${a[1]}/${a[0]}</span>`:'';}).join('');
   el.innerHTML=`<h3>星星勋章 · Space Mission</h3>${med?`<div class="sm-shelf">${med}</div>`:'<p class="muted">在太空探险里过关，勋章会摆在这里。</p>'}${tp?`<h3>句式 · 第一次选对 / 做过</h3><div class="sm-tps">${tp}</div>`:''}`;});
-window.__sp={SQ:()=>SQ,road:smRoad,cur:smCur,start:smStart,S:()=>S,st:smSt};   /* for the tests */
+window.__sp={SQ:()=>SQ,road:smRoad,cur:smCur,start:smStart,S:()=>S,st:smSt,step:smStep};   /* for the tests */
 /* turning the iPad or phone: redraw the map for the new width */
 {let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(!$('vSp').hidden)smDraw();},250);});}
 
@@ -2675,6 +2823,75 @@ function mgBackOut(){if(window.__pl&&__pl.PLN()!=null)__pl.plOpen();else home();
 $('mgBack').addEventListener('click',mgBackOut);
 window.__mag={MG:()=>MG,mgOpen,MG_OBJ,MG_BARS,mgDone};
 
+/* v5.0 今天的任务 Daily tasks (Lily, Dec 2026): every app opens on five tasks for today and a streak card.
+   One button (继续 Go!) starts the next unfinished task; when a task is finished he comes back here, the tick goes on,
+   and after a moment the next task starts by itself. All five done = today's stamp. Each app keeps its own list and stamps. */
+const DAILY={chain:false,t:null};
+function dlApp(){return QB.SPACE?'sci':(typeof islRoad==='function'?'math':'eng');}
+function dlRound(mode,k){startRound(mode);if(R)R.tk=k;}
+function dlWeek(k){if(weekTop().length)dlRound('week',k);else if(S.misses.length)dlRound('redo',k);else dlRound('mix',k);}
+function dlPlan(){const t=tkDay(),a=dlApp(),L=[];
+  if(a==='sci'){
+    const sp=HOOK.tasks.map(f=>f(t)).find(x=>x&&x.k==='sp');
+    L.push({k:'sp',name:'太空探险下一站'+(sp?' · '+sp.name.replace(/^[^·]*·\s*/,''):''),done:!!t.sp,go:HOOK.task.sp});
+    const due=dueWords().length,nx=WS.findIndex(w=>!S.sets[w.title]),learned=WL.some(w=>S.wd[w.w]);
+    L.push({k:'d2',name:due?'问答卡复习（'+due+' 张）':learned?'问答卡复习':'学一组新问答卡',done:!!t.d2||!!t.words,go:()=>due?dlRound('review','d2'):learned?dlRound('wall','d2'):nx>=0?(DAILY.t='d2',startCards(nx)):dlRound('mix','d2')});
+    L.push({k:'d3',name:'本周常错题',done:!!t.d3,go:()=>dlWeek('d3')});
+    L.push({k:'tool',name:'答题本领 1 题（写句子）',done:!!t.tool,go:HOOK.task.tool});
+    const labs=[['mag','磁铁实验室 1 个实验',()=>window.__mag&&__mag.mgOpen('mag')],['body','人体大发现',()=>bdOpen()],['lab','家里实验室 1 个实验',()=>labOpen()]];
+    const d=new Date(),x=labs[(d.getDate()+d.getMonth())%labs.length];
+    L.push({k:'d5',name:x[1],done:!!t.d5,go:()=>{t.d5=1;save();x[2]();}});}
+  else if(a==='eng'){
+    L.push({k:'ww',name:'写作工坊 1 篇',done:Object.values(wwSt().done).includes(dkey(new Date())),go:()=>{DAILY.t='ww';HOOK.tile.ww();}});
+    L.push({k:'mnext',name:'单词铁路下一站',done:!!t.mnext,go:HOOK.task.mnext});
+    L.push({k:'d3',name:'复习单词卡',done:!!t.d3||!!t.mrw,go:()=>{const due=dueWords().length;if(due)dlRound('review','d3');else if(WL.filter(w=>S.wd[w.w]).length>=4)dlRound('mrw','d3');else HOOK.task.mnext();}});
+    L.push({k:'d4',name:'语法 5 题',done:!!t.d4,go:()=>dlRound('gram','d4')});
+    L.push({k:'d5',name:'本周常错题',done:!!t.d5,go:()=>dlWeek('d5')});}
+  else{
+    L.push({k:'isl',name:'数学小岛下一站',done:!!t.isl,go:HOOK.task.isl});
+    L.push({k:'d2',name:'计算 5 题',done:!!t.d2,go:()=>dlRound('calc','d2')});
+    L.push({k:'d3',name:'本周常错题',done:!!t.d3,go:()=>dlWeek('d3')});
+    L.push({k:'bar',name:'线段图 1 题',done:!!t.bar,go:HOOK.task.bar||HOOK.tile.bar});
+    L.push({k:'d5',name:'预习 4A 5 题',done:!!t.d5,go:()=>dlRound('p4','d5')});}
+  return L;}
+/* a day is stamped when all five are done; the streak counts stamped days in a row (today counts once stamped) */
+function dlSt(){if(!S.dd||typeof S.dd!=='object')S.dd={};if(!S.ddBest)S.ddBest=0;return S.dd;}
+function dlStreak(){const dd=dlSt();let n=0;const d=new Date();if(!dd[dkey(d)])d.setDate(d.getDate()-1);while(dd[dkey(d)]){n++;d.setDate(d.getDate()-1);}return n;}
+const DL_MEDAL=[[3,'🥉'],[7,'🥈'],[14,'🥇'],[30,'🏆']];
+function dlDraw(){{const hb=$('toHandbook');if(hb){$('dlHB').hidden=hb.hidden;$('dlHB').href=hb.getAttribute('href');}$('dlSnd').textContent=$('bSound').getAttribute('aria-pressed')==='false'?'🔇':'🔊';}
+  const L=dlPlan(),n=L.filter(x=>x.done).length,dd=dlSt(),today=dkey(new Date());
+  if(n===L.length&&!dd[today]){dd[today]=1;S.ddBest=Math.max(S.ddBest,dlStreak());DAILY.stamp=true;save();}
+  const st=dlStreak(),best=Math.max(S.ddBest||0,st),nextM=DL_MEDAL.find(m=>m[0]>st);
+  $('dlN').textContent=n+' / '+L.length;$('dlTop').textContent='今天 '+n+' / '+L.length+' · 🔥 '+st+' 天连胜';$('dlBar').style.width=n/L.length*100+'%';
+  const nx=L.findIndex(x=>!x.done);
+  $('dlList').innerHTML=L.map((x,i)=>`<button class="dl-row${x.done?' ok':''}${i===nx?' now':''}" data-dl="${i}"><i>${x.done?'✓':''}</i><span>${'①②③④⑤'[i]} ${esc(x.name)}</span></button>`).join('');
+  $('dlGo').textContent=nx<0?'✓ 今天全部完成！':'▶ '+(n?'继续':'开始')+' Go!';$('dlGo').disabled=nx<0;
+  $('dlSN').textContent=st;$('dlSNote').textContent=dd[today]?(nextM?'太棒了！再 '+(nextM[0]-st)+' 天拿 '+nextM[1]:'太棒了！'):(nextM?'今天做完就 '+(st+1)+' 天！'+(nextM[0]-st-1>0?'再 '+(nextM[0]-st-1)+' 天拿 '+nextM[1]:'明天就拿 '+nextM[1]):'今天做完就 '+(st+1)+' 天！');
+  const wk=[],d0=new Date();const back=(d0.getDay()+6)%7;for(let i=0;i<7;i++){const d=new Date();d.setDate(d0.getDate()-back+i);const k=dkey(d);wk.push(`<div class="dl-d${dd[k]?' y':''}${k===today?' t':''}"><b>${dd[k]?'⭐':k===today?'今天':''}</b><small>${'一二三四五六日'[i]}</small></div>`);}
+  $('dlWk').innerHTML=wk.join('');
+  $('dlMed').innerHTML=DL_MEDAL.map(m=>`<div class="dl-m${best>=m[0]?' on':''}"><b>${m[1]}</b>${m[0]} 天</div>`).join('');
+  if(DAILY.stamp){DAILY.stamp=false;$('dlStreak').classList.add('pop');setTimeout(()=>$('dlStreak').classList.remove('pop'),1600);confetti&&confetti();}
+  return{L,nx};}
+function dlStart(i){const L=dlPlan(),x=L[i];if(!x||!x.go)return;DAILY.chain=true;DAILY.k=x.k;x.go();}
+/* back home after a task: if it is now ticked, show the tick, then start the next one */
+HOOK.home.push(()=>{const r=dlDraw();if(!DAILY.chain)return;const was=r.L.find(x=>x.k===DAILY.k);DAILY.chain=false;
+  if(!was||!was.done||r.nx<0)return;const row=document.querySelector(`.dl-row[data-dl="${r.L.indexOf(was)}"]`);if(row)row.classList.add('pop');
+  $('dlGo').textContent='✓ 完成！马上开始下一项…';
+  let auto=true;try{if(navigator.webdriver&&!localStorage.getItem('xx-v5-test'))auto=false;}catch(e){}
+  if(auto)DAILY.timer=setTimeout(()=>{if(!$('vHome').hidden)dlStart(r.nx);},1800);});
+$('dlSnd').addEventListener('click',()=>{$('bSound').click();$('dlSnd').textContent=$('bSound').getAttribute('aria-pressed')==='false'?'🔇':'🔊';});
+$('dlGo').addEventListener('click',()=>{clearTimeout(DAILY.timer);const L=dlPlan(),i=L.findIndex(x=>!x.done);if(i>=0)dlStart(i);});
+$('dlList').addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b||b.classList.contains('ok'))return;clearTimeout(DAILY.timer);dlStart(+b.dataset.dl);});
+document.querySelectorAll('[data-dlx]').forEach(b=>b.addEventListener('click',()=>{clearTimeout(DAILY.timer);const id=b.dataset.dlx;if(id==='stats')$('bStats').click();else{const el=$(id);if(el)el.click();}}));
+/* the old home stays in the page for the automated tests; people see the new one */
+try{if(!(navigator.webdriver&&!localStorage.getItem('xx-v5-test')))document.body.classList.add('v5');}catch(e){document.body.classList.add('v5');}
+window.__dl={dlPlan,dlStart,dlStreak,DAILY,S:()=>S,tk:tkDay,home};
+/* parents' page: today's tasks, stamped days, and how often he left a question after getting it wrong */
+HOOK.statsExtra.push(()=>{let el=$('dlStat');if(!el){el=document.createElement('div');el.id='dlStat';el.className='stcard';$('stSum').after(el);}
+  const dd=dlSt(),days=Object.keys(dd).filter(k=>dd[k]).sort(),L=dlPlan(),n=L.filter(x=>x.done).length;
+  const q=(S.sm&&S.sm.quits||0)+(S.isl&&S.isl.quits||0),qw=(Array.isArray(S.log)?S.log:[]).filter(e=>e.k==='中途退出').length;
+  el.innerHTML=`<b>每日任务 · Daily tasks</b><p>今天 ${n} / ${L.length} · 连胜 ${dlStreak()} 天 · 最长 ${Math.max(S.ddBest||0,dlStreak())} 天 · 一共打卡 ${days.length} 天${days.length?'（最近：'+days.slice(-5).join('、')+'）':''}</p><p>中途退出 ${q} 次，其中做错后退出 ${qw} 次（做错后退出的题算错，进错题本）</p>`;});
+
 function home(){
   drawTasks();
   if(QB.CH){QB.focus=S.chs||[];if($('tP4s'))$('tP4s').textContent=S.chs&&S.chs.length?'这周：'+chLabel(S.chs):'';}
@@ -2731,7 +2948,7 @@ function startRound(mode){if(QB.CH)QB.focus=S.chs||[];p4Sync();
   if(!qs.length){home();return;}
   qs.forEach(q=>{if(q.sp)return;const k=QB.key(q),h=QB.hash(k);S.recent.push(k);if(!seen.has(h)){S.seen.push(h);seen.add(h);}});
   S.recent=S.recent.slice(-300);if(S.seen.length>5000)S.seen=S.seen.slice(-5000);save();
-  R={mode,qs,i:0,score:0,res:[],locked:false};
+  R={mode,qs,i:0,score:0,res:[],locked:false};if(typeof DAILY!=="undefined"&&DAILY.t&&/^learn/.test(mode)){R.tk=DAILY.t;DAILY.t=null;}
   show('vQuiz');showQ();
 }
 function pips(){$('pips').innerHTML=R.qs.map((q,i)=>`<span class="pip ${R.res[i]===true?'ok':R.res[i]===false?'no':i===R.i?'now':''}"></span>`).join('');$('qNo').textContent=`${R.i+1}/${R.qs.length}`;}

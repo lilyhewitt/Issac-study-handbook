@@ -25,7 +25,7 @@ const wwName=()=>S.name||'小小';
 
 async function wwOpen(){show('vWW');$('wwLock').hidden=true;$('wwHome').hidden=true;
   try{await wwLoad();}catch(e){$('wwHome').hidden=false;$('wwList').innerHTML='<p class="st-note">图片还没下载下来，连上网再打开一次。</p>';return;}
-  const k=wwLS(WWK);
+  const k=wwLS(WWK)||S.wwk;   /* v5.0: the key is also kept in his saved record, so he types the name only once per device or restore */
   if(k&&!WWKEY){try{await wwKeyFrom(wwB64(k));await wwImg(WWD.sets[0],0);}catch(e){WWKEY=null;wwLS(WWK,null);}}
   if(WWKEY)wwHome();else wwLockView();}
 function wwLockView(){$('wwLock').hidden=false;$('wwHome').hidden=true;$('wwLockBub').innerHTML='工坊的门锁住了！<br>说出发明家的名字就能开 🔑';$('wwName').value='';}
@@ -33,7 +33,7 @@ async function wwTry(){const typed=$('wwName').value.trim();if(!typed)return;$('
   const raw=await wwUnwrap(typed.toLowerCase());$('wwOpen').disabled=false;
   if(!raw){const c=document.querySelector('.ww-lock-card');c.classList.remove('ww-shake');void c.offsetWidth;c.classList.add('ww-shake');
     $('wwLockBub').innerHTML='Hmm… 不是这个名字哦，<br>再试试！';return;}
-  await wwKeyFrom(raw);let s='';for(const b of raw)s+=String.fromCharCode(b);wwLS(WWK,btoa(s));
+  await wwKeyFrom(raw);let s='';for(const b of raw)s+=String.fromCharCode(b);wwLS(WWK,btoa(s));S.wwk=btoa(s);
   S.name=typed.charAt(0).toUpperCase()+typed.slice(1).toLowerCase();save();beep(true);wwHome();
   wwSay('');$('wwHi').textContent=`Hi, ${S.name}! 🔓`;}
 function wwHome(){show('vWW');$('wwLock').hidden=true;$('wwHome').hidden=false;const w=wwSt();

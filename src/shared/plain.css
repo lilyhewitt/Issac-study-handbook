@@ -1,0 +1,53 @@
+/* v5.0 plain look (Lily, Dec 2026): white by day, black by night, one accent colour per app
+   (science purple, English blue, maths orange). Comes last, so it wins over each app's old world palette. */
+:root:not(#_):not(#__){--acc:__ACC__;--acc-deep:__ACCD__;--acc-tint:__ACCT__;
+  --bg:#FFFFFF;--surface:#F4F5F7;--paper:#FFFFFF;--ink:#1D1D1F;--ink-2:#5F636B;--line:#E1E3E8;--track:#E6E8EC;--focus:var(--acc);
+  --good:#1F9D55;--good-bg:#E6F6EC;--miss:#D64545;--miss-bg:#FDECEC;--hl:#FFF1B8;--shade:rgba(0,0,0,.10);--star:#F5B400;--on-tile:#FFFFFF;
+  --gram:var(--acc);--gram-deep:var(--acc-deep);--gram-tint:var(--acc-tint);--gram-ink:var(--acc-deep);
+  --word:var(--acc);--word-deep:var(--acc-deep);--word-tint:var(--acc-tint);--word-ink:var(--acc-deep);
+  --read:var(--acc);--read-deep:var(--acc-deep);--read-tint:var(--acc-tint);--read-ink:var(--acc-deep);
+  --life:var(--acc);--life-deep:var(--acc-deep);--life-tint:var(--acc-tint);--life-ink:var(--acc-deep);
+  --mat:var(--acc);--mat-deep:var(--acc-deep);--mat-tint:var(--acc-tint);--mat-ink:var(--acc-deep);
+  --p4:var(--acc);--p4-deep:var(--acc-deep);--p4-tint:var(--acc-tint);--p4-ink:var(--acc-deep);
+  --wp:var(--acc);--wp-deep:var(--acc-deep);--wp-tint:var(--acc-tint);--wp-ink:var(--acc-deep);
+  --calc:var(--acc);--calc-deep:var(--acc-deep);--calc-tint:var(--acc-tint);--calc-ink:var(--acc-deep);
+  --mix:var(--acc);--mix-deep:var(--acc-deep);--mix-tint:var(--acc-tint);--mix-ink:var(--acc-deep);--on-mix:#FFFFFF;--pp:var(--acc);--pp-deep:var(--acc-deep);
+  --sm-gold:var(--acc);--sm-or:var(--acc);--sm-ord:var(--acc-deep);--sm-ok:var(--good);--sm-okd:var(--good);--sm-okbg:var(--good-bg);--sm-bad:var(--miss);--sm-badbg:var(--miss-bg);
+  --sm-s1:var(--surface);--sm-s2:var(--surface);--sm-ln:var(--line);--sm-ink2:var(--ink-2);--sm-ink3:var(--ink-2);--sm-paper:var(--paper);--sm-pink:var(--ink);
+  --brass:var(--acc);--brass-hi:var(--acc);--brass-lo:var(--line);--brass-dk:var(--line);--copper:var(--acc);--copper-dk:var(--acc-deep);--patina:var(--acc);--iron:var(--surface);--iron-dk:var(--track);--cream:var(--ink);
+  --o-sun:var(--acc);--o-or:var(--acc);--o-ord:var(--acc-deep);--o-s2:var(--surface);--o-paper:var(--paper);--o-pink:var(--ink);
+  color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not(#_):not(#__):not([data-theme="light"]){--acc:__ACCN__;--acc-deep:__ACCND__;--acc-tint:__ACCNT__;
+  --bg:#121212;--surface:#1E1E20;--paper:#18181A;--ink:#F2F2F2;--ink-2:#A3A6AC;--line:#34353A;--track:#2A2B30;
+  --good:#3FC27A;--good-bg:#173322;--miss:#FF6B6B;--miss-bg:#3A1D1D;--hl:#4A3F14;--shade:rgba(0,0,0,.4);--star:#FFC233;color-scheme:dark}}
+:root:not(#_):not(#__)[data-theme="dark"]{--acc:__ACCN__;--acc-deep:__ACCND__;--acc-tint:__ACCNT__;
+  --bg:#121212;--surface:#1E1E20;--paper:#18181A;--ink:#F2F2F2;--ink-2:#A3A6AC;--line:#34353A;--track:#2A2B30;
+  --good:#3FC27A;--good-bg:#173322;--miss:#FF6B6B;--miss-bg:#3A1D1D;--hl:#4A3F14;--shade:rgba(0,0,0,.4);--star:#FFC233;color-scheme:dark}
+@media (min-width:700px){html:has(body.v5){font-size:22px!important}}
+body{background:var(--bg)!important;background-image:none!important;color:var(--ink)}
+body *{text-shadow:none!important}
+.sp-frame,#vHome .board,#vHome #bStats,#vHome .rail,#vHome .tiles6 .tile,.m-next,.tiles6 .sm-hero,.tiles6 .ww-hero,.tiles6 .isl-hero{background-image:none!important;box-shadow:none!important}
+/* old dark-world screens, made plain */
+.sm-view,.sm-hnote b{color:var(--ink)}
+.sm-bk,.sm-pill,.sm-btn.gh{background:var(--track);color:var(--ink)}
+.sm-map,.sm-done{background:var(--bg)}.sm-map .sm-en{fill:var(--ink)}
+.sm-sp.on,.sm-tp.sel{background:var(--acc-tint);border-color:var(--acc);box-shadow:none}
+.sm-tp,.sm-o,.sm-chip,.sm-ck,.sm-tcard,.sm-tabs button{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.sm-tpl,.sm-score,.sm-tcard .s{background:var(--bg)}
+.sm-tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sm-btn.ok,.sm-ck.on .box{background:var(--good);box-shadow:none}
+.sm-btn,.sm-go,.sm-hgo{box-shadow:none}
+.sm-t th{background:var(--surface)}.sm-t td.sm-c{background:var(--paper)}.sm-t td.sm-c:hover,.sm-ask .sm-w:hover,.sm-stem .sm-w:hover{background:var(--acc-tint)}
+.sm-t td.bad{background:var(--miss-bg)}
+.sm-ask{background:var(--acc-tint);border-color:var(--acc)}
+.mk,.sm-w.mk,.sm-w.hl,.sm-t .hl,.sm-t td.hl{color:#1d1d1f!important}
+.sm-ans em{background:var(--good-bg);border-bottom-color:var(--good)}
+.pl-step{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.pl-step.on{background:var(--acc);color:#fff;border-color:var(--acc);box-shadow:none}
+.pl-n{background:var(--track);color:var(--ink)}.pl-step.on .pl-n{background:#fff;color:var(--acc)}.pl-step.ok .pl-n{background:var(--good-bg);color:var(--good)}
+.pl-go{background:#fff;color:var(--acc)}
+.isl-o,.isl-fig,.isl-pc{background:var(--bg)!important;color:var(--ink)!important}
+.isl-top .bk,.isl-pill,.isl-cnt{background:var(--surface);color:var(--ink);box-shadow:none}
+.isl-done{background:var(--good-bg)}.isl-now svg{background:var(--surface)}
+.isl-card{box-shadow:none}.isl-go{background:var(--acc);box-shadow:none}
+.board,.tasks,.plink,.redo,.iconbtn,.tile.empty{box-shadow:none!important}

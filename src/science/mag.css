@@ -1,5 +1,5 @@
 /* 磁铁实验室 Magnet Lab */
-.mg-dots{display:flex;gap:6px;align-items:center;margin-left:auto}.mg-dots i{width:10px;height:10px;border-radius:50%;background:#3a4590}.mg-dots i.on{background:#ffd23f;width:26px;border-radius:6px}.mg-dots i.ok{background:#6fe3a1}
+.mg-dots{display:flex;gap:6px;align-items:center;margin-left:auto}.mg-dots i{width:10px;height:10px;border-radius:50%;background:var(--surface)}.mg-dots i.on{background:#ffd23f;width:26px;border-radius:6px}.mg-dots i.ok{background:#6fe3a1}
 .mg-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:.875rem;align-items:start}
 @media (max-width:700px){.mg-grid{grid-template-columns:minmax(0,1fr)}}
 .mg-stage{background:#fffdf6;border-radius:20px;overflow:hidden;touch-action:none}.mg-stage svg{width:100%;height:auto;display:block}

@@ -15,7 +15,7 @@ const S=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);
 const st=()=>p.evaluate(()=>{const P=__isl.IP();return P?{k:P.steps[P.sx],good:P.good,ft:P.q.ft,i:P.i,steps:P.steps,tag:P.tag}:null;});
 /* answer the current step; wrong=true picks a wrong option first */
 const KEEP=[];
-async function step(wrong){const s=await st();
+async function step(wrong){if(await p.isVisible('#ansCard')){await p.click('#ansGo');await p.waitForTimeout(150);}const s=await st();
   if(s.k==='mk'){let g=0;while(g++<12){const m=await p.evaluate(()=>{const P=__isl.IP();return P&&P.steps[P.sx]==='mk'&&P.mkI<P.mk.length?{id:P.mk[P.mkI][0],dec:P.dec}:null;});if(!m)break;
       if(wrong&&g===1&&m.dec.length){await p.click(`.dg-sp[data-s="${m.dec[0]}"]`);await p.waitForTimeout(80);}
       await p.click(`.dg-sp[data-s="${m.id}"]`);await p.waitForTimeout(120);}await p.waitForTimeout(1800);return s;}
@@ -23,7 +23,7 @@ async function step(wrong){const s=await st();
   if(await p.$('.isl-pc')){const seq=await p.evaluate(()=>__isl.IP().bq);for(const t of seq)await p.click(`.isl-pc:not([disabled])[data-t="${t.replace(/"/g,'\\"')}"]`);await p.waitForTimeout(900);return s;}
   if(s.k==='ans'&&s.tag!=='pa'&&(s.steps.includes('mk')||s.steps.includes('plan')))KEEP.push(await p.isVisible('.isl-keep'));
   const vals=await p.$$eval('.isl-o',x=>x.map(e=>e.dataset.v));
-  if(wrong){const w=vals.find(v=>v!==s.good);await p.click(`.isl-o[data-v="${w.replace(/"/g,'\\"')}"]`);await p.waitForTimeout(80);}
+  if(wrong){const w=vals.find(v=>v!==s.good);await p.click(`.isl-o[data-v="${w.replace(/"/g,'\\"')}"]`);await p.waitForTimeout(150);if(await p.isVisible('#ansCard')){await p.click('#ansGo');await p.waitForTimeout(150);}}
   await p.click(`.isl-o[data-v="${s.good.replace(/"/g,'\\"')}"]`);await p.waitForTimeout(s.k==='ans'&&s.tag!=='pa'?1700:800);return s;}
 async function playAll(wrongAt){const seen=[];let g=0;while(!(await p.isVisible('#islDone'))&&g++<120){const s=await st();if(!s)break;
   if(!seen[s.i])seen[s.i]=s.steps.join('>');await step(wrongAt&&wrongAt(s));}return seen;}

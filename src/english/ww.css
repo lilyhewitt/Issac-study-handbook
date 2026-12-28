@@ -94,3 +94,11 @@
 #wwDrDots span{min-width:1.6rem;text-align:center}
 .ww-dopts .btn{flex:1 1 12rem}
 @media (min-width:700px){#vWWDr{max-width:none}}
+/* v5.0 (Lily): pictures at 80 %, bigger title and hints */
+.ww-grid{width:80%;margin-inline:auto}
+.ww-sent-pic{max-width:min(22rem,80%)}
+.ww-head b{font-size:1.9rem!important}.ww-head small{font-size:1.1rem!important}
+.ww-cd{font-size:1.15rem!important;padding:.4rem .75rem}
+.ww-tray-h,.ww-legend{font-size:1rem!important}
+.ww-dq-q{font-size:1.35rem}
+.ww-sent{font-size:1.2rem}
