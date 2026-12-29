@@ -421,6 +421,8 @@ details.sess[open] summary .st-sh::after{content:"  收起 ▴"}
 .bwall{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:0.75rem}
 .bw{text-align:center}.bw small{display:block;color:var(--ink-2);font-size:0.8rem;margin-top:0.125rem}
 
+.m-toast{position:fixed;left:50%;bottom:2rem;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:1rem;font-weight:700;z-index:70;max-width:90vw;text-align:center}
+
 /* ---------- 写作工坊 Writing Workshop (inventor-workshop greens; exam pictures stay black and white) ---------- */
 .ww{--ww-g1:#2E9C6A;--ww-g2:#1B6B48;--ww-g3:#0F4A30;--ww-mint:#7FD8A8;--ww-sun:#FFD23F;--ww-or:#FF7B39;--ww-ink:#16302a;--ww-card:#fffaf0}
 .tiles6 .ww-hero{grid-column:1 / -1;aspect-ratio:auto;flex-direction:row;align-items:center;gap:0.5rem;background:linear-gradient(160deg,#2E9C6A,#1B6B48);border:2px solid #7FD8A8;box-shadow:0 5px 0 #0F4A30;color:#fff;padding:0.875rem 1rem;min-height:11rem;justify-content:flex-start}
@@ -921,7 +923,7 @@ body *{text-shadow:none!important}
         <div class="dl-side">
           <div class="dl-streak" id="dlStreak"><div class="dl-s1"><span class="dl-fire">🔥</span><div><div class="dl-sn"><b id="dlSN">0</b> 天连胜</div><div class="dl-snote" id="dlSNote"></div></div></div>
             <div class="dl-wk" id="dlWk"></div><div class="dl-med" id="dlMed"></div></div>
-          <div class="dl-more"><button data-dlx="tRail">🚂 单词地图</button><button data-dlx="tPP">🔤 介词词组</button><button data-dlx="tRedo">🔁 错题</button><button data-dlx="tWW">✏️ 写作</button><button data-dlx="tGram">📝 语法</button><button data-dlx="stats">⭐ 我的进步</button></div>
+          <div class="dl-more"><button data-dlx="wGo">🚂 单词</button><button data-dlx="tPP">🔤 介词词组</button><button data-dlx="tRedo">🔁 错题</button><button data-dlx="tWW">✏️ 写作</button><button data-dlx="tGram">📝 语法</button><button data-dlx="stats">⭐ 我的进步</button></div>
         </div>
       </div>
     </div>
@@ -2924,20 +2926,22 @@ HOOK.task.ppall=()=>startRound('ppall');
 /* v5.1 (Lily): no picking stops. 介词词组 Go remembers where he is and moves on by itself.
    A phrase is known after 3 right answers; a group is done when all its phrases are known. */
 const PP_KNOW=3;
-function ppKnown(id){return ((S.pp||{})[id]||{}).ok>=PP_KNOW;}
+/* answers he got right before v5.1 count too: each step up the review ladder was a right answer */
+function ppOk(id){const x=(S.pp||{})[id];if(!x)return 0;return Math.max(x.ok||0,x.box||0);}
+function ppKnown(id){return ppOk(id)>=PP_KNOW;}
 function ppCur(){ppSt();return PPD.findIndex((g,i)=>PPL.some(p=>p.g===i&&!ppKnown(p.id)));}
 function ppProg(){const gi=ppCur();if(gi<0)return{gi,done:PPL.length,n:PPL.length};const L=PPL.filter(p=>p.g===gi);return{gi,done:L.filter(p=>ppKnown(p.id)).length,n:L.length};}
-function ppGo(){ppSt();if(ppDue().filter(p=>!ppKnown(p.id)).length>=3)return startRound('ppreview');
+function ppGo(){ppSt();if(ppDue().length>=3)return startRound('ppreview');
   const gi=ppCur();if(gi<0)return startRound('ppall');if(!S.ppg[PPD[gi].t])return ppCards(gi);startRound('ppgo:'+gi);}
 HOOK.round=(function(old){return function(mode){if(/^ppgo:\d+$/.test(mode)){const gi=+mode.slice(5);
     let L=QB.shuf(PPL.filter(p=>p.g===gi&&!ppKnown(p.id)));const nx=PPL.filter(p=>p.g===gi+1&&!ppKnown(p.id));
     if(L.length<4&&nx.length&&S.ppg[(PPD[gi+1]||{}).t])L=L.concat(QB.shuf(nx).slice(0,4-L.length));
-    return L.slice(0,ROUND).map(p=>((S.pp[p.id]||{}).ok||0)>=2?QB.PPX.sentence(p):QB.PPX.word(p));}
+    return L.slice(0,8).map(p=>ppOk(p.id)>=2?QB.PPX.sentence(p):QB.PPX.word(p));}
   return old?old(mode):undefined;};})(HOOK.round);
 HOOK.side=(function(old){return function(mode){if(/^ppgo:/.test(mode)||/^pplearn:/.test(mode)||mode==='ppreview'){const g=ppProg();
     return{label:'介词词组 继续 →',task:'pp',back:ppGo,sub:g.gi<0?' 全部词组都会了！':` 这一组「${PPD[g.gi].zh||PPD[g.gi].t}」会了 ${g.done} / ${g.n} 个（每个答对 3 次就算会）。`};}
   return old?old(mode):null;};})(HOOK.side);
-HOOK.task.pp=ppGo;HOOK.task.ppnew=ppGo;HOOK.tile.pp=ppGo;
+HOOK.task.pp=()=>{if(ppDue().length)startRound('ppreview');else ppGo();};HOOK.task.ppnew=ppGo;HOOK.tile.pp=ppGo;
 window.__pp={ppGo,ppCur,ppProg,ppKnown};
 
 /* New sentences for the word map: two per word, written the way the P3/P4 vocabulary MCQ asks
@@ -3148,6 +3152,8 @@ function chestOpen(b,ok,base){$('mRes').innerHTML=`<div class="ch-st"><div class
   $('mrGo').onclick=()=>{$('mRes').hidden=true;mapDraw();};}
 
 /* ---------- the map ---------- */
+function mapToast(t){let el=$('mToast');if(!el){el=document.createElement('div');el.id='mToast';el.className='m-toast';$('vMap').appendChild(el);}
+  el.textContent=t;el.hidden=false;clearTimeout(el.t);el.t=setTimeout(()=>{el.hidden=true;},2200);}
 function mapOpen(k,quiet){mapSt();save();MAP.k=k&&TR[k]?k:'w';MAP.ctx=null;show('vMap');$('mRes').hidden=true;
   document.querySelectorAll('#mTabs [data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===MAP.k));
   $('mTabs').hidden=Object.keys(TR).length<2;mapDraw(false);}
@@ -3216,6 +3222,8 @@ function mapNextName(k){mapSt();const L=road(k),i=curIdx(k);if(i>=L.length)retur
 $('mNext').addEventListener('click',e=>{const b=e.target.closest('#mGo');if(!b)return;const k=MAP.k,L=road(k),i=+b.dataset.i,x=L[i];if(x)mapStart(x.t==='l'?{k,t:'l',i:x.i,idx:i}:{k,t:'r',r:x.r,idx:i});});
 $('mBoard').addEventListener('click',e=>{const n=e.target.closest('.mn'),c=e.target.closest('.mc');const k=MAP.k,L=road(k);
   if(n){const i=+n.dataset.i,x=L[i];if(n.classList.contains('lock')){n.classList.remove('shake');void n.getBBox();n.classList.add('shake');return;}
+    /* v5.2 (Lily): he kept replaying stop 1. A finished stop can't be played again from the map; only the next stop starts. */
+    if(i!==curIdx(k)&&nodeDone(k,x)){n.classList.remove('shake');void n.getBBox();n.classList.add('shake');mapToast('这一站做过了 ✓ 点闪光的那一站往前走');return;}
     mapStart(x.t==='l'?{k,t:'l',i:x.i,idx:i}:{k,t:'r',r:x.r,idx:i});return;}
   if(c){const ci=+c.dataset.c;if(c.classList.contains('lock'))return;mapStart({k,t:'c',c:ci});}});
 $('mBack').addEventListener('click',home);
@@ -4000,7 +4008,7 @@ function dlPlan(){const t=tkDay(),a=dlApp(),L=[];
     L.push({k:'d5',name:x[1],done:!!t.d5,go:()=>{t.d5=1;save();x[2]();}});}
   else if(a==='eng'){
     L.push({k:'ww',name:'写作工坊 1 篇',done:Object.values(wwSt().done).includes(dkey(new Date())),go:()=>{DAILY.t='ww';HOOK.tile.ww();}});
-    L.push({k:'mnext',name:'单词铁路下一站',done:!!t.mnext,go:HOOK.task.mnext});
+    L.push({k:'mnext',name:'单词铁路下一站'+(TR.w&&S.map&&S.map.w?' · 第 '+(curIdx('w')+1)+' 站':''),done:!!t.mnext,go:HOOK.task.mnext});
     {const g=window.__pp?__pp.ppProg():null;L.push({k:'d3',name:'介词词组'+(g&&g.gi>=0?'（这一组会了 '+g.done+' / '+g.n+'）':''),done:!!t.d3,go:()=>{DAILY.t='d3';__pp.ppGo();if(R&&!R.tk&&/^pp/.test(R.mode))R.tk='d3';}});}
     L.push({k:'d4',name:'语法 5 题',done:!!t.d4,go:()=>dlRound('gram','d4')});
     L.push({k:'d5',name:'本周常错题',done:!!t.d5,go:()=>dlWeek('d5')});}
@@ -4039,7 +4047,7 @@ HOOK.home.push(()=>{const r=dlDraw();if(!DAILY.chain)return;const was=r.L.find(x
 $('dlSnd').addEventListener('click',()=>{$('bSound').click();$('dlSnd').textContent=$('bSound').getAttribute('aria-pressed')==='false'?'🔇':'🔊';});
 $('dlGo').addEventListener('click',()=>{clearTimeout(DAILY.timer);const L=dlPlan(),i=L.findIndex(x=>!x.done);if(i>=0)dlStart(i);});
 $('dlList').addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b||b.classList.contains('ok'))return;clearTimeout(DAILY.timer);dlStart(+b.dataset.dl);});
-document.querySelectorAll('[data-dlx]').forEach(b=>b.addEventListener('click',()=>{clearTimeout(DAILY.timer);const id=b.dataset.dlx;if(id==='stats')$('bStats').click();else{const el=$(id);if(el)el.click();}}));
+document.querySelectorAll('[data-dlx]').forEach(b=>b.addEventListener('click',()=>{clearTimeout(DAILY.timer);const id=b.dataset.dlx;if(id==='stats')$('bStats').click();else if(id==='wGo')HOOK.task.mnext();else{const el=$(id);if(el)el.click();}}));
 /* the old home stays in the page for the automated tests; people see the new one */
 try{if(!(navigator.webdriver&&!localStorage.getItem('xx-v5-test')))document.body.classList.add('v5');}catch(e){document.body.classList.add('v5');}
 window.__dl={dlPlan,dlStart,dlStreak,DAILY,S:()=>S,tk:tkDay,home};

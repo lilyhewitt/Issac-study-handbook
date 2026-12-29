@@ -66,18 +66,20 @@ HOOK.task.ppall=()=>startRound('ppall');
 /* v5.1 (Lily): no picking stops. 介词词组 Go remembers where he is and moves on by itself.
    A phrase is known after 3 right answers; a group is done when all its phrases are known. */
 const PP_KNOW=3;
-function ppKnown(id){return ((S.pp||{})[id]||{}).ok>=PP_KNOW;}
+/* answers he got right before v5.1 count too: each step up the review ladder was a right answer */
+function ppOk(id){const x=(S.pp||{})[id];if(!x)return 0;return Math.max(x.ok||0,x.box||0);}
+function ppKnown(id){return ppOk(id)>=PP_KNOW;}
 function ppCur(){ppSt();return PPD.findIndex((g,i)=>PPL.some(p=>p.g===i&&!ppKnown(p.id)));}
 function ppProg(){const gi=ppCur();if(gi<0)return{gi,done:PPL.length,n:PPL.length};const L=PPL.filter(p=>p.g===gi);return{gi,done:L.filter(p=>ppKnown(p.id)).length,n:L.length};}
-function ppGo(){ppSt();if(ppDue().filter(p=>!ppKnown(p.id)).length>=3)return startRound('ppreview');
+function ppGo(){ppSt();if(ppDue().length>=3)return startRound('ppreview');
   const gi=ppCur();if(gi<0)return startRound('ppall');if(!S.ppg[PPD[gi].t])return ppCards(gi);startRound('ppgo:'+gi);}
 HOOK.round=(function(old){return function(mode){if(/^ppgo:\d+$/.test(mode)){const gi=+mode.slice(5);
     let L=QB.shuf(PPL.filter(p=>p.g===gi&&!ppKnown(p.id)));const nx=PPL.filter(p=>p.g===gi+1&&!ppKnown(p.id));
     if(L.length<4&&nx.length&&S.ppg[(PPD[gi+1]||{}).t])L=L.concat(QB.shuf(nx).slice(0,4-L.length));
-    return L.slice(0,ROUND).map(p=>((S.pp[p.id]||{}).ok||0)>=2?QB.PPX.sentence(p):QB.PPX.word(p));}
+    return L.slice(0,8).map(p=>ppOk(p.id)>=2?QB.PPX.sentence(p):QB.PPX.word(p));}
   return old?old(mode):undefined;};})(HOOK.round);
 HOOK.side=(function(old){return function(mode){if(/^ppgo:/.test(mode)||/^pplearn:/.test(mode)||mode==='ppreview'){const g=ppProg();
     return{label:'介词词组 继续 →',task:'pp',back:ppGo,sub:g.gi<0?' 全部词组都会了！':` 这一组「${PPD[g.gi].zh||PPD[g.gi].t}」会了 ${g.done} / ${g.n} 个（每个答对 3 次就算会）。`};}
   return old?old(mode):null;};})(HOOK.side);
-HOOK.task.pp=ppGo;HOOK.task.ppnew=ppGo;HOOK.tile.pp=ppGo;
+HOOK.task.pp=()=>{if(ppDue().length)startRound('ppreview');else ppGo();};HOOK.task.ppnew=ppGo;HOOK.tile.pp=ppGo;
 window.__pp={ppGo,ppCur,ppProg,ppKnown};

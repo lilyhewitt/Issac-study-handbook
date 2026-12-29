@@ -2781,7 +2781,7 @@ function dlPlan(){const t=tkDay(),a=dlApp(),L=[];
     L.push({k:'d5',name:x[1],done:!!t.d5,go:()=>{t.d5=1;save();x[2]();}});}
   else if(a==='eng'){
     L.push({k:'ww',name:'写作工坊 1 篇',done:Object.values(wwSt().done).includes(dkey(new Date())),go:()=>{DAILY.t='ww';HOOK.tile.ww();}});
-    L.push({k:'mnext',name:'单词铁路下一站',done:!!t.mnext,go:HOOK.task.mnext});
+    L.push({k:'mnext',name:'单词铁路下一站'+(TR.w&&S.map&&S.map.w?' · 第 '+(curIdx('w')+1)+' 站':''),done:!!t.mnext,go:HOOK.task.mnext});
     {const g=window.__pp?__pp.ppProg():null;L.push({k:'d3',name:'介词词组'+(g&&g.gi>=0?'（这一组会了 '+g.done+' / '+g.n+'）':''),done:!!t.d3,go:()=>{DAILY.t='d3';__pp.ppGo();if(R&&!R.tk&&/^pp/.test(R.mode))R.tk='d3';}});}
     L.push({k:'d4',name:'语法 5 题',done:!!t.d4,go:()=>dlRound('gram','d4')});
     L.push({k:'d5',name:'本周常错题',done:!!t.d5,go:()=>dlWeek('d5')});}
@@ -2820,7 +2820,7 @@ HOOK.home.push(()=>{const r=dlDraw();if(!DAILY.chain)return;const was=r.L.find(x
 $('dlSnd').addEventListener('click',()=>{$('bSound').click();$('dlSnd').textContent=$('bSound').getAttribute('aria-pressed')==='false'?'🔇':'🔊';});
 $('dlGo').addEventListener('click',()=>{clearTimeout(DAILY.timer);const L=dlPlan(),i=L.findIndex(x=>!x.done);if(i>=0)dlStart(i);});
 $('dlList').addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b||b.classList.contains('ok'))return;clearTimeout(DAILY.timer);dlStart(+b.dataset.dl);});
-document.querySelectorAll('[data-dlx]').forEach(b=>b.addEventListener('click',()=>{clearTimeout(DAILY.timer);const id=b.dataset.dlx;if(id==='stats')$('bStats').click();else{const el=$(id);if(el)el.click();}}));
+document.querySelectorAll('[data-dlx]').forEach(b=>b.addEventListener('click',()=>{clearTimeout(DAILY.timer);const id=b.dataset.dlx;if(id==='stats')$('bStats').click();else if(id==='wGo')HOOK.task.mnext();else{const el=$(id);if(el)el.click();}}));
 /* the old home stays in the page for the automated tests; people see the new one */
 try{if(!(navigator.webdriver&&!localStorage.getItem('xx-v5-test')))document.body.classList.add('v5');}catch(e){document.body.classList.add('v5');}
 window.__dl={dlPlan,dlStart,dlStreak,DAILY,S:()=>S,tk:tkDay,home};

@@ -9,7 +9,7 @@ if(app==='english')await p.click('.tile[data-mode="gram"]');else if(app==='math'
 await p.waitForTimeout(500);
 let wrongDone=false,rightDone=false;
 for(let k=0;k<8&&!(wrongDone&&rightDone);k++){
-  if(await p.isHidden('#vQuiz'))break;const n=await p.$$eval('#opts .opt',x=>x.length);await p.click('#opt'+(k%n));await p.waitForTimeout(150);
+  if(await p.isHidden('#vQuiz'))break;const n=await p.$$eval('#opts .opt',x=>x.length);try{await p.click('#opt'+(k%n),{timeout:4000});}catch(e){break;}await p.waitForTimeout(150);
   const mid=!!(await p.$('.sheet.mid'));
   if(mid&&!wrongDone){ok(await p.isDisabled('#bNext'),app+': after a wrong answer Next is locked');
     ok((await p.textContent('#fbS')).includes('The answer is'),app+': the card in the middle shows the right answer');

@@ -115,6 +115,8 @@ function chestOpen(b,ok,base){$('mRes').innerHTML=`<div class="ch-st"><div class
   $('mrGo').onclick=()=>{$('mRes').hidden=true;mapDraw();};}
 
 /* ---------- the map ---------- */
+function mapToast(t){let el=$('mToast');if(!el){el=document.createElement('div');el.id='mToast';el.className='m-toast';$('vMap').appendChild(el);}
+  el.textContent=t;el.hidden=false;clearTimeout(el.t);el.t=setTimeout(()=>{el.hidden=true;},2200);}
 function mapOpen(k,quiet){mapSt();save();MAP.k=k&&TR[k]?k:'w';MAP.ctx=null;show('vMap');$('mRes').hidden=true;
   document.querySelectorAll('#mTabs [data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===MAP.k));
   $('mTabs').hidden=Object.keys(TR).length<2;mapDraw(false);}
@@ -183,6 +185,8 @@ function mapNextName(k){mapSt();const L=road(k),i=curIdx(k);if(i>=L.length)retur
 $('mNext').addEventListener('click',e=>{const b=e.target.closest('#mGo');if(!b)return;const k=MAP.k,L=road(k),i=+b.dataset.i,x=L[i];if(x)mapStart(x.t==='l'?{k,t:'l',i:x.i,idx:i}:{k,t:'r',r:x.r,idx:i});});
 $('mBoard').addEventListener('click',e=>{const n=e.target.closest('.mn'),c=e.target.closest('.mc');const k=MAP.k,L=road(k);
   if(n){const i=+n.dataset.i,x=L[i];if(n.classList.contains('lock')){n.classList.remove('shake');void n.getBBox();n.classList.add('shake');return;}
+    /* v5.2 (Lily): he kept replaying stop 1. A finished stop can't be played again from the map; only the next stop starts. */
+    if(i!==curIdx(k)&&nodeDone(k,x)){n.classList.remove('shake');void n.getBBox();n.classList.add('shake');mapToast('这一站做过了 ✓ 点闪光的那一站往前走');return;}
     mapStart(x.t==='l'?{k,t:'l',i:x.i,idx:i}:{k,t:'r',r:x.r,idx:i});return;}
   if(c){const ci=+c.dataset.c;if(c.classList.contains('lock'))return;mapStart({k,t:'c',c:ci});}});
 $('mBack').addEventListener('click',home);

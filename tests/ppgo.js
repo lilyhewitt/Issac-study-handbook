@@ -21,5 +21,14 @@ await p.reload();await p.waitForTimeout(500);
 const g1=await p.evaluate(()=>__pp.ppCur());ok(g1===1,'with every phrase of group 1 right 3 times, he is on group 2 ('+g1+')');
 await p.click('[data-dlx="tPP"]');await p.waitForTimeout(500);ok(await p.isVisible('#vPPCard')||await p.isVisible('#vQuiz'),'Go goes straight to group 2');
 ok(!(await p.isVisible('#vMap')),'no map with stops');
+// words: a finished stop can't be replayed from the map; 🚂 单词 goes to the next stop
+await p.evaluate(()=>{const k='xiaoxiao-english-v1',s=JSON.parse(localStorage.getItem(k));s.map=s.map||{};s.map.w=s.map.w||{lv:{},rv:{}};s.map.w.lv[QB.SETS?QB.SETS[0].title:'Feelings 1']=2;localStorage.setItem(k,JSON.stringify(s));});
+await p.reload();await p.waitForTimeout(400);
+await p.evaluate(()=>__map.mapOpen('w'));await p.waitForTimeout(300);
+await p.$eval('.mn[data-i="0"]',e=>e.dispatchEvent(new MouseEvent('click',{bubbles:true})));await p.waitForTimeout(300);
+ok(await p.isVisible('#vMap')&&await p.isVisible('#mToast'),'tapping a finished stop does not replay it ('+await p.textContent('#mToast').catch(()=>'')+')');
+await p.goto(H+'/english/');await p.waitForTimeout(400);await p.click('[data-dlx="wGo"]');await p.waitForTimeout(400);
+ok(await p.isVisible('#vCard'),'🚂 单词 opens the next stop straight away');
+ok((await p.textContent('#cSet')).indexOf('Feelings 1')<0,'and it is not stop 1 ('+await p.textContent('#cSet')+')');
 ok(errs.length===0,'no page errors '+errs.slice(0,2).join(' | '));
 await b.close();console.log(`   ${pass} passed, ${fail} failed`);process.exit(fail?1:0);})();

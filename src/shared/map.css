@@ -64,3 +64,5 @@
 .bdg{width:100%;height:auto;display:block}
 .bwall{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:0.75rem}
 .bw{text-align:center}.bw small{display:block;color:var(--ink-2);font-size:0.8rem;margin-top:0.125rem}
+
+.m-toast{position:fixed;left:50%;bottom:2rem;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:1rem;font-weight:700;z-index:70;max-width:90vw;text-align:center}
