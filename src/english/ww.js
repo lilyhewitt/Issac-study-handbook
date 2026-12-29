@@ -50,7 +50,17 @@ async function wwStart(i){const st=WWD.sets[i];WW={st,step:1,order:wwShuf(st.phr
   WW.img=await Promise.all([0,1,2].map(j=>wwImg(st,j)));
   wwSay('框里的词是<b>乱序</b>的，不用照着顺序写。先点一个词，再点它属于哪一格图。');wwDraw();}
 function wwStepsHTML(){return['① 放格子 · 找主人','② 拼句子','③ 写在纸上'].map((t,i)=>`<span class="${i+1===WW.step?'on':i+1<WW.step?'done':''}">${t}</span>`).join('');}
-function wwDraw(){$('wwSteps').innerHTML=wwStepsHTML();if(WW.step===1)wwDraw1();else if(WW.step===2)wwDraw2();else wwDraw3();}
+/* v5.4 (Lily): the picture screen must fit his iPad without scrolling. After drawing, shrink the pictures until the page fits. */
+function wwFit(){if($('vWWSet').hidden)return;const im=[...document.querySelectorAll('#vWWSet .ww-cell img,#vWWSet .ww-cell .ww-q,#vWWSet .ww-sent-pic img')];
+  const v=$('vWWSet');v.classList.remove('ww-tight');im.forEach(i=>{i.style.height='';i.style.maxHeight='';});
+  const pad=12,box=()=>$('wwBody');
+  if(document.documentElement.scrollHeight<=innerHeight+2)return;
+  v.classList.add('ww-tight');   /* smaller robot, title and word chips first */
+  const rows=document.querySelector('#vWWSet .ww-grid')?2:1;
+  for(let k=0;k<5&&im.length;k++){const b=box();if(!b)break;const over=b.getBoundingClientRect().bottom+scrollY-(innerHeight-pad);if(over<=2)break;
+    const h=Math.max(90,im[0].getBoundingClientRect().height-over/rows-2);im.forEach(i=>{i.style.height=h+'px';i.style.maxHeight=h+'px';});if(h<=90)break;}}
+addEventListener('resize',()=>setTimeout(wwFit,60));
+function wwDraw(){setTimeout(wwFit,30);setTimeout(wwFit,400);$('wwSteps').innerHTML=wwStepsHTML();if(WW.step===1)wwDraw1();else if(WW.step===2)wwDraw2();else wwDraw3();}
 function wwOwnTag(o){const ow=WW.st.owners[o];return ow?ow[1]:'';}
 function wwDraw1(){const st=WW.st,P=WW.placed;
   const cell=k=>{const cards=Object.keys(P).filter(j=>P[j].p===k).map(j=>`<span class="ww-cd" data-wwc="${j}">${esc(st.phrases[j][0])}${P[j].o!=null?` <i>${esc(wwOwnTag(P[j].o))}</i>`:''}</span>`).join('');
@@ -135,4 +145,4 @@ HOOK.statsExtra.push(()=>{const w=wwSt(),n=Object.keys(w.done).length;let el=$('
   if(!el){el=document.createElement('div');el.id='wwStat';el.className='stcard';$('stSum').after(el);}
   const E=w.err,lab={panel:'放错格子',owner:'选错主人',who:'人称（There / We / I）',tense:'时态（现在时、will）',order:'句子顺序'};
   el.innerHTML=`<b>写作工坊</b><p class="st-sub">做完 ${n} 套。累计错的次数（越往后越少就是进步）：</p><p>${Object.keys(lab).map(k=>`${lab[k]} <b>${E[k]||0}</b>`).join(' · ')}</p>`+(w.dr&&Object.keys(w.dr).length?`<p class="st-sub">基本功正确率：${Object.entries(w.dr).filter(x=>Array.isArray(x[1])&&x[1][0]+x[1][1]).map(([k,v])=>`${(typeof WDK!=='undefined'&&WDK[k])||k} <b>${Math.round(100*v[0]/(v[0]+v[1]))}%</b>（${v[0]+v[1]} 题）`).join(' · ')}</p>`:'');});
-window.__ww={S:()=>wwSt(),WW:()=>WW,open:wwOpen,start:wwStart};
+window.__ww={S:()=>wwSt(),WW:()=>WW,open:wwOpen,start:wwStart,draw:wwDraw};
