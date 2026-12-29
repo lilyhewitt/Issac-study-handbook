@@ -127,6 +127,9 @@ $('wwBody').addEventListener('click',e=>{if(!WW)return;
   if(WW.step===1)wwTap1(e);else if(WW.step===2)wwTap2(e);});
 $('wwBody').addEventListener('change',e=>{if(e.target.classList.contains('wwc'))$('wwDone').disabled=![...document.querySelectorAll('.wwc')].every(c=>c.checked);});
 HOOK.tile.ww=wwOpen;
+/* v5.3 (Lily): from the daily task, go straight to the next picture set he has not finished */
+async function wwNext(){await wwOpen();if(!WWKEY)return;const d=wwSt().done;let i=WWD.sets.findIndex(st=>!d[st.id]);if(i<0)i=Math.floor(Math.random()*WWD.sets.length);wwStart(i);}
+window.__wwNext=wwNext;
 HOOK.home.push(()=>{if(S.name){const h=document.querySelector('#vHome .hello');if(h)h.textContent=`Hi, ${S.name}!`;}if($('wwNote'))$('wwNote').textContent=wwNote();});
 HOOK.statsExtra.push(()=>{const w=wwSt(),n=Object.keys(w.done).length;let el=$('wwStat');
   if(!el){el=document.createElement('div');el.id='wwStat';el.className='stcard';$('stSum').after(el);}

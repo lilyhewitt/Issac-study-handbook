@@ -367,6 +367,8 @@ const PL_ACT={mag:{ic:'🧲',t:'磁铁实验室：磁铁侦探 · 会不会被�
   emag:{ic:'🔧',t:'磁铁实验室：做磁铁 · 生活中的磁铁',sub:'课本第 7 章：摩擦法、电磁铁、磁选机',done:()=>__mag.mgDone('emag'),go:()=>__mag.mgOpen('emag')},
   body:{ic:'🫀',t:'人体大发现 Body Explorer',sub:'点亮 16 个部位，走食物和空气的旅程',done:()=>{const b=S.body||{};return !!(b.done&&(b.done.food||b.done.all));},go:()=>bdOpen('pl')}};
 let PLN=null;
+/* the topic of the stop he is on, for the daily '单元选择题' task */
+function plCurTopic(){const L=smRoad(),i=smCur(),n=L[i];if(!n||n.t!=='s')return null;const id=SM[n.i].id;return PL_TOP[id]?id:null;}
 function plGo(i){const L=smRoad(),n=L[i];if(!n||n.t!=='s'){smStart(i);return;}const id=SM[n.i].id;if(!PL_TOP[id]&&!PL_ACT[id]){smStart(i);return;}plOpen(i);}
 function plSt(){const s=smSt();if(!s.pm||typeof s.pm!=='object')s.pm={};return s;}
 function plOpen(i){if(i==null)i=PLN;PLN=i;const L=smRoad(),n=L[i],p=SM[n.i],s=plSt(),steps=[];
@@ -389,4 +391,4 @@ HOOK.quit=(function(old){return function(mode){if(/^tp:/.test(mode||'')&&PLN!=nu
   bd.addEventListener('click',()=>HOOK.tile.me());bd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();HOOK.tile.me();}});}}
 /* Try again: this week's most-missed come first (the separate button is not shown in science) */
 {const f=HOOK.tile.redo;HOOK.tile.redo=()=>{if(weekTop().length)return startRound('week');return f?f():startRound('redo');};}
-window.__pl={SQ:()=>{if(!SQ||!SQ.flow[SQ.fx])return null;const f=SQ.flow[SQ.fx].s;return{s:f,ans:f==='mcq'?String(SQ.q.ans):f==='mc'?String(smPart().ans):null};},plOpen,plGo,PL_TOP,PLN:()=>PLN,bodyIndex:()=>smRoad().findIndex(n=>n.t==='s'&&SM[n.i].id==='body'),idx:id=>smRoad().findIndex(n=>n.t==='s'&&SM[n.i].id===id)};
+window.__pl={curTopic:plCurTopic,SQ:()=>{if(!SQ||!SQ.flow[SQ.fx])return null;const f=SQ.flow[SQ.fx].s;return{s:f,ans:f==='mcq'?String(SQ.q.ans):f==='mc'?String(smPart().ans):null};},plOpen,plGo,PL_TOP,PLN:()=>PLN,bodyIndex:()=>smRoad().findIndex(n=>n.t==='s'&&SM[n.i].id==='body'),idx:id=>smRoad().findIndex(n=>n.t==='s'&&SM[n.i].id===id)};

@@ -23,6 +23,11 @@ for(const app of ['science','english','math']){const p=await b.newPage({viewport
   if(app==='math'){await p.evaluate(()=>{const t=__dl.tk();['isl','d2','d3','bar','d5'].forEach(k=>t[k]=1);__dl.home();});await p.waitForTimeout(400);
     ok((await p.textContent('#dlSN'))==='1',app+': all five done = today stamped, 1-day streak');ok(await p.isDisabled('#dlGo'),app+': Go says all done');
     ok(await p.$eval('.dl-d.t',e=>e.classList.contains('y')),app+': today has a star');}
+  // v5.3: every task goes straight into questions, no menu to choose from
+  for(let i=0;i<5;i++){await p.goto(H+'/'+app+'/');await p.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/^xiaoxiao-/.test(k));});await p.waitForTimeout(300);
+    const r=await p.$(`.dl-row[data-dl="${i}"]:not(.ok)`);if(!r)continue;await r.click();await p.waitForTimeout(1200);
+    const v=await p.evaluate(()=>[...document.querySelectorAll('section')].filter(v=>!v.hidden).map(v=>v.id).join(','));
+    ok(/vQuiz|vSpQ|vIslQ|vCard|vPPCard|vBar|vWWSet|vSpell/.test(v),app+': task '+(i+1)+' opens questions ('+v+')');}
   ok(errs.length===0,app+': no page errors '+errs.slice(0,2).join(' | '));
   await p.close();}
 await b.close();console.log(`   ${pass} passed, ${fail} failed`);process.exit(fail?1:0);})();

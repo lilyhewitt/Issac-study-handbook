@@ -8,16 +8,14 @@ function dlWeek(k){if(weekTop().length)dlRound('week',k);else if(S.misses.length
 function dlPlan(){const t=tkDay(),a=dlApp(),L=[];
   if(a==='sci'){
     const sp=HOOK.tasks.map(f=>f(t)).find(x=>x&&x.k==='sp');
-    L.push({k:'sp',name:'太空探险下一站'+(sp?' · '+sp.name.replace(/^[^·]*·\s*/,''):''),done:!!t.sp,go:HOOK.task.sp});
+    L.push({k:'sp',name:'太空探险下一站'+(sp?' · '+sp.name.replace(/^[^·]*·\s*/,''):''),done:!!t.sp,go:()=>__sp.start(__sp.cur())});
     const due=dueWords().length,nx=WS.findIndex(w=>!S.sets[w.title]),learned=WL.some(w=>S.wd[w.w]);
     L.push({k:'d2',name:due?'问答卡复习（'+due+' 张）':learned?'问答卡复习':'学一组新问答卡',done:!!t.d2||!!t.words,go:()=>due?dlRound('review','d2'):learned?dlRound('wall','d2'):nx>=0?(DAILY.t='d2',startCards(nx)):dlRound('mix','d2')});
     L.push({k:'d3',name:'本周常错题',done:!!t.d3,go:()=>dlWeek('d3')});
     L.push({k:'tool',name:'答题本领 1 题（写句子）',done:!!t.tool,go:HOOK.task.tool});
-    const labs=[['mag','磁铁实验室 1 个实验',()=>window.__mag&&__mag.mgOpen('mag')],['body','人体大发现',()=>bdOpen()],['lab','家里实验室 1 个实验',()=>labOpen()]];
-    const d=new Date(),x=labs[(d.getDate()+d.getMonth())%labs.length];
-    L.push({k:'d5',name:x[1],done:!!t.d5,go:()=>{t.d5=1;save();x[2]();}});}
+    {const tp=window.__pl&&__pl.curTopic();L.push({k:'d5',name:'这个单元的选择题 5 题',done:!!t.d5,go:()=>tp?dlRound('tp:'+tp,'d5'):dlRound('mix','d5')});}}
   else if(a==='eng'){
-    L.push({k:'ww',name:'写作工坊 1 篇',done:Object.values(wwSt().done).includes(dkey(new Date())),go:()=>{DAILY.t='ww';HOOK.tile.ww();}});
+    L.push({k:'ww',name:'写作工坊 1 篇',done:Object.values(wwSt().done).includes(dkey(new Date())),go:()=>window.__wwNext()});
     L.push({k:'mnext',name:'单词铁路下一站'+(TR.w&&S.map&&S.map.w?' · 第 '+(curIdx('w')+1)+' 站':''),done:!!t.mnext,go:HOOK.task.mnext});
     {const g=window.__pp?__pp.ppProg():null;L.push({k:'d3',name:'介词词组'+(g&&g.gi>=0?'（这一组会了 '+g.done+' / '+g.n+'）':''),done:!!t.d3,go:()=>{DAILY.t='d3';__pp.ppGo();if(R&&!R.tk&&/^pp/.test(R.mode))R.tk='d3';}});}
     L.push({k:'d4',name:'语法 5 题',done:!!t.d4,go:()=>dlRound('gram','d4')});
