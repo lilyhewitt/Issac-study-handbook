@@ -19,7 +19,7 @@ function dlPlan(){const t=tkDay(),a=dlApp(),L=[];
   else if(a==='eng'){
     L.push({k:'ww',name:'写作工坊 1 篇',done:Object.values(wwSt().done).includes(dkey(new Date())),go:()=>{DAILY.t='ww';HOOK.tile.ww();}});
     L.push({k:'mnext',name:'单词铁路下一站',done:!!t.mnext,go:HOOK.task.mnext});
-    L.push({k:'d3',name:'复习单词卡',done:!!t.d3||!!t.mrw,go:()=>{const due=dueWords().length;if(due)dlRound('review','d3');else if(WL.filter(w=>S.wd[w.w]).length>=4)dlRound('mrw','d3');else HOOK.task.mnext();}});
+    {const g=window.__pp?__pp.ppProg():null;L.push({k:'d3',name:'介词词组'+(g&&g.gi>=0?'（这一组会了 '+g.done+' / '+g.n+'）':''),done:!!t.d3,go:()=>{DAILY.t='d3';__pp.ppGo();if(R&&!R.tk&&/^pp/.test(R.mode))R.tk='d3';}});}
     L.push({k:'d4',name:'语法 5 题',done:!!t.d4,go:()=>dlRound('gram','d4')});
     L.push({k:'d5',name:'本周常错题',done:!!t.d5,go:()=>dlWeek('d5')});}
   else{

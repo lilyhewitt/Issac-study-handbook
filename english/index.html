@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#13252B">
+<meta name="theme-color" content="#2F6FED">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="小小英文">
@@ -729,7 +729,7 @@ body.v5 .dl{display:flex;flex-direction:column;gap:1rem}
 .dl-prog{min-width:12rem;flex:0 1 18rem}.dl-top{font-weight:800;text-align:right;margin-bottom:.35rem}
 .dl-bar{height:.75rem;border-radius:1rem;background:var(--track);overflow:hidden}.dl-bar i{display:block;height:100%;background:var(--acc);border-radius:1rem;transition:width .5s}
 .dl-main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1rem;align-items:start}
-@media (max-width:760px){.dl-main{grid-template-columns:1fr}}
+@media (max-width:900px){.dl-main{grid-template-columns:1fr}}
 .dl-card{background:var(--surface);border:3px solid var(--acc);border-radius:1.25rem;padding:1rem 1.25rem}
 .dl-h{display:flex;justify-content:space-between;font:800 1.55rem var(--f-display);margin-bottom:.25rem}.dl-h b{color:var(--acc)}
 .dl-row{display:flex;align-items:center;gap:.8rem;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:.75rem .1rem;font:600 1.2rem var(--f-body);color:var(--ink);text-align:left;cursor:pointer}
@@ -755,6 +755,7 @@ body.v5 .dl{display:flex;flex-direction:column;gap:1rem}
 body.v5 .app:has(#vHome:not([hidden])){max-width:60rem!important}body.v5 #vHome{max-width:none!important;width:100%}
 body.v5 #vHome:not([hidden]){display:block!important}
 .dl-hb{display:inline-block;font-size:.85rem;color:var(--ink-2);margin-bottom:.2rem}.dl-snd{font-size:1.1rem;background:var(--surface);border:0;border-radius:.6rem;padding:.15rem .45rem;vertical-align:middle;cursor:pointer}
+#mTabs [data-k="p"]{display:none!important}
 /* v5.0 plain look (Lily, Dec 2026): white by day, black by night, one accent colour per app
    (science purple, English blue, maths orange). Comes last, so it wins over each app's old world palette. */
 :root:not(#_):not(#__){--acc:#2F6FED;--acc-deep:#1F4FB8;--acc-tint:#E6EEFD;
@@ -920,7 +921,7 @@ body *{text-shadow:none!important}
         <div class="dl-side">
           <div class="dl-streak" id="dlStreak"><div class="dl-s1"><span class="dl-fire">🔥</span><div><div class="dl-sn"><b id="dlSN">0</b> 天连胜</div><div class="dl-snote" id="dlSNote"></div></div></div>
             <div class="dl-wk" id="dlWk"></div><div class="dl-med" id="dlMed"></div></div>
-          <div class="dl-more"><button data-dlx="tRail">🚂 单词地图</button><button data-dlx="tRedo">🔁 错题</button><button data-dlx="tWW">✏️ 写作</button><button data-dlx="tGram">📝 语法</button><button data-dlx="tRead">📖 阅读</button><button data-dlx="stats">⭐ 我的进步</button></div>
+          <div class="dl-more"><button data-dlx="tRail">🚂 单词地图</button><button data-dlx="tPP">🔤 介词词组</button><button data-dlx="tRedo">🔁 错题</button><button data-dlx="tWW">✏️ 写作</button><button data-dlx="tGram">📝 语法</button><button data-dlx="stats">⭐ 我的进步</button></div>
         </div>
       </div>
     </div>
@@ -2895,7 +2896,7 @@ HOOK.round=mode=>{
     if(learned.length>=8&&qs.length&&ppDue().some(p=>S.pp[p.id].box>=3)){const w=QB.PPX.wrong(learned);if(w)qs.push(w);}
     return qs;}
   return null;};
-HOOK.answer.push((q,ok)=>{if(!q.pp)return;ppSt();const t=dkey(new Date()),s=S.pp[q.pp]||(S.pp[q.pp]={box:0,due:t,n:0,bad:0});s.n++;
+HOOK.answer.push((q,ok)=>{if(!q.pp)return;ppSt();const t=dkey(new Date()),s=S.pp[q.pp]||(S.pp[q.pp]={box:0,due:t,n:0,bad:0});s.n++;if(ok)s.ok=(s.ok||0)+1;
   if(ok){s.box=Math.min(s.box+1,INTV.length-1);s.due=addDays(INTV[s.box]);}else{s.bad++;s.box=0;s.due=addDays(1);}});
 HOOK.side=mode=>mode==='ppall'?{label:'回首页',task:'ppall',sub:'',back:home}:mode==='ppreview'?{label:'Phrases 回介词词组',task:'pp',sub:' 答对的词组会隔更久再考，熟了会放进句子和小故事。',back:ppView}
   :/^pplearn:/.test(mode)?{label:'Phrases 回介词词组',task:'ppnew',sub:' 这几个词组过两天会再考一次。',back:ppView}:null;
@@ -2919,6 +2920,25 @@ HOOK.tile.pp=ppView;HOOK.home.push(tileNotes);
 
 HOOK.fill.push(t=>PPL.some(p=>(S.pp||{})[p.id])?{k:'ppall',name:'复习学过的词组 · Phrase review',done:!!t.ppall}:null);
 HOOK.task.ppall=()=>startRound('ppall');
+
+/* v5.1 (Lily): no picking stops. 介词词组 Go remembers where he is and moves on by itself.
+   A phrase is known after 3 right answers; a group is done when all its phrases are known. */
+const PP_KNOW=3;
+function ppKnown(id){return ((S.pp||{})[id]||{}).ok>=PP_KNOW;}
+function ppCur(){ppSt();return PPD.findIndex((g,i)=>PPL.some(p=>p.g===i&&!ppKnown(p.id)));}
+function ppProg(){const gi=ppCur();if(gi<0)return{gi,done:PPL.length,n:PPL.length};const L=PPL.filter(p=>p.g===gi);return{gi,done:L.filter(p=>ppKnown(p.id)).length,n:L.length};}
+function ppGo(){ppSt();if(ppDue().filter(p=>!ppKnown(p.id)).length>=3)return startRound('ppreview');
+  const gi=ppCur();if(gi<0)return startRound('ppall');if(!S.ppg[PPD[gi].t])return ppCards(gi);startRound('ppgo:'+gi);}
+HOOK.round=(function(old){return function(mode){if(/^ppgo:\d+$/.test(mode)){const gi=+mode.slice(5);
+    let L=QB.shuf(PPL.filter(p=>p.g===gi&&!ppKnown(p.id)));const nx=PPL.filter(p=>p.g===gi+1&&!ppKnown(p.id));
+    if(L.length<4&&nx.length&&S.ppg[(PPD[gi+1]||{}).t])L=L.concat(QB.shuf(nx).slice(0,4-L.length));
+    return L.slice(0,ROUND).map(p=>((S.pp[p.id]||{}).ok||0)>=2?QB.PPX.sentence(p):QB.PPX.word(p));}
+  return old?old(mode):undefined;};})(HOOK.round);
+HOOK.side=(function(old){return function(mode){if(/^ppgo:/.test(mode)||/^pplearn:/.test(mode)||mode==='ppreview'){const g=ppProg();
+    return{label:'介词词组 继续 →',task:'pp',back:ppGo,sub:g.gi<0?' 全部词组都会了！':` 这一组「${PPD[g.gi].zh||PPD[g.gi].t}」会了 ${g.done} / ${g.n} 个（每个答对 3 次就算会）。`};}
+  return old?old(mode):null;};})(HOOK.side);
+HOOK.task.pp=ppGo;HOOK.task.ppnew=ppGo;HOOK.tile.pp=ppGo;
+window.__pp={ppGo,ppCur,ppProg,ppKnown};
 
 /* New sentences for the word map: two per word, written the way the P3/P4 vocabulary MCQ asks
    (a short story sentence with a clue word), with new names and things. The word is marked **like this**.
@@ -3200,7 +3220,7 @@ $('mBoard').addEventListener('click',e=>{const n=e.target.closest('.mn'),c=e.tar
   if(c){const ci=+c.dataset.c;if(c.classList.contains('lock'))return;mapStart({k,t:'c',c:ci});}});
 $('mBack').addEventListener('click',home);
 $('mTabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)mapOpen(b.dataset.k);});
-HOOK.tile.cards=()=>mapOpen('w');if(PHR)HOOK.tile.pp=()=>mapOpen('p');
+HOOK.tile.cards=()=>mapOpen('w');if(PHR)HOOK.tile.pp=()=>window.__pp?__pp.ppGo():mapOpen('p');
 HOOK.task.ppnew=()=>mapOpen('p');
 HOOK.noWordTasks=true;
 HOOK.tasks.push(t=>WL.filter(w=>S.wd[w.w]).length>=4?{k:'mrw',name:'复习单词 · Word review（10 题）',done:!!t.mrw}:null);
@@ -3209,7 +3229,7 @@ let mapRz=0;window.addEventListener('resize',()=>{clearTimeout(mapRz);mapRz=setT
 /* the badge wall, in 我的进步 */
 HOOK.meExtra.push(()=>{mapSt();let el=$('stBadges');if(!el){el=document.createElement('div');el.id='stBadges';el.className='stcard';$('meWords').after(el);}
   el.innerHTML=`<h3 class="st-h3" style="margin-top:0">我的徽章 · ${S.badges.length}/${BADGES.length}</h3><div class="bwall">`+BADGES.map((x,i)=>{const b=S.badges.find(y=>y.b===i);return `<div class="bw">${badgeSvg(b||{b:i},!b)}<small>${b?x[1]+(b.g?' · 金边':' · 银边'):'？？'}</small></div>`;}).join('')+'</div>';});
-window.__map={R:()=>R,MAP,WL:()=>WL};   /* for the tests */
+window.__map={R:()=>R,MAP,WL:()=>WL,mapOpen};   /* for the tests */
 
 /* a daily-task fallback: the next stop on the word map, straight into its questions */
 HOOK.fill.push(t=>{mapSt();const L=road('w'),i=curIdx('w');if(i>=L.length&&!t.mnext)return null;return {k:'mnext',name:'单词铁路下一站 · Next stop',done:!!t.mnext};});
@@ -3244,6 +3264,8 @@ async function wwOpen(){show('vWW');$('wwLock').hidden=true;$('wwHome').hidden=t
   try{await wwLoad();}catch(e){$('wwHome').hidden=false;$('wwList').innerHTML='<p class="st-note">图片还没下载下来，连上网再打开一次。</p>';return;}
   const k=wwLS(WWK)||S.wwk;   /* v5.0: the key is also kept in his saved record, so he types the name only once per device or restore */
   if(k&&!WWKEY){try{await wwKeyFrom(wwB64(k));await wwImg(WWD.sets[0],0);}catch(e){WWKEY=null;wwLS(WWK,null);}}
+  /* v5.1 (Lily): no password; the workshop opens by itself */
+  if(!WWKEY){const raw=await wwUnwrap('isaac');if(raw){await wwKeyFrom(raw);let t='';for(const b of raw)t+=String.fromCharCode(b);wwLS(WWK,btoa(t));S.wwk=btoa(t);if(!S.name)S.name='Isaac';save();}}
   if(WWKEY)wwHome();else wwLockView();}
 function wwLockView(){$('wwLock').hidden=false;$('wwHome').hidden=true;$('wwLockBub').innerHTML='工坊的门锁住了！<br>说出发明家的名字就能开 🔑';$('wwName').value='';}
 async function wwTry(){const typed=$('wwName').value.trim();if(!typed)return;$('wwOpen').disabled=true;
@@ -3947,7 +3969,7 @@ function spRail(){if($('railW'))$('railW').textContent=mapNextName('w');
   if($('railP')){if(TR.p)$('railP').textContent=mapNextName('p');else $('tPP').hidden=true;}}
 HOOK.home.push(spGauge,spRail);
 /* v4.75: one tap on the whole railway card goes to today's stop: word cards first, then phrases once today's new words are done. */
-function railGo(){const t=tkDay();mapOpen(t.wnew&&TR.p?'p':'w');}
+function railGo(){mapOpen('w');}   /* v5.1: phrases have their own Go (介词词组), no stops to pick */
 {const rc=$('railCard');rc.classList.add('en-one');rc.setAttribute('role','button');rc.setAttribute('tabindex','0');
   rc.addEventListener('click',e=>{if(e.target.closest('.rail-t'))return;railGo();});rc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();railGo();}});
   rc.querySelector('.rail-txt').insertAdjacentHTML('beforeend','<span class="en-rail-sub">一点就出发：今天先单词卡，做完接介词词组</span>');}
@@ -3979,7 +4001,7 @@ function dlPlan(){const t=tkDay(),a=dlApp(),L=[];
   else if(a==='eng'){
     L.push({k:'ww',name:'写作工坊 1 篇',done:Object.values(wwSt().done).includes(dkey(new Date())),go:()=>{DAILY.t='ww';HOOK.tile.ww();}});
     L.push({k:'mnext',name:'单词铁路下一站',done:!!t.mnext,go:HOOK.task.mnext});
-    L.push({k:'d3',name:'复习单词卡',done:!!t.d3||!!t.mrw,go:()=>{const due=dueWords().length;if(due)dlRound('review','d3');else if(WL.filter(w=>S.wd[w.w]).length>=4)dlRound('mrw','d3');else HOOK.task.mnext();}});
+    {const g=window.__pp?__pp.ppProg():null;L.push({k:'d3',name:'介词词组'+(g&&g.gi>=0?'（这一组会了 '+g.done+' / '+g.n+'）':''),done:!!t.d3,go:()=>{DAILY.t='d3';__pp.ppGo();if(R&&!R.tk&&/^pp/.test(R.mode))R.tk='d3';}});}
     L.push({k:'d4',name:'语法 5 题',done:!!t.d4,go:()=>dlRound('gram','d4')});
     L.push({k:'d5',name:'本周常错题',done:!!t.d5,go:()=>dlWeek('d5')});}
   else{

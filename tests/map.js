@@ -57,7 +57,7 @@ const fsp=await p.evaluate(()=>__map.R().qs.filter(q=>q.sp).length);ok(fsp<=2,'a
 await answer(true);st=await S();ok(Object.values(st.tk).some(t=>t.mrw),'daily task ticked');await p.click('#bHome');
 /* badges in 我的进步, phrases map */
 await p.$eval('#bStats',e=>e.click());ok((await p.innerText('#stBadges')).includes('1/12'),'badge wall in 我的进步');await p.click('#bMeBack');
-await p.$eval('#tPP',e=>e.click());ok(await p.isVisible('#vMap')&&await p.evaluate(()=>__map.MAP.k==='p'),'phrases tile opens the phrases map');
+await p.$eval('#tPP',e=>e.click());ok(!(await p.isVisible('#vMap'))&&(await p.isVisible('#vPPCard')||await p.isVisible('#vQuiz')),'v5.1: phrases tile goes straight on, no map');await p.evaluate(()=>__map.mapOpen('p'));await p.waitForTimeout(200);
 const pcur=await p.$$eval('.mn',a=>a.findIndex(e=>e.querySelector('.mn-pulse')));await p.click(`.mn[data-i="${pcur}"]`,{force:true});ok(await p.isVisible('#vPPCard'),'phrase stop opens the phrase cards');
 await p.click('#ppcQuit');ok(await p.isVisible('#vMap'),'back from phrase cards returns to the map');
 /* quit in the middle returns to the map */

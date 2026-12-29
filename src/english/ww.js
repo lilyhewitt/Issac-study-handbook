@@ -27,6 +27,8 @@ async function wwOpen(){show('vWW');$('wwLock').hidden=true;$('wwHome').hidden=t
   try{await wwLoad();}catch(e){$('wwHome').hidden=false;$('wwList').innerHTML='<p class="st-note">图片还没下载下来，连上网再打开一次。</p>';return;}
   const k=wwLS(WWK)||S.wwk;   /* v5.0: the key is also kept in his saved record, so he types the name only once per device or restore */
   if(k&&!WWKEY){try{await wwKeyFrom(wwB64(k));await wwImg(WWD.sets[0],0);}catch(e){WWKEY=null;wwLS(WWK,null);}}
+  /* v5.1 (Lily): no password; the workshop opens by itself */
+  if(!WWKEY){const raw=await wwUnwrap('isaac');if(raw){await wwKeyFrom(raw);let t='';for(const b of raw)t+=String.fromCharCode(b);wwLS(WWK,btoa(t));S.wwk=btoa(t);if(!S.name)S.name='Isaac';save();}}
   if(WWKEY)wwHome();else wwLockView();}
 function wwLockView(){$('wwLock').hidden=false;$('wwHome').hidden=true;$('wwLockBub').innerHTML='工坊的门锁住了！<br>说出发明家的名字就能开 🔑';$('wwName').value='';}
 async function wwTry(){const typed=$('wwName').value.trim();if(!typed)return;$('wwOpen').disabled=true;

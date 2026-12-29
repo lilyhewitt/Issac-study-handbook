@@ -25,8 +25,8 @@ const right=async()=>p.evaluate(()=>{const qt=document.querySelector('#qText').i
     if(g){const idx=[...g.story.matchAll(/\{(\d)\}/g)].map(m=>+m[1]);const gi=QB.PPG.indexOf(g);k=P.filter(x=>x.g===gi)[idx[n-1]].key;}}
   const bs=[...document.querySelectorAll('#opts .opt')];const t=bs.find(b=>b.querySelector('.otext').innerText.trim()===k);return t?+t.dataset.i:-1;});
 const play=async(allRight)=>{let n=0,miss=0;while(await p.isVisible('#opts')&&n<20){n++;let i=allRight?await right():0;if(i<0){miss++;i=0;}await p.click('#opt'+i);await p.waitForTimeout(30);if(await p.isVisible('#bNext'))await p.click('#bNext');await p.waitForTimeout(30);}return {n,miss};};
-await p.$eval('#tPP',e=>e.click());await p.waitForTimeout(100);
-ok(await p.isVisible('#vMap'),'phrases tile opens the phrase map');
+await p.$eval('#tPP',e=>e.click());await p.waitForTimeout(150);
+ok(await p.isVisible('#vPPCard'),'v5.1: phrases tile opens group 1 cards straight away');await p.click('#ppcQuit');await p.waitForTimeout(100);await p.evaluate(()=>__map.mapOpen('p'));await p.waitForTimeout(150);
 await p.click('.mn[data-i="0"]',{force:true});for(let i=0;i<6;i++){ok(i>0||(await p.innerHTML('#ppcWord')).includes('pp-k'),'card shows the phrase with the small word marked');await p.click('#ppcNext');}
 const r1=await play(true);ok(r1.n===6&&r1.miss===0,'learning round: 6 card questions, all answerable ('+JSON.stringify(r1)+')');
 ok(await p.isVisible('#mRes'),'end of round shows the result on the phrase map');
@@ -44,7 +44,7 @@ const kinds=new Set();for(let k=0;k<6;k++){await p.evaluate(()=>{const S=JSON.pa
   await p.click('#bAgain');}
 ok(kinds.has('Prepositions · 介词卡')&&kinds.has('Prepositions: spot the mistake · 找错'),'review: card sentences and spot-the-mistake: '+[...kinds].join(' / '));
 /* grammar rounds: the new cells and the step-by-step pronoun cloze */
-await p.click('#ppBack');const topics=new Set();let broken=0;
+if(await p.isVisible('#ppBack'))await p.click('#ppBack');else{await p.reload();await p.waitForTimeout(200);}const topics=new Set();let broken=0;
 for(let r=0;r<60;r++){await p.click('.tile[data-mode="gram"]');const chips=[];while(await p.isVisible('#opts')){chips.push(await p.innerText('#qChip'));await p.click('#opt0');await p.waitForTimeout(20);if(await p.isVisible('#bNext'))await p.click('#bNext');await p.waitForTimeout(20);}
   chips.forEach(c=>topics.add(c.split(' · 第')[0]));for(let i=0;i<chips.length;i++){const m=chips[i].match(/第 1 步，共 (\d) 步/);if(m)for(let k=1;k<+m[1];k++)if(!new RegExp('第 '+(k+1)+' 步').test(chips[i+k]||''))broken++;}
   if(await p.isVisible('#bHome'))await p.click('#bHome');await p.waitForTimeout(30);}

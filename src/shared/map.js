@@ -187,7 +187,7 @@ $('mBoard').addEventListener('click',e=>{const n=e.target.closest('.mn'),c=e.tar
   if(c){const ci=+c.dataset.c;if(c.classList.contains('lock'))return;mapStart({k,t:'c',c:ci});}});
 $('mBack').addEventListener('click',home);
 $('mTabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)mapOpen(b.dataset.k);});
-HOOK.tile.cards=()=>mapOpen('w');if(PHR)HOOK.tile.pp=()=>mapOpen('p');
+HOOK.tile.cards=()=>mapOpen('w');if(PHR)HOOK.tile.pp=()=>window.__pp?__pp.ppGo():mapOpen('p');
 HOOK.task.ppnew=()=>mapOpen('p');
 HOOK.noWordTasks=true;
 HOOK.tasks.push(t=>WL.filter(w=>S.wd[w.w]).length>=4?{k:'mrw',name:'复习单词 · Word review（10 题）',done:!!t.mrw}:null);
@@ -196,7 +196,7 @@ let mapRz=0;window.addEventListener('resize',()=>{clearTimeout(mapRz);mapRz=setT
 /* the badge wall, in 我的进步 */
 HOOK.meExtra.push(()=>{mapSt();let el=$('stBadges');if(!el){el=document.createElement('div');el.id='stBadges';el.className='stcard';$('meWords').after(el);}
   el.innerHTML=`<h3 class="st-h3" style="margin-top:0">我的徽章 · ${S.badges.length}/${BADGES.length}</h3><div class="bwall">`+BADGES.map((x,i)=>{const b=S.badges.find(y=>y.b===i);return `<div class="bw">${badgeSvg(b||{b:i},!b)}<small>${b?x[1]+(b.g?' · 金边':' · 银边'):'？？'}</small></div>`;}).join('')+'</div>';});
-window.__map={R:()=>R,MAP,WL:()=>WL};   /* for the tests */
+window.__map={R:()=>R,MAP,WL:()=>WL,mapOpen};   /* for the tests */
 
 /* a daily-task fallback: the next stop on the word map, straight into its questions */
 HOOK.fill.push(t=>{mapSt();const L=road('w'),i=curIdx('w');if(i>=L.length&&!t.mnext)return null;return {k:'mnext',name:'单词铁路下一站 · Next stop',done:!!t.mnext};});

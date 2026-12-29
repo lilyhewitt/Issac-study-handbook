@@ -53,9 +53,10 @@ if [ "${1:-}" != quick ]; then
   run "english: cards read and wait, example read aloud, stops unlock" node tests/engfix.js
   run "space mission and math island: answer card" node tests/anscard.js
   run "daily tasks home and streak" node tests/daily.js
+  run "phrases go on by themselves" node tests/ppgo.js
   run "English grammar cells → P4, handbook read-together button" node tests/p4cells.js
   run "Bar path (math)" node tests/path.js
-  [ -f tools/ws/.names ] && export WW_NAME=$(cut -d, -f1 tools/ws/.names)
+  if [ -f tools/ws/.names ]; then export WW_NAME=$(cut -d, -f1 tools/ws/.names); else export WW_NAME=isaac; fi
   run "Writing Workshop (English)" node tests/ww.js
   run "Read together, reading check, dictation (English)" node tests/rt.js
 fi

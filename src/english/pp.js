@@ -38,7 +38,7 @@ HOOK.round=mode=>{
     if(learned.length>=8&&qs.length&&ppDue().some(p=>S.pp[p.id].box>=3)){const w=QB.PPX.wrong(learned);if(w)qs.push(w);}
     return qs;}
   return null;};
-HOOK.answer.push((q,ok)=>{if(!q.pp)return;ppSt();const t=dkey(new Date()),s=S.pp[q.pp]||(S.pp[q.pp]={box:0,due:t,n:0,bad:0});s.n++;
+HOOK.answer.push((q,ok)=>{if(!q.pp)return;ppSt();const t=dkey(new Date()),s=S.pp[q.pp]||(S.pp[q.pp]={box:0,due:t,n:0,bad:0});s.n++;if(ok)s.ok=(s.ok||0)+1;
   if(ok){s.box=Math.min(s.box+1,INTV.length-1);s.due=addDays(INTV[s.box]);}else{s.bad++;s.box=0;s.due=addDays(1);}});
 HOOK.side=mode=>mode==='ppall'?{label:'回首页',task:'ppall',sub:'',back:home}:mode==='ppreview'?{label:'Phrases 回介词词组',task:'pp',sub:' 答对的词组会隔更久再考，熟了会放进句子和小故事。',back:ppView}
   :/^pplearn:/.test(mode)?{label:'Phrases 回介词词组',task:'ppnew',sub:' 这几个词组过两天会再考一次。',back:ppView}:null;
@@ -62,3 +62,22 @@ HOOK.tile.pp=ppView;HOOK.home.push(tileNotes);
 
 HOOK.fill.push(t=>PPL.some(p=>(S.pp||{})[p.id])?{k:'ppall',name:'复习学过的词组 · Phrase review',done:!!t.ppall}:null);
 HOOK.task.ppall=()=>startRound('ppall');
+
+/* v5.1 (Lily): no picking stops. 介词词组 Go remembers where he is and moves on by itself.
+   A phrase is known after 3 right answers; a group is done when all its phrases are known. */
+const PP_KNOW=3;
+function ppKnown(id){return ((S.pp||{})[id]||{}).ok>=PP_KNOW;}
+function ppCur(){ppSt();return PPD.findIndex((g,i)=>PPL.some(p=>p.g===i&&!ppKnown(p.id)));}
+function ppProg(){const gi=ppCur();if(gi<0)return{gi,done:PPL.length,n:PPL.length};const L=PPL.filter(p=>p.g===gi);return{gi,done:L.filter(p=>ppKnown(p.id)).length,n:L.length};}
+function ppGo(){ppSt();if(ppDue().filter(p=>!ppKnown(p.id)).length>=3)return startRound('ppreview');
+  const gi=ppCur();if(gi<0)return startRound('ppall');if(!S.ppg[PPD[gi].t])return ppCards(gi);startRound('ppgo:'+gi);}
+HOOK.round=(function(old){return function(mode){if(/^ppgo:\d+$/.test(mode)){const gi=+mode.slice(5);
+    let L=QB.shuf(PPL.filter(p=>p.g===gi&&!ppKnown(p.id)));const nx=PPL.filter(p=>p.g===gi+1&&!ppKnown(p.id));
+    if(L.length<4&&nx.length&&S.ppg[(PPD[gi+1]||{}).t])L=L.concat(QB.shuf(nx).slice(0,4-L.length));
+    return L.slice(0,ROUND).map(p=>((S.pp[p.id]||{}).ok||0)>=2?QB.PPX.sentence(p):QB.PPX.word(p));}
+  return old?old(mode):undefined;};})(HOOK.round);
+HOOK.side=(function(old){return function(mode){if(/^ppgo:/.test(mode)||/^pplearn:/.test(mode)||mode==='ppreview'){const g=ppProg();
+    return{label:'介词词组 继续 →',task:'pp',back:ppGo,sub:g.gi<0?' 全部词组都会了！':` 这一组「${PPD[g.gi].zh||PPD[g.gi].t}」会了 ${g.done} / ${g.n} 个（每个答对 3 次就算会）。`};}
+  return old?old(mode):null;};})(HOOK.side);
+HOOK.task.pp=ppGo;HOOK.task.ppnew=ppGo;HOOK.tile.pp=ppGo;
+window.__pp={ppGo,ppCur,ppProg,ppKnown};

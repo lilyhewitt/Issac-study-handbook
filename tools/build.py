@@ -26,13 +26,13 @@ def rep(s, a, b, n=1):
     return s.replace(a, b)
 
 APPS = {
-    'english': dict(theme='#13252B', name='小小英文', desc='小小的英文练习：语法、词汇、阅读选择题，每轮 5 题。'),
-    'science': dict(theme='#2B2F8F', name='小小科学', desc='小小的科学练习：三年级复习和四年级预习选择题，每轮 5 题，带中文翻译。',
+    'english': dict(theme='#2F6FED', name='小小英文', desc='小小的英文练习：语法、词汇、阅读选择题，每轮 5 题。'),
+    'science': dict(theme='#7B4FE0', name='小小科学', desc='小小的科学练习：三年级复习和四年级预习选择题，每轮 5 题，带中文翻译。',
         title='小小科学题库', edition='Science', key='xiaoxiao-science-v1',
         tokens=[('--gram', '--life'), ('--word', '--mat'), ('--read', '--p4')], modes=('mat', 'p4'), flame='--mat',
         cats="{life:'Living things 生物',mat:'Materials & magnets 材料磁铁',p4:'P4 preview 四年级预习'}",
         help='Tap 🔊 Listen to hear the question. Tap 中文 to read the question in Chinese.'),
-    'math': dict(theme='#0C6E8F', name='小小数学', desc='小小的数学练习：应用题一步一步想、计算和四年级预习，每轮 5 题。',
+    'math': dict(theme='#E8731C', name='小小数学', desc='小小的数学练习：应用题一步一步想、计算和四年级预习，每轮 5 题。',
         title='小小数学题库', edition='Maths', key='xiaoxiao-math-v1',
         tokens=[('--gram', '--wp'), ('--word', '--calc'), ('--read', '--p4')], modes=('calc', 'p4'), flame='--calc',
         cats="{wp:'Word problems 应用题',calc:'Calculation 计算',p4:'Preview 4A 预习 4A'}",
@@ -140,7 +140,7 @@ def edition(app):
     # v5.0 daily-task home: header with the app name, five tasks for today, streak card, small entries
     NAME = {'science': '科学 Science', 'english': '英文 English', 'math': '数学 Math'}[app]
     MORE = {'science': [('tSp', '🚀 闯关地图'), ('tRedo', '🔁 错题'), ('tTool', '🧰 工具箱'), ('tCards', '🃏 问答卡'), ('tLab', '🔬 实验室'), ('stats', '⭐ 我的进步')],
-            'english': [('tRail', '🚂 单词地图'), ('tRedo', '🔁 错题'), ('tWW', '✏️ 写作'), ('tGram', '📝 语法'), ('tRead', '📖 阅读'), ('stats', '⭐ 我的进步')],
+            'english': [('tRail', '🚂 单词地图'), ('tPP', '🔤 介词词组'), ('tRedo', '🔁 错题'), ('tWW', '✏️ 写作'), ('tGram', '📝 语法'), ('stats', '⭐ 我的进步')],
             'math':    [('tIsl', '🏝 数学小岛'), ('tRedo', '🔁 错题'), ('tBar', '📊 线段图'), ('tP4', '4A 预习'), ('stats', '⭐ 我的进步')]}[app]
     html = read('shared', 'daily.html').replace('__APPNAME__', NAME).replace('__MORE__', ''.join('<button data-dlx="%s">%s</button>' % m for m in MORE))
     s = rep(s, '    <div class="top">\n      <div>\n        <a class="backlink"', html + '    <div class="top">\n      <div>\n        <a class="backlink"')

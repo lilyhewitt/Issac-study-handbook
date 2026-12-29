@@ -13,15 +13,11 @@ await p.goto(U);await p.evaluate(()=>localStorage.clear());await p.reload();awai
 const tiles=await p.$$eval('#vHome .tile',x=>x.map(e=>e.dataset.mode).join(','));
 ok(tiles.startsWith('ww,'),dev+': Writing Workshop is the first, big tile ('+tiles+')');
 ok(await p.isVisible('#tWW .nw'),dev+': NEW on the workshop tile');
-await p.click('#tWW');await p.waitForSelector('#wwLock:not([hidden])',{timeout:8000});
-ok(await p.isVisible('#wwName'),dev+': the door asks for his English name');
-await p.fill('#wwName','Tom');await p.click('#wwOpen');await p.waitForTimeout(2500);
-ok((await p.textContent('#wwLockBub')).includes('不是这个名字')&&await p.isVisible('#wwLock'),dev+': a wrong name keeps the door shut');
-await p.fill('#wwName',MIX);await p.click('#wwOpen');await p.waitForSelector('#wwHome:not([hidden])',{timeout:15000});
-ok((await p.textContent('#wwHi')).includes(CAP),dev+': any capitals open it and he is greeted by name');
+await p.click('#tWW');await p.waitForSelector('#wwHome:not([hidden])',{timeout:15000});
+ok(!(await p.isVisible('#wwLock')),dev+': v5.1 no password: the workshop opens by itself');
 ok((await p.$$('[data-wwset]')).length===9,dev+': nine P3 picture sets');
 const S=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);
-ok((await S()).name===CAP,dev+': the name is saved');
+
 await p.click('[data-wwset="1"]');await p.waitForTimeout(800);
 const imgs=await p.$$eval('.ww-cell img',x=>x.map(i=>i.naturalWidth));ok(imgs.length===3&&imgs.every(w=>w>200),dev+': the three exam pictures decrypt ('+imgs+')');
 // a wrong picture first, twice → the right picture lights up

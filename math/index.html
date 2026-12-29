@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0C6E8F">
+<meta name="theme-color" content="#E8731C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="小小数学">
@@ -652,7 +652,7 @@ body.v5 .dl{display:flex;flex-direction:column;gap:1rem}
 .dl-prog{min-width:12rem;flex:0 1 18rem}.dl-top{font-weight:800;text-align:right;margin-bottom:.35rem}
 .dl-bar{height:.75rem;border-radius:1rem;background:var(--track);overflow:hidden}.dl-bar i{display:block;height:100%;background:var(--acc);border-radius:1rem;transition:width .5s}
 .dl-main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1rem;align-items:start}
-@media (max-width:760px){.dl-main{grid-template-columns:1fr}}
+@media (max-width:900px){.dl-main{grid-template-columns:1fr}}
 .dl-card{background:var(--surface);border:3px solid var(--acc);border-radius:1.25rem;padding:1rem 1.25rem}
 .dl-h{display:flex;justify-content:space-between;font:800 1.55rem var(--f-display);margin-bottom:.25rem}.dl-h b{color:var(--acc)}
 .dl-row{display:flex;align-items:center;gap:.8rem;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:.75rem .1rem;font:600 1.2rem var(--f-body);color:var(--ink);text-align:left;cursor:pointer}
@@ -678,6 +678,7 @@ body.v5 .dl{display:flex;flex-direction:column;gap:1rem}
 body.v5 .app:has(#vHome:not([hidden])){max-width:60rem!important}body.v5 #vHome{max-width:none!important;width:100%}
 body.v5 #vHome:not([hidden]){display:block!important}
 .dl-hb{display:inline-block;font-size:.85rem;color:var(--ink-2);margin-bottom:.2rem}.dl-snd{font-size:1.1rem;background:var(--surface);border:0;border-radius:.6rem;padding:.15rem .45rem;vertical-align:middle;cursor:pointer}
+#mTabs [data-k="p"]{display:none!important}
 /* v5.0 plain look (Lily, Dec 2026): white by day, black by night, one accent colour per app
    (science purple, English blue, maths orange). Comes last, so it wins over each app's old world palette. */
 :root:not(#_):not(#__){--acc:#E8731C;--acc-deep:#B85410;--acc-tint:#FDEEDF;
@@ -2781,7 +2782,7 @@ function dlPlan(){const t=tkDay(),a=dlApp(),L=[];
   else if(a==='eng'){
     L.push({k:'ww',name:'写作工坊 1 篇',done:Object.values(wwSt().done).includes(dkey(new Date())),go:()=>{DAILY.t='ww';HOOK.tile.ww();}});
     L.push({k:'mnext',name:'单词铁路下一站',done:!!t.mnext,go:HOOK.task.mnext});
-    L.push({k:'d3',name:'复习单词卡',done:!!t.d3||!!t.mrw,go:()=>{const due=dueWords().length;if(due)dlRound('review','d3');else if(WL.filter(w=>S.wd[w.w]).length>=4)dlRound('mrw','d3');else HOOK.task.mnext();}});
+    {const g=window.__pp?__pp.ppProg():null;L.push({k:'d3',name:'介词词组'+(g&&g.gi>=0?'（这一组会了 '+g.done+' / '+g.n+'）':''),done:!!t.d3,go:()=>{DAILY.t='d3';__pp.ppGo();if(R&&!R.tk&&/^pp/.test(R.mode))R.tk='d3';}});}
     L.push({k:'d4',name:'语法 5 题',done:!!t.d4,go:()=>dlRound('gram','d4')});
     L.push({k:'d5',name:'本周常错题',done:!!t.d5,go:()=>dlWeek('d5')});}
   else{
