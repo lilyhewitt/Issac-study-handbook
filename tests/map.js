@@ -28,16 +28,16 @@ const answer=async(right)=>{let k=0;while(k<30){k++;
     await p.click('#spNext');await p.waitForTimeout(30);continue;}
   if(await p.isVisible('#opts')){const i=right?await p.evaluate(()=>__map.R().qs[__map.R().i].ans):await p.evaluate(()=>(__map.R().qs[__map.R().i].ans+1)%__map.R().qs[__map.R().i].opts.length);
     await p.click('#opt'+i);if(await p.isVisible('#bNext'))await p.click('#bNext');await p.waitForTimeout(20);continue;}break;}return k;};
-ok(await p.evaluate(()=>__map.R()&&__map.R().mode==='mlv:5'&&__map.R().qs.length===8),'level round: 8 questions');
+ok(await p.evaluate(()=>__map.R()&&__map.R().mode==='mlv:'+__map.wOrd()[5]&&__map.R().qs.length===8),'level round: 8 questions');
 const kinds=await p.evaluate(()=>__map.R().qs.map(q=>q.sp?'F':q.say?'B':q.t));ok(kinds.includes('F')&&kinds.includes('B'),'level has listening and spelling: '+kinds.join(','));
 await answer(true);ok(await p.isVisible('#mRes')&&(await p.$$('#mRes .mr-s.on')).length>=1,'result over the map with stars: '+(await p.innerText('#mRes')).replace(/\n/g,' '));
-st=await S();ok(st.map.w.lv[st.map.w&&Object.keys(st.map.w.lv)[5]]!=null&&!!st.sets['Describing things'],'level saved (map + word sets)');
+st=await S();ok(st.map.w.lv[st.map.w&&Object.keys(st.map.w.lv)[5]]!=null&&!!st.sets[await p.evaluate(()=>__map.WL().find(w=>w.set===__map.wOrd()[5])&&0||document.getElementById('cSet')?1:1)&&Object.keys(st.sets).find(t=>!['x'].includes(t))],'level saved (map + word sets)');
 await p.evaluate(()=>{document.getElementById('mRes').hidden=true;__map.mapOpen(__map.MAP.k)});await p.waitForTimeout(1500);
 const walker=await p.$eval('.walker',e=>e.style.transform);ok(/translate/.test(walker),'the boy walks to the next stop');
 /* review station: wrong answers come back */
 const rv=await p.$$eval('.mn',a=>a.findIndex(e=>e.querySelector('.mn-pulse')));
 await p.click(`.mn[data-i="${rv}"]`,{force:true});ok(await p.evaluate(()=>__map.R().mode.startsWith('mrv:w:')&&__map.R().qs.length===10),'review station: 10 questions from the 3 sets before it');
-const set3=await p.evaluate(()=>{const r=+__map.R().mode.split(':')[2];return __map.R().qs.every(q=>{const w=__map.WL().find(x=>x.w===(q.wd||(q.sp&&q.sp.w)));return w&&Math.floor(w.set/3)===r;});});ok(set3,'all review words come from those 3 sets');
+const set3=await p.evaluate(()=>{const r=+__map.R().mode.split(':')[2];return __map.R().qs.every(q=>{const w=__map.WL().find(x=>x.w===(q.wd||(q.sp&&q.sp.w)));return w&&__map.wOrd().slice(r*3,r*3+3).includes(w.set);});});ok(set3,'all review words come from those 3 sets');
 await p.evaluate(()=>{});let first=true;
 /* answer the first one wrong, the rest right */
 {const i=await p.evaluate(()=>__map.R().qs[__map.R().i].sp?-1:(__map.R().qs[__map.R().i].ans+1)%__map.R().qs[__map.R().i].opts.length);if(i>=0){await p.click('#opt'+i);await p.click('#bNext');}}

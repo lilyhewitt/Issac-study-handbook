@@ -22,7 +22,7 @@ const g1=await p.evaluate(()=>__pp.ppCur());ok(g1===1,'with every phrase of grou
 await p.click('[data-dlx="tPP"]');await p.waitForTimeout(500);ok(await p.isVisible('#vPPCard')||await p.isVisible('#vQuiz'),'Go goes straight to group 2');
 ok(!(await p.isVisible('#vMap')),'no map with stops');
 // words: a finished stop can't be replayed from the map; 🚂 单词 goes to the next stop
-await p.evaluate(()=>{const k='xiaoxiao-english-v1',s=JSON.parse(localStorage.getItem(k));s.map=s.map||{};s.map.w=s.map.w||{lv:{},rv:{}};s.map.w.lv[QB.SETS?QB.SETS[0].title:'Feelings 1']=2;localStorage.setItem(k,JSON.stringify(s));});
+await p.evaluate(()=>{const k='xiaoxiao-english-v1',s=JSON.parse(localStorage.getItem(k));s.map=s.map||{};s.map.w=s.map.w||{lv:{},rv:{}};s.map.w.lv[QB.SETS?QB.SETS[0].title:'Feelings 1']=2;delete s.wOrd;localStorage.setItem(k,JSON.stringify(s));});
 await p.reload();await p.waitForTimeout(400);
 await p.evaluate(()=>__map.mapOpen('w'));await p.waitForTimeout(300);
 await p.$eval('.mn[data-i="0"]',e=>e.dispatchEvent(new MouseEvent('click',{bubbles:true})));await p.waitForTimeout(300);

@@ -3170,8 +3170,10 @@ function spNextWord(){if(SP.round){tkDay().spell=1;save();SP=null;R.locked=true;
 function spNote(){const n=WL.filter(w=>S.wd[w.w]&&/^[a-z]+$/i.test(w.w)).length,t=dkey(new Date()),due=WL.filter(w=>S.sp[w.w]&&S.sp[w.w].due<=t).length;
   return !n?'先学一组单词卡':due?`今天 ${due} 个要拼`:`学过 ${n} 个词`;}
 let CARD=null;
-function startCards(si){CARD={si,i:0};show('vCard');showCard();}
-function showCard(){const s=WS[CARD.si],w=s.words[CARD.i];
+/* v5.7 (Lily): the five cards come in a different order each time, so it is not always the same first word */
+function startCards(si){CARD={si,i:0,ord:QB.shuf(WS[si].words.map((w,k)=>k))};show('vCard');showCard();}
+function cardW(){const s=WS[CARD.si];return s.words[CARD.ord?CARD.ord[CARD.i]:CARD.i];}
+function showCard(){const s=WS[CARD.si],w=cardW();
   $('cSet').textContent=`${s.title} · ${CARD.i+1}/${s.words.length}`;
   $('cWord').textContent=w.w;$('cZh').textContent=w.zh;$('cDef').textContent=w.def;$('cEx').innerHTML=fmt(w.ex);$('cX').innerHTML=w.x||'';$('cX').hidden=!w.x;
   $('cNext').textContent=CARD.i<s.words.length-1?'Next word 下一个':'Check! 考考自己';
@@ -3378,7 +3380,7 @@ $('bWordsBack').addEventListener('click',()=>{if(HOOK.wordsBack)HOOK.wordsBack()
 $('bReview').addEventListener('click',()=>{if(dueWords().length)startRound('review');});
 $('wSets').addEventListener('click',e=>{const b=e.target.closest('[data-learn]');if(b)startCards(+b.dataset.learn);});
 $('bCardQuit').addEventListener('click',()=>{try{speechSynthesis.cancel();}catch(e){}if(HOOK.cardBack)HOOK.cardBack();else wordsView();});
-$('cSay').addEventListener('click',()=>{const w=WS[CARD.si].words[CARD.i];speakText(`${w.w}. ${w.ex.replace(/\*\*/g,'')}`);});
+$('cSay').addEventListener('click',()=>{const w=cardW();speakText(`${w.w}. ${w.ex.replace(/\*\*/g,'')}`);});
 $('cNext').addEventListener('click',()=>{if(CARD.i<WS[CARD.si].words.length-1){CARD.i++;showCard();}else startRound(HOOK.learnMode?HOOK.learnMode(CARD.si):'learn:'+CARD.si);});
 $('bHome').addEventListener('click',home);
 $('bStats').addEventListener('click',meView);

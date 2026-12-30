@@ -19,7 +19,10 @@ cup:`<path d="M-16-24h32v10a16 16 0 0 1-32 0z" fill="#ffc93a" stroke="#c98a00" s
 const KIDSVG=`<g class="kid"><use href="#ww-inv"/></g><g transform="translate(38 24) scale(.62)"><use href="#ww-bot"/></g>`;
 const PHR=typeof PPD!=='undefined'&&PPD.length;
 /* a track = one map: word cards, or (English) the phrases */
-const TR={w:{zh:'单词卡',n:()=>WS.length,name:i=>WS[i].title,zhn:i=>WS[i].zh||'',learned:i=>!!S.sets[WS[i].title]&&WS[i].words.every(w=>S.wd[w.w]),start:i=>startCards(i)}};
+/* v5.7 (Lily): word groups come in a random order, kept per device: groups he has done stay first, the rest are shuffled once */
+function wOrd(){if(!Array.isArray(S.wOrd)||S.wOrd.length!==WS.length||S.wOrd.some(x=>!(x>=0&&x<WS.length))){const lv=((S.map||{}).w||{}).lv||{};
+    const was=i=>lv[WS[i].title]!=null||!!(S.sets||{})[WS[i].title],done=WS.map((s,i)=>i).filter(was),rest=QB.shuf(WS.map((s,i)=>i).filter(i=>!was(i)));S.wOrd=done.concat(rest);}return S.wOrd;}   /* saved with his next answer, so just opening the app changes nothing */
+const TR={w:{zh:'单词卡',n:()=>WS.length,name:i=>WS[wOrd()[i]].title,zhn:i=>WS[wOrd()[i]].zh||'',learned:i=>{const s=WS[wOrd()[i]];return !!S.sets[s.title]&&s.words.every(w=>S.wd[w.w]);},start:i=>startCards(wOrd()[i])}};
 if(PHR)TR.p={zh:'介词词组',n:()=>PPD.length,name:i=>PPD[i].t,zhn:i=>PPD[i].zh||'',learned:i=>!!(S.ppg||{})[PPD[i].t],start:i=>ppCards(i)};
 function mapSt(){if(!S.map||typeof S.map!=='object')S.map={};if(!Array.isArray(S.badges))S.badges=[];
   Object.keys(TR).forEach(k=>{const m=S.map[k]||(S.map[k]={});['lv','rv','ch'].forEach(f=>{if(!m[f]||typeof m[f]!=='object')m[f]={};});
@@ -28,7 +31,7 @@ function mapSt(){if(!S.map||typeof S.map!=='object')S.map={};if(!Array.isArray(S
       for(let i=0;i<n;i++)if(T.learned(i)){last=i;if(m.lv[T.name(i)]==null)m.lv[T.name(i)]=knownStars(k,i);}
       for(let r=0;(r+1)*3<=n;r++)if([0,1,2].every(j=>T.learned(r*3+j))&&last>r*3+2&&m.rv[r]==null)m.rv[r]=0;
       m.mig=1;}});}
-function knownStars(k,i){const xs=k==='w'?WS[i].words.map(w=>S.wd[w.w]):PPL.filter(p=>p.g===i).map(p=>(S.pp||{})[p.id]);
+function knownStars(k,i){const xs=k==='w'?WS[wOrd()[i]].words.map(w=>S.wd[w.w]):PPL.filter(p=>p.g===i).map(p=>(S.pp||{})[p.id]);
   const b=xs.reduce((a,x)=>a+(x?x.box:0),0)/Math.max(1,xs.length);return b>=3?3:b>=1.5?2:1;}
 /* the road: [{t:'l',i}|{t:'r',r,sets}] in order; chests hang off every 2nd review */
 function road(k){const n=TR[k].n(),L=[];for(let i=0;i<n;i++){L.push({t:'l',i});if((i+1)%3===0)L.push({t:'r',r:(i+1)/3-1,sets:[i-2,i-1,i]});}return L;}
@@ -60,10 +63,10 @@ function mapRound(mode){let m;
   if((m=/^mlv:(\d+)$/.exec(mode))){const si=+m[1],ws=WS[si].words;if(!S.sets[WS[si].title])S.sets[WS[si].title]=dkey(new Date());
     const qs=QB.shuf(ws).map(w=>wq(w,'A')),more=QB.shuf(ws);qs.push(wq(more[0],'B'),wq(more[1],'C'),wq(more[2],QB.spell?'F':'C'));return qs;}
   if((m=/^mrv:(\w):(\d+)$/.exec(mode))){const k=m[1],r=+m[2];
-    if(k==='w'){const ws=[].concat(...[0,1,2].map(j=>WS[r*3+j].words));return weakFirst(ws).slice(0,10).map(w=>wq(w,typeFor(w)));}
+    if(k==='w'){const ws=[].concat(...[0,1,2].map(j=>WS[wOrd()[r*3+j]].words));return weakFirst(ws).slice(0,10).map(w=>wq(w,typeFor(w)));}
     const ps=PPL.filter(p=>Math.floor(p.g/3)===r);return ppWeak(ps).slice(0,10).map(p=>((S.pp||{})[p.id]||{box:0}).box>=2?QB.PPX.sentence(p):QB.PPX.word(p));}
   if((m=/^mch:(\w):(\d+)$/.exec(mode))){const k=m[1],c=+m[2];
-    if(k==='w'){const ws=[].concat(...[0,1,2,3,4,5].map(j=>(WS[c*6+j]||{words:[]}).words));return weakFirst(ws).slice(0,10).map(w=>wq(w,'E'));}
+    if(k==='w'){const ws=[].concat(...[0,1,2,3,4,5].map(j=>(WS[wOrd()[c*6+j]]||{words:[]}).words));return weakFirst(ws).slice(0,10).map(w=>wq(w,'E'));}
     const ps=PPL.filter(p=>Math.floor(p.g/6)===c);return ppWeak(ps).slice(0,10).map(p=>QB.PPX.sentence(p));}
   if(mode==='mrw'){const ws=WL.filter(w=>S.wd[w.w]);let f=0;
     return weakFirst(ws.slice()).slice(0,20).sort(()=>Math.random()-.5).slice(0,10).map(w=>{let t=typeFor(w);if(t==='F'&&++f>2)t='E';return wq(w,t);});}
@@ -200,7 +203,7 @@ let mapRz=0;window.addEventListener('resize',()=>{clearTimeout(mapRz);mapRz=setT
 /* the badge wall, in 我的进步 */
 HOOK.meExtra.push(()=>{mapSt();let el=$('stBadges');if(!el){el=document.createElement('div');el.id='stBadges';el.className='stcard';$('meWords').after(el);}
   el.innerHTML=`<h3 class="st-h3" style="margin-top:0">我的徽章 · ${S.badges.length}/${BADGES.length}</h3><div class="bwall">`+BADGES.map((x,i)=>{const b=S.badges.find(y=>y.b===i);return `<div class="bw">${badgeSvg(b||{b:i},!b)}<small>${b?x[1]+(b.g?' · 金边':' · 银边'):'？？'}</small></div>`;}).join('')+'</div>';});
-window.__map={R:()=>R,MAP,WL:()=>WL,mapOpen};   /* for the tests */
+window.__map={R:()=>R,MAP,WL:()=>WL,mapOpen,wOrd};   /* for the tests */
 
 /* a daily-task fallback: the next stop on the word map, straight into its questions */
 HOOK.fill.push(t=>{mapSt();const L=road('w'),i=curIdx('w');if(i>=L.length&&!t.mnext)return null;return {k:'mnext',name:'单词铁路下一站 · Next stop',done:!!t.mnext};});
