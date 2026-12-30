@@ -520,6 +520,14 @@ body{background-image:radial-gradient(1.2px 1.2px at 20% 30%,rgba(255,255,255,.5
 @keyframes smFly{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-260%) scale(1.6)}}
 .sm-ans.reading{animation:smRead 1.2s ease-in-out infinite alternate}
 @keyframes smRead{from{box-shadow:0 0 0 2px var(--acc)}to{box-shadow:0 0 0 6px var(--acc-tint)}}
+/* v5.5 (Lily): no robot/astronaut figure in science; keywords bigger */
+.sm-kid,.sm-hero-art{display:none!important}
+.sm-ans em{font-size:1.25em;font-weight:900;font-style:normal}
+.sm-w.mk,.sm-w.hl,.sm-ask .mk,.sm-stem .mk,.sm-t .hl{font-size:1.2em;font-weight:900}
+.sm-ask .sm-w.mk{padding:.05em .2em}
+.sm-tip b{font-size:1.15em}
+.sm-dirs b,.sm-dir b,.sm-kw{font-size:1.2em;font-weight:900}
+#vSpQ .mk,#vSpQ .hl:not(td){font-size:1.2em;font-weight:900}
 /* 家里实验室 Home Lab */
 .lb-tile{grid-column:1 / -1;aspect-ratio:auto!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:0.875rem;min-height:0!important;padding:0.875rem 1rem!important;background:linear-gradient(160deg,#0f5d63,#1f7a6d)!important;border:2px solid var(--good)!important;box-shadow:0 5px 0 #0b3f3b!important;color:#fff!important;text-align:left}
 .lb-tile .lb-ic{font-size:2.2rem;line-height:1;flex:none;letter-spacing:-.2rem}
@@ -2046,7 +2054,7 @@ function smFinish(){const s=smSt(),n=SQ.n,tot=SQ.list.length,ok=SQ.ok,stars=ok==
   const L=smRoad();SMWALK=first?L.findIndex(x=>x.t===n.t&&(x.t==='s'?x.i===n.i:x.r===n.r)):null;save();
   const L2=smRoad(),nx=L2[smCur()],p=n.t==='s'?SM[n.i]:null;
   $('smSteps').innerHTML='';$('smDone').hidden=false;
-  $('smDone').innerHTML=`<div class="sm-win"><svg viewBox="-80 -90 160 200" width="190" height="238" style="overflow:visible">${p||n.t==='r'?`<circle cx="0" cy="58" r="44" fill="${(p?p.c:['#dfe6ff','#7f8bc9'])[1]}"/><ellipse cx="0" cy="56" rx="62" ry="10" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>`:''}<g transform="translate(0 4)"><use href="#smAstro"/></g>${n.t==='s'||n.t==='r'?'<path d="M22 -52v-30" stroke="#c9d2ff" stroke-width="3"/><path d="M22 -82h30l-8 8 8 8h-30z" fill="#ffd23f"/>':''}</svg>
+  $('smDone').innerHTML=`<div class="sm-win"><svg viewBox="-80 -90 160 200" width="190" height="238" style="overflow:visible">${p||n.t==='r'?`<circle cx="0" cy="58" r="44" fill="${(p?p.c:['#dfe6ff','#7f8bc9'])[1]}"/><ellipse cx="0" cy="56" rx="62" ry="10" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>`:''}${n.t==='s'||n.t==='r'?'<path d="M22 -52v-30" stroke="#c9d2ff" stroke-width="3"/><path d="M22 -82h30l-8 8 8 8h-30z" fill="#ffd23f"/>':''}</svg>
     <h2>${n.t==='s'||n.t==='r'?'插上旗子了！':ok===tot?'全对！':'练完了！'}</h2><div class="sm-stars">${[0,1,2].map(k=>`<span class="${k<stars?'on':''}" style="animation-delay:${.2+k*.25}s">★</span>`).join('')}</div>
     <div class="sm-rows"><div><b>${ok} / ${tot}</b>第一次就对</div>${SQ.mcN?`<div><b>${SQ.mcOk} / ${SQ.mcN}</b>选择题和读数</div>`:''}</div>
     ${p?`<div class="sm-medal"><span>🏅</span><div><b>星星勋章 · ${esc(p.en)}</b><small>${ok<tot?'做错的题放进错题重练了，太空站复习时会先出它们。':'这颗星全对！'}</small></div></div>`:''}
