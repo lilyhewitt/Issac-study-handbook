@@ -93,16 +93,16 @@ HOOK.finish=(n,s)=>{const mode=R.mode,cx=MAP.ctx;let m;if(cx&&cx.k==='w')tkDay()
     let b=S.badges.find(x=>x.id===id);if(!b){b={id,b:S.badges.length%BADGES.length,g:gold,d:dkey(new Date())};S.badges.push(b);}else if(gold)b.g=true;
     save();mapOpen(cx.k,true);chestOpen(b,ok,base);return true;}
   save();mapOpen(cx.k,true);mapResult(st,ok,base,cx);return true;};
-HOOK.quit=mode=>{if(MAP.ctx&&/^(mlv:|mrv:|mch:|pplearn:)/.test(mode||'')){mapOpen(MAP.ctx.k);return true;}return false;};
-HOOK.cardBack=()=>{if(MAP.ctx)mapOpen(MAP.ctx.k);else wordsView();};
-function mapBack(){if(MAP.ctx){mapOpen(MAP.ctx.k);return true;}return false;}
+HOOK.quit=mode=>{if(MAP.ctx&&/^(mlv:|mrv:|mch:|pplearn:)/.test(mode||'')){home();return true;}return false;};
+HOOK.cardBack=()=>{home();};
+function mapBack(){if(MAP.ctx){home();return true;}return false;}
 function starRow(n,big){return [0,1,2].map(i=>`<span class="mr-s${i<n?' on':''}${big?' big':''}">${STAR}</span>`).join('');}
 function mapResult(st,ok,base,cx){const what=cx.t==='l'?TR[cx.k].name(cx.i):'复习';
   $('mRes').innerHTML=`<div class="mr-card"><div class="mr-t">${esc(what)} · 完成！</div><div class="mr-stars">${starRow(st,1)}</div><div class="mr-big">${base} 题对 ${ok} 题</div>
-    <div class="mr-sub">${st<3?'下一站继续加油！':'太棒了，3 颗星！'}</div><div class="mr-btns"><button class="mr-b" id="mrAgain">退出 Exit</button><button class="mr-b go" id="mrGo">${cx.t==='l'||cx.t==='r'?'走到下一站 →':'回地图'}</button></div></div>`;
+    <div class="mr-sub">${st<3?'下一站继续加油！':'太棒了，3 颗星！'}</div><div class="mr-btns"><button class="mr-b" id="mrAgain">退出 Exit</button><button class="mr-b go" id="mrGo">${cx.t==='l'||cx.t==='r'?'下一课 →':'回首页'}</button></div></div>`;
   $('mRes').hidden=false;if(st===3)confetti();
   $('mrAgain').onclick=()=>{$('mRes').hidden=true;MAP.walk=null;home();};
-  $('mrGo').onclick=()=>{$('mRes').hidden=true;mapDraw(true);};}
+  $('mrGo').onclick=()=>{$('mRes').hidden=true;MAP.walk=null;cx.k==='w'?HOOK.task.mnext():home();};}
 
 /* ---------- treasure chest ---------- */
 function badgeSvg(b,locked){const k=BADGES[b.b][0],gold=b.g;return `<svg viewBox="-60 -60 120 130" class="bdg"><path d="M-20 34l-8 30 14-8 6 14 8-34z M20 34l8 30-14-8-6 14-8-34z" fill="${locked?'#24204a':gold?'#e5383b':'#4fb3ff'}"/><circle r="48" fill="${locked?'#3a3566':gold?'#ffc93a':'#b9c2d6'}" stroke="${locked?'#2a2650':gold?'#c98a00':'#7d879b'}" stroke-width="4"/><circle r="38" fill="${locked?'#1a1738':['#3b2f7a','#173d33','#16365c','#4a2a12'][b.b%4]}"/>${locked?'<text y="12" text-anchor="middle" font-size="32" font-weight="900" fill="#6e68a3">?</text>':BICON[k]}${gold&&!locked?'<path d="M30-40l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#fff3c4" stroke="#c98a00" stroke-width="1.5"/>':''}</svg>`;}
@@ -191,7 +191,7 @@ $('mBoard').addEventListener('click',e=>{const n=e.target.closest('.mn'),c=e.tar
   if(c){const ci=+c.dataset.c;if(c.classList.contains('lock'))return;mapStart({k,t:'c',c:ci});}});
 $('mBack').addEventListener('click',home);
 $('mTabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)mapOpen(b.dataset.k);});
-HOOK.tile.cards=()=>mapOpen('w');if(PHR)HOOK.tile.pp=()=>window.__pp?__pp.ppGo():mapOpen('p');
+HOOK.tile.cards=()=>HOOK.task.mnext();if(PHR)HOOK.tile.pp=()=>window.__pp?__pp.ppGo():mapOpen('p');
 HOOK.task.ppnew=()=>mapOpen('p');
 HOOK.noWordTasks=true;
 HOOK.tasks.push(t=>WL.filter(w=>S.wd[w.w]).length>=4?{k:'mrw',name:'复习单词 · Word review（10 题）',done:!!t.mrw}:null);

@@ -203,7 +203,7 @@ function islFinish(){const s=islSt(),n=IP.n,tot=IP.list.length,ok=IP.ok,stars=ok
     <h2 class="isl-wh">${n.t==='d'?(ok===tot?'全对！':'练完了！'):'插上旗子了！'}</h2><div class="isl-stars">${[0,1,2].map(k=>`<svg viewBox="-14 -14 28 28" class="${k<stars?'on':''}" style="animation-delay:${.2+k*.25}s"><path d="M0-12l3.5 7.2 8 1.1-5.8 5.6 1.4 7.9L0 6 -7.1 9.8l1.4-7.9-5.8-5.6 8-1.1z"/></svg>`).join('')}</div>
     <div class="isl-card"><div class="isl-medal"><svg class="isl-trophy t-${tro[0]}" viewBox="-80 -90 160 190">${islTrophy()}</svg><div><h2>${ok===tot?'Perfect! 全对！':ok/tot>=.75?'Great! 很棒！':'Good try! 再接再厉！'}</h2><p>${esc(n.t==='s'?ISL[n.i].name+' · '+ISL[n.i].en:n.t==='r'?'营火复习':'小岛复习')}　一次做对 ${ok} / ${tot} 题</p></div></div>
     <div class="isl-chips"><span>+${stars} ★</span><span>🏆 ${tro[1]}</span></div>
-    <button class="isl-go" id="islNextStop">${n.t==='d'?'回首页':'回地图，去下一站 →'}</button><button class="isl-back2" id="islAgain">退出 Exit</button></div></div>`;
+    <button class="isl-go" id="islNextStop">${n.t==='d'?'回首页':'下一课 →'}</button><button class="isl-back2" id="islAgain">退出 Exit</button></div></div>`;
   if(ok>=tot*.75)confetti();}
 function islTrophy(){return`<ellipse cx="0" cy="92" rx="70" ry="10" fill="rgba(0,0,0,.12)"/><rect x="-44" y="62" width="88" height="26" rx="6" fill="#7a4f1c"/><rect x="-30" y="66" width="60" height="16" rx="3" class="tr-m"/>
 <path d="M-12 30h24l6 32h-36z" class="tr-d"/><path d="M-56-60c-14 0-20 18-10 34 8 12 22 18 34 20M56-60c14 0 20 18 10 34-8 12-22 18-34 20" fill="none" class="tr-h" stroke-width="10" stroke-linecap="round"/>
@@ -230,15 +230,15 @@ $('islBack').addEventListener('click',home);
 /* v5.0: leaving after a wrong answer counts it as wrong; the stop starts again from where he left */
 $('islQBack').addEventListener('click',()=>{if(IP&&IP.n&&IP.n.t==='s'){const s=islSt();s.resume={si:IP.n.i,i:IP.i};
     if(IP.first===false){const it=IP.list[IP.i],key=it.si+':'+it.qi;if(!s.miss.includes(key))s.miss.push(key);s.resume.i=IP.i+1;
-      const dk=dkey(new Date());if(!Array.isArray(S.log))S.log=[];S.log.push({d:dk,ts:Date.now(),c:'wp',t:'数学小岛 · Math Island',k:'中途退出',h:QB.hash('isl:'+key),ok:0,q:String(ISL[it.si].qs[it.qi].q||'').slice(0,160),a:'（做错后退出）',r:String(ISL[it.si].qs[it.qi].ans||'')});}
+      const dk=dkey(new Date());if(!Array.isArray(S.log))S.log=[];S.log.push({d:dk,ts:Date.now(),c:'wp',t:'数学闯关 · Math',k:'中途退出',h:QB.hash('isl:'+key),ok:0,q:String(ISL[it.si].qs[it.qi].q||'').slice(0,160),a:'（做错后退出）',r:String(ISL[it.si].qs[it.qi].ans||'')});}
     s.quits=(s.quits||0)+1;save();}
-  IP=null;ICP=null;islOpen();});
+  IP=null;ICP=null;home();});
 $('islSide').addEventListener('click',e=>{if(e.target.closest('#islGo'))islStart(islCur());if(e.target.closest('#islBar'))barStart();});
 $('islMap').addEventListener('click',e=>{const n=e.target.closest('.isl-n'),c=e.target.closest('.isl-c');
   if(c){if(c.classList.contains('lock')){c.classList.remove('shake');void c.getBBox();c.classList.add('shake');return;}islChest(+c.dataset.c);return;}
   if(!n)return;const i=+n.dataset.i,L=islRoad();if(L[i].t==='l')return;if(n.classList.contains('lock')){n.classList.remove('shake');void n.getBBox();n.classList.add('shake');return;}islStart(i);});
 $('vIslQ').addEventListener('click',e=>{
-  if(e.target.closest('#islNextStop')){if(IP&&IP.n.t==='d'){home();return;}islOpen(true);return;}
+  if(e.target.closest('#islNextStop')){if(IP&&IP.n.t==='d'){home();return;}IP=null;ICP=null;const c=islCur(),L=islRoad();if(c<L.length)islStart(c);else home();return;}
   if(e.target.closest('#islAgain')){home();return;}
   if(ICP){const b=e.target.closest('[data-cv]'),h=e.target.closest('#islCHint'),q=ICP.list[ICP.i];
     if(h){const t=$('islTip');t.hidden=false;t.className='isl-tip';t.textContent='提示：'+q.fig;return;}
@@ -260,7 +260,7 @@ $('vIslQ').addEventListener('click',e=>{
 });
 
 /* ---------- home tile, tasks, my progress ---------- */
-HOOK.tile.isl=()=>islOpen();
+HOOK.tile.isl=()=>{const c=islCur(),L=islRoad();if(c<L.length)islStart(c);else islOpen();};   /* v5.6: no map */
 HOOK.home.push(()=>{const el=$('islNote');if(!el)return;const s=islSt(),L=islRoad(),c=islCur(),n=L[c],done=ISL.filter((x,i)=>s.st[i]).length;
   el.innerHTML=c<L.length?`${done} / ${ISL.length} 站 · 下一站 <b>${esc(islEn(n))} ${esc(islName(n))}</b>`:'全部走完了！每一站都能再玩，升级奖杯。';
   const b=$('islProg');if(b)b.style.width=Math.round(done/ISL.length*100)+'%';});
@@ -282,7 +282,7 @@ HOOK.meExtra.push(()=>{const s=islSt();let el=$('islShelf');if(!el){el=document.
 /* the picture on the home tile: 小小 the sailor on a little island with the next stop */
 HOOK.home.push(()=>{const a=$('islArt');if(!a)return;const L=islRoad(),n=L[Math.min(islCur(),L.length-1)];
   a.innerHTML=`<ellipse cx="0" cy="62" rx="64" ry="14" fill="#F6E3B3"/><ellipse cx="0" cy="58" rx="52" ry="9" fill="#8FD47A"/><g transform="translate(38 32) scale(.55)">${ISLI[islIcon(n)]}</g><g transform="translate(-6 -2) scale(1.25)">${ISLKID}</g>`;});
-window.__isl={start:islStart,IP:()=>IP,ICP:()=>ICP,road:islRoad,cur:islCur,startRound,S:()=>S};   /* for the tests */
+window.__isl={open:islOpen,start:islStart,IP:()=>IP,ICP:()=>ICP,road:islRoad,cur:islCur,startRound,S:()=>S};   /* for the tests */
 /* 错题重练 also takes the island problems he got wrong */
 {const f=HOOK.tile.redo;HOOK.tile.redo=()=>{if(S.misses.length)return f();if(islSt().miss.length)islStart({t:'d',miss:true});};}
 HOOK.home.push(()=>{const m=islSt().miss.length,n=S.misses.length+m;const el=$('redoNote');if(el)el.textContent=n?n+' 题':'';const t=$('tRedo');if(t)t.classList.toggle('empty',!n);});

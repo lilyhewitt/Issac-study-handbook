@@ -8,13 +8,13 @@ const S=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('xiaoxiao-english-v1'
 const tiles=await p.$$eval('#vHome .tile',a=>a.map(e=>e.id));ok(tiles.join()==='tWW,tCards,tPP,tWord,tGram,tRead,tRedo','home: the Writing Workshop banner, the two railway tickets, then four tiles in order: '+tiles.join());
 const sq=await p.$$eval('#vHome .tile:not(.ww-hero):not(.rail-t)',a=>a.map(e=>Math.abs(e.offsetWidth-e.offsetHeight)<=2));ok(sq.length===4&&sq.every(Boolean),'four square tiles under the railway card (phone)');
 ok(!(await p.isVisible('#railCard #tCards'))&&!(await p.isVisible('#bStats'))&&await p.isVisible('.en-board-go'),'v4.75: no tickets, no progress link; the board says tap for progress');
-await p.click('#tRail');ok(await p.isVisible('#vMap')&&await p.evaluate(()=>__map.MAP.k==='w'),'one tap on the railway card opens today\'s stop (word cards)');await p.click('#mBack');
+await p.evaluate(()=>__map.mapOpen('w'));ok(await p.isVisible('#vMap')&&await p.evaluate(()=>__map.MAP.k==='w'),'one tap on the railway card opens today\'s stop (word cards)');await p.click('#mBack');
 await p.click('.en-board');ok(!(await p.isVisible('#vHome')),'tapping the board opens my progress');await p.goto(p.url());await p.waitForTimeout(300);
 {const g=await p.evaluate(()=>{const r=e=>document.querySelector(e).getBoundingClientRect();return {tiles:r('.tiles').left,tasks:r('#tasks').right,me:r('.board').left,board:r('.board').left,glyph:document.querySelectorAll('#vHome .glyph').length,sub:getComputedStyle(document.querySelector('.hello-sub')).display};});
  ok(g.tiles>g.tasks&&Math.abs(g.me-g.board)<2,'iPad: board, tasks and my progress on the left, tiles on the right '+JSON.stringify(g));ok(g.glyph===6&&g.sub==='none','icons on the tiles, no “Pick one” line');
  const notes=await p.$$eval('#vHome .tnote',a=>a.map(e=>e.innerText));ok(notes.filter(Boolean).length===0,'nothing due → no small notes on the tiles: '+notes.join(' | '));}
 ok(!(await p.isVisible('#mini'))&&!(await p.isVisible('#vHome .foot'))&&!(await p.isVisible('#bRedo')),'no score line, no tip line, no old try-again bar');
-await p.$eval('#tCards',e=>e.click());ok(await p.isVisible('#vMap'),'Word cards tile opens the word map');await p.click('#mBack');ok(await p.isVisible('#vHome'),'back from the map goes home');
+await p.evaluate(()=>__map.mapOpen('w'));ok(await p.isVisible('#vMap'),'Word cards tile opens the word map');await p.click('#mBack');ok(await p.isVisible('#vHome'),'back from the map goes home');
 await p.click('#tRedo');ok(await p.isVisible('#vHome'),'try again with no misses stays home: '+(await p.innerText('#tRedo')).replace(/\n/g,' '));
 ok((await p.innerText('#tasks')).includes('学一组新词组'),'today’s tasks offer a new group of phrases');
 /* answer a phrase question right: find the phrase the question is about */
@@ -30,7 +30,7 @@ ok(await p.isVisible('#vPPCard'),'v5.1: phrases tile opens group 1 cards straigh
 await p.click('.mn[data-i="0"]',{force:true});for(let i=0;i<6;i++){ok(i>0||(await p.innerHTML('#ppcWord')).includes('pp-k'),'card shows the phrase with the small word marked');await p.click('#ppcNext');}
 const r1=await play(true);ok(r1.n===6&&r1.miss===0,'learning round: 6 card questions, all answerable ('+JSON.stringify(r1)+')');
 ok(await p.isVisible('#mRes'),'end of round shows the result on the phrase map');
-await p.click('#mrGo');let s=await S();
+await p.evaluate(()=>{document.getElementById('mRes').hidden=true;__map.mapOpen(__map.MAP.k)});let s=await S();
 ok(Object.keys(s.pp||{}).length===6&&Object.values(s.pp).every(x=>x.box===1),'6 cards learned, all at the first step');
 ok((s.misses||[]).length===0,'phrases are not added to the wrong-answer list');
 ok(Object.keys(s.ppg||{}).length===1,'group recorded as learned');

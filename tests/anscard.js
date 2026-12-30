@@ -30,7 +30,7 @@ async function step(wrong){const s=await st();
   const vals=await p.$$eval('.isl-o',x=>x.map(e=>e.dataset.v));
   if(wrong){const w=vals.find(v=>v!==s.good);await p.click(`.isl-o[data-v="${w.replace(/"/g,'\\"')}"]`);await p.waitForTimeout(80);}
   await p.click(`.isl-o[data-v="${s.good.replace(/"/g,'\\"')}"]`);await p.waitForTimeout(s.k==='ans'&&s.tag!=='pa'?1700:800);return s;}
- await p.click('#tIsl');await p.waitForTimeout(400);await p.click('#islGo');await p.waitForTimeout(400);
+ await p.evaluate(()=>__isl.open());await p.waitForTimeout(400);await p.click('#islGo');await p.waitForTimeout(400);
  let seen=false;for(let g=0;g<40&&!seen;g++){const s=await st();if(!s)break;
    if(s.k==='ans'){const vals=await p.$$eval('.isl-o',x=>x.map(e=>e.dataset.v));const w=vals.filter(v=>v!==s.good);
      for(const v of w.slice(0,1)){await p.click(`.isl-o[data-v="${v.replace(/"/g,'\\"')}"]`);await p.waitForTimeout(150);}

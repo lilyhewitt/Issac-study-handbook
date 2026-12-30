@@ -27,7 +27,7 @@ async function step(wrong){if(await p.isVisible('#ansCard')){await p.click('#ans
   await p.click(`.isl-o[data-v="${s.good.replace(/"/g,'\\"')}"]`);await p.waitForTimeout(s.k==='ans'&&s.tag!=='pa'?1700:800);return s;}
 async function playAll(wrongAt){const seen=[];let g=0;while(!(await p.isVisible('#islDone'))&&g++<120){const s=await st();if(!s)break;
   if(!seen[s.i])seen[s.i]=s.steps.join('>');await step(wrongAt&&wrongAt(s));}return seen;}
-await p.click('#tIsl');await p.waitForTimeout(400);
+await p.evaluate(()=>__isl.open());await p.waitForTimeout(400);
 ok(await p.isVisible('#vIsl'),'island tile opens the map');
 const nodes=await p.$$eval('.isl-n',x=>x.length);ok(nodes>=24,'map has all stops ('+nodes+')');
 ok(await p.$$eval('.isl-n.lock',x=>x.length)===nodes-2,'only the first station is open (and the lighthouse)');
@@ -48,27 +48,27 @@ await p.evaluate(()=>document.getElementById('tIsl').click());await p.waitForTim
 ok(await p.evaluate(()=>__isl.cur())===1,'the boy walks to station 2');
 /* jump ahead: stations 1–3 done → campfire */
 await p.evaluate(k=>{const S=JSON.parse(localStorage.getItem(k));S.isl.st={0:3,1:2,2:3};S.isl.miss=['1:3'];localStorage.setItem(k,JSON.stringify(S));},KEY);
-await p.reload();await p.waitForTimeout(400);await p.click('#tIsl');await p.waitForTimeout(300);
+await p.reload();await p.waitForTimeout(400);await p.evaluate(()=>__isl.open());await p.waitForTimeout(300);
 ok(await p.evaluate(()=>__isl.road()[__isl.cur()].t)==='r','after 3 stations the next stop is the campfire');
 await p.click('#islGo');await p.waitForTimeout(300);
 const camp=await p.evaluate(()=>__isl.IP().list.map(x=>x.si+':'+x.qi));
 ok(camp.length===6&&camp[0]==='1:3'&&camp.every(x=>+x.split(':')[0]<=2),'campfire: 6 problems from stations 1–3, the missed one first ('+camp+')');
 const cs=await playAll();ok(/^ask>fig>(mk>)?ans$/.test(cs[0]),'campfire asks him to pick the picture himself ('+cs[0]+')');
-s=await S();ok(s.isl.rv[0]>=1,'campfire done');await p.click('#islNextStop');await p.waitForTimeout(1500);
+s=await S();ok(s.isl.rv[0]>=1,'campfire done');await p.evaluate(()=>__isl.open(true));await p.waitForTimeout(1500);
 /* chest beside the 2nd campfire */
 await p.evaluate(k=>{const S=JSON.parse(localStorage.getItem(k));for(let i=0;i<6;i++)S.isl.st[i]=3;S.isl.rv={0:3,1:3};localStorage.setItem(k,JSON.stringify(S));},KEY);
-await p.reload();await p.waitForTimeout(400);await p.click('#tIsl');await p.waitForTimeout(300);
+await p.reload();await p.waitForTimeout(400);await p.evaluate(()=>__isl.open());await p.waitForTimeout(300);
 ok(await p.$('.isl-c.ready[data-c="0"]'),'chest 0 is ready after the 2nd campfire');
 await p.click('.isl-c[data-c="0"]',{force:true});await p.waitForTimeout(300);
 for(let i=0;i<3;i++){const a=await p.evaluate(()=>{const C=__isl.ICP();return C.list[C.i].ans;});await p.click(`[data-cv="${a}"]`);await p.waitForTimeout(900);}
 s=await S();ok(s.isl.ch[0]&&s.isl.ch[0].b==='gold','3 right → gold badge');
-await p.click('#islNextStop');await p.waitForTimeout(600);ok(await p.$('.isl-c.got[data-c="0"]'),'the chest shows the badge on the map');
+await p.evaluate(()=>__isl.open(true));await p.waitForTimeout(600);ok(await p.$('.isl-c.got[data-c="0"]'),'the chest shows the badge on the map');
 /* challenge: no hints, answer only */
 await p.evaluate(k=>{const S=JSON.parse(localStorage.getItem(k));for(let i=0;i<9;i++)S.isl.st[i]=3;S.isl.rv={0:3,1:3,2:3};localStorage.setItem(k,JSON.stringify(S));},KEY);
-await p.reload();await p.waitForTimeout(400);await p.click('#tIsl');await p.waitForTimeout(300);
+await p.reload();await p.waitForTimeout(400);await p.evaluate(()=>__isl.open());await p.waitForTimeout(300);
 ok(await p.evaluate(()=>{const n=__isl.road()[__isl.cur()];return n.t==='s'&&QB.ISLAND[n.i].ch;}),'after P3 the next stop is challenge 1');
 await p.click('#islGo');await p.waitForTimeout(300);const ch=await playAll();ok(ch[0]==='ans','challenge: answer only');
-s=await S();ok(s.isl.st[9]===3,'challenge done');await p.click('#islNextStop');await p.waitForTimeout(1500);
+s=await S();ok(s.isl.st[9]===3,'challenge done');await p.evaluate(()=>__isl.open(true));await p.waitForTimeout(1500);
 ok(await p.evaluate(()=>{const n=__isl.road()[__isl.cur()];return QB.ISLAND[n.i].name;})==='猜猜鸡兔','past the lighthouse into P4');
 /* home: island review task, trophy shelf */
 await p.click('#islBack');await p.waitForTimeout(300);

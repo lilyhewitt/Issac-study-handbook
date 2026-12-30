@@ -13,7 +13,7 @@ for(const [app,key,tile,tileNew] of [['math','xiaoxiao-math-v1','#tWp','#tWp'],[
   await p.goto(U+'new/'+app+'.html');await p.waitForTimeout(250);
   const raw=await get(key);ok(JSON.stringify(raw)===JSON.stringify(A),app+': opening the new version changes nothing by itself');
   if(!(await p.isVisible('#tCards'))&&!(await p.isVisible('#tWords'))){ok(raw.sets&&raw.sets[firstOld],app+': "'+firstOld+'" still in the save (no word cards tile any more)');}else{
-  if(await p.isVisible('#tCards'))await p.$eval('#tCards',e=>e.click());else await p.click('#tWords');await p.waitForTimeout(100);
+  if(await p.isVisible('#tCards'))await p.evaluate(()=>window.__map?__map.mapOpen('w'):document.getElementById('tCards').click());else await p.click('#tWords');await p.waitForTimeout(100);
   if(await p.isVisible('#vMap')){const lv=await p.$$eval('.mn-t',(a,t)=>a.some(e=>e.textContent.includes(t)&&!e.classList.contains('off')),firstOld);ok(lv,app+': "'+firstOld+'" still shows as learned (on the map)');await p.click('#mBack');}
   else{const heads=await p.$$eval('#wSets .wset-h',a=>a.map(e=>e.innerText.replace(/\s+/g,' ')));ok(heads.some(h=>h.includes(firstOld)&&/学的/.test(h)),app+': "'+firstOld+'" still shows as learned');
   await p.click('#bWordsBack');}}await p.waitForTimeout(80);if(await p.isVisible('#chBack'))await p.click('#chBack');

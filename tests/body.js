@@ -11,7 +11,7 @@ for(const dev of ['iPad (gen 7) landscape','iPhone 13']){
   await p.goto(U);await p.evaluate(K=>{localStorage.clear();localStorage.setItem(K,JSON.stringify({stars:10,days:{},log:[],sets:{},wd:{},sp:{}}));},KEY);await p.reload();await p.waitForTimeout(600);
   const S=()=>p.evaluate(K=>JSON.parse(localStorage.getItem(K)),KEY);
   ok(await p.isVisible('#tSp'),dev+': old save opens');
-  await p.click('#tSp');await p.waitForTimeout(300);
+  await p.evaluate(()=>__sp.open());await p.waitForTimeout(300);
   await p.evaluate(()=>{const idx=window.__pl.bodyIndex();__pl.plOpen(idx);});ok(await p.isVisible('#vPl')&&await p.$$eval('.pl-step',x=>x.length)===3,dev+': 人体星 has 3 steps: Body Explorer, 闯关, 选择题');
   await p.click('[data-pl="act"]');ok(await p.isVisible('#vBody .bd-stage svg'),dev+': the body picture shows');
   const keys=await p.evaluate(()=>Object.keys(__body.BD_PART));

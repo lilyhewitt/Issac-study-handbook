@@ -139,9 +139,9 @@ def edition(app):
         s = rep(s, 'function home(){', read('math', 'island-icons.js') + '\n' + read('math', 'island-data.js') + '\n' + read('math', 'island-fig.js') + '\n' + read('math', 'island.js') + '\n' + read('math', 'bar2.js') + '\n' + read('math', 'path.js') + '\nfunction home(){')
     # v5.0 daily-task home: header with the app name, five tasks for today, streak card, small entries
     NAME = {'science': '科学 Science', 'english': '英文 English', 'math': '数学 Math'}[app]
-    MORE = {'science': [('tSp', '🚀 闯关地图'), ('tRedo', '🔁 错题'), ('tTool', '🧰 工具箱'), ('tCards', '🃏 问答卡'), ('tLab', '🔬 实验室'), ('stats', '⭐ 我的进步')],
-            'english': [('wGo', '🚂 单词'), ('tPP', '🔤 介词词组'), ('tRedo', '🔁 错题'), ('tWW', '✏️ 写作'), ('tGram', '📝 语法'), ('stats', '⭐ 我的进步')],
-            'math':    [('tIsl', '🏝 数学小岛'), ('tRedo', '🔁 错题'), ('tBar', '📊 线段图'), ('tP4', '4A 预习'), ('stats', '⭐ 我的进步')]}[app]
+    MORE = {'science': [('tSp', '🔬 科学闯关'), ('tRedo', '🔁 错题'), ('tTool', '🧰 工具箱'), ('tCards', '🃏 问答卡'), ('tLab', '🔬 实验室'), ('stats', '⭐ 我的进步')],
+            'english': [('wGo', '🔤 单词'), ('tPP', '🧩 介词词组'), ('tRedo', '🔁 错题'), ('tWW', '✏️ 写作'), ('tGram', '📝 语法'), ('stats', '⭐ 我的进步')],
+            'math':    [('tIsl', '➗ 数学闯关'), ('tRedo', '🔁 错题'), ('tBar', '📊 线段图'), ('tP4', '4A 预习'), ('stats', '⭐ 我的进步')]}[app]
     html = read('shared', 'daily.html').replace('__APPNAME__', NAME).replace('__MORE__', ''.join('<button data-dlx="%s">%s</button>' % m for m in MORE))
     s = rep(s, '    <div class="top">\n      <div>\n        <a class="backlink"', html + '    <div class="top">\n      <div>\n        <a class="backlink"')
     i = s.rindex('</style>', 0, s.index('<div class="app">'))

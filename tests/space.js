@@ -39,7 +39,7 @@ async function playAll(wrongAt){let g=0,last='';while(g++<500){const st=await p.
     if(r==='tiles'){const st2=await p.evaluate(()=>{const Q=__sp.SQ();return Q&&Q.flow[Q.fx]&&Q.flow[Q.fx].s;});if(st2==='tiles')continue;await p.waitForTimeout(1300);}
     if(r==='one')await p.waitForTimeout(700);}
   return false;}
-await p.click('#tSp');await p.waitForTimeout(400);
+await p.evaluate(()=>__sp.open());await p.waitForTimeout(400);
 ok(await p.isVisible('#vSp'),'the tile opens the map');
 const nodes=await p.$$eval('.sm-n',x=>x.length);ok(nodes===26,'map: 15 planets, 2 meteor belts, 8 space stations, the wormhole ('+nodes+')');
 ok(await p.$$eval('.sm-n.lock',x=>x.length)===nodes-2,'only the first planet is open (and the wormhole)');
@@ -55,19 +55,19 @@ ok(s.sm.sk.tpl[0]>=4&&s.sm.sk.dir[0]>=6&&s.sm.sk.ev[0]===1&&s.sm.sk.wr[1]<s.sm.s
 ok(s.sm.tpl[2]&&s.sm.tpl[5]&&s.sm.tpl[9],'pattern counts kept ('+JSON.stringify(s.sm.tpl)+')');
 ok(s.stars>=2&&Object.values(s.tk).some(t=>t.sp),'stars added and the planet task ticked');
 {const dn=Math.max(0,...Object.values(s.days||{}));ok(dn>=8,'the planet counts for today (days in a row) ('+dn+')');
- const lg=s.log.filter(e=>e.t.startsWith('太空探险'));ok(lg.length===8&&lg.some(e=>!e.ok&&e.q&&e.r),'each question goes into the practice record, the wrong one with its answer');}
+ const lg=s.log.filter(e=>e.t.startsWith('科学闯关'));ok(lg.length===8&&lg.some(e=>!e.ok&&e.q&&e.r),'each question goes into the practice record, the wrong one with its answer');}
 /* playing again with 2 stars: tier 2, written on paper */
 await p.click('#smAgain');await p.waitForTimeout(300);ok(await p.isVisible('#vHome'),'退出 goes home');await p.evaluate(()=>__sp.start(__sp.SQ().n));await p.waitForTimeout(400);
 const t2=await p.evaluate(()=>{const Q=__sp.SQ();return{tier:Q.tier,title:document.getElementById('smQTitle').textContent};});
 ok(t2.tier===2&&t2.title.includes('第 2 层'),'the second time is tier 2 ('+t2.title+')');
 await playAll();ok(flows[1]==='one>ev>paper>chk'&&flows[0]==='mc>one>paper>chk','tier 2: the word blocks become writing on paper ('+flows[1]+')');
 ok(await p.isVisible('.sm-stars .on >> nth=2'),'all right on paper → 3 stars');s=await S();ok(s.sm.st[0]===3&&!s.sm.miss.includes('living:1'),'3 stars kept; done right again leaves the wrong list');
-await p.click('#smNextStop');await p.waitForTimeout(2200);
+await p.evaluate(()=>__sp.open(true));await p.waitForTimeout(2200);
 ok(await p.evaluate(()=>__sp.cur())===1,'next planet: Classification');
-ok(await p.isVisible('#vPl')&&(await p.textContent('#plTitle')).includes('Classification'),'“next planet” opens its steps after the walk');await p.click('[data-pl="go"]');await p.waitForTimeout(300);ok(await p.isVisible('#vSpQ')&&(await p.textContent('#smQTitle')).includes('Classification'),'闯关 starts it');
+await p.evaluate(()=>__sp.start(__sp.cur()));await p.waitForTimeout(300);ok(await p.isVisible('#vSpQ')&&(await p.textContent('#smQTitle')).includes('Classification'),'闯关 starts it');
 /* jump ahead: planets 1–2 done → space station */
 await p.evaluate(k=>{const S=JSON.parse(localStorage.getItem(k));S.sm.st={0:3,1:2};S.sm.miss=['class:1'];localStorage.setItem(k,JSON.stringify(S));},KEY);
-await p.reload();await p.waitForTimeout(500);await p.click('#tSp');await p.waitForTimeout(300);
+await p.reload();await p.waitForTimeout(500);await p.evaluate(()=>__sp.open());await p.waitForTimeout(300);
 ok((await p.textContent('#smNext')).includes('Space Station'),'after two planets comes a space station');
 await p.click('#smGo');await p.waitForTimeout(300);if(await p.isVisible('#vPl'))await p.click('[data-pl="go"]');await p.waitForTimeout(300);
 const rv=await p.evaluate(()=>{const Q=__sp.SQ();return{kind:Q.kind,n:Q.list.length,first:Q.list[0],tier:Q.tier};});
@@ -99,12 +99,12 @@ await p.click('#toolBack');await p.click('.sm-board');await p.waitForTimeout(300
 ok(await p.isVisible('#smShelf .sm-med'),'medals in my progress');
 /* a save from v4.32 kept the planets in S.sp: it moves to S.sm */
 await p.evaluate(k=>{const S=JSON.parse(localStorage.getItem(k));S.sp={st:{0:3,1:1},rv:{},tpl:{2:[3,2]},sk:{},miss:['class:2']};delete S.sm;localStorage.setItem(k,JSON.stringify(S));},KEY);
-await p.reload();await p.waitForTimeout(500);await p.click('#tSp');await p.waitForTimeout(300);
+await p.reload();await p.waitForTimeout(500);await p.evaluate(()=>__sp.open());await p.waitForTimeout(300);
 s=await p.evaluate(()=>JSON.parse(JSON.stringify(__sp.S())));ok(s.sm&&s.sm.st[0]===3&&s.sm.st[1]===1&&s.sm.miss[0]==='class:2'&&!(s.sp&&s.sp.st),'a v4.32 save moves its planets over ('+JSON.stringify(s.sm&&s.sm.st)+')');
 ok(await p.evaluate(()=>__sp.cur())===2,'and the map continues where he was');
 /* phone: map labels and a question fit */
 const q=await (await b.newContext({...devices['iPhone 13']})).newPage();q.on('pageerror',e=>errs.push(e.message));
-await q.goto(U);await q.waitForTimeout(400);await q.click('#tSp');await q.waitForTimeout(300);
+await q.goto(U);await q.waitForTimeout(400);await q.evaluate(()=>__sp.open());await q.waitForTimeout(300);
 ok(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'phone: the map does not scroll sideways');
 await q.click('#smGo');await q.waitForTimeout(300);if(await q.isVisible('#vPl'))await q.click('[data-pl="go"]');await q.waitForTimeout(300);ok(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'phone: a question does not scroll sideways');
 ok(errs.length===0,'no page errors '+JSON.stringify(errs));

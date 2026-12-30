@@ -17,6 +17,6 @@ ok(n===5,'5 questions ('+n+')');
 const bt=await p.textContent('#bAgain');ok(bt.includes('回到星球'),'result says 回到星球 ('+bt+')');
 await p.click('#bAgain');await p.waitForTimeout(300);ok(await p.isVisible('#vPl')&&!!(await p.$('.pl-step.ok[data-pl="mc"]')),'back on the planet, 选择题 ticked');
 const topicOk=await p.evaluate(()=>{const q=QB.topicQs(['magnets'],5);return q.length===5&&q.every(x=>/Magnets/.test(x.t));});ok(topicOk,'topic questions come from that unit only');
-await p.click('[data-pl="mc"]');await p.waitForTimeout(200);await p.click('#bQuit');await p.waitForTimeout(200);ok(await p.isVisible('#vPl'),'quitting a 选择题 round goes back to the planet');
+await p.click('[data-pl="mc"]');await p.waitForTimeout(200);await p.click('#bQuit');await p.waitForTimeout(200);ok(await p.isVisible('#vHome'),'v5.6: quitting a 选择题 round goes home');
 ok(!errs.length,'no page errors '+errs.slice(0,2).join(' | '));
 await b.close();console.log(`${pass} passed, ${fail} failed`);process.exit(fail?1:0);})();

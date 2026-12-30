@@ -766,6 +766,13 @@ body.v5 .app:has(#vHome:not([hidden])){max-width:60rem!important}body.v5 #vHome{
 body.v5 #vHome:not([hidden]){display:block!important}
 .dl-hb{display:inline-block;font-size:.85rem;color:var(--ink-2);margin-bottom:.2rem}.dl-snd{font-size:1.1rem;background:var(--surface);border:0;border-radius:.6rem;padding:.15rem .45rem;vertical-align:middle;cursor:pointer}
 #mTabs [data-k="p"]{display:none!important}
+/* v5.6 (Lily): no themes, no maps, no characters. The map pages only ever show a result card now. */
+body.v5 #vMap .m-top,body.v5 #vMap .m-next,body.v5 #vMap .m-board{display:none!important}
+body.v5 #vMap .m-res{position:static!important;inset:auto!important;background:none!important}
+body.v5 #vMap .m-res>*{margin:2rem auto!important;max-width:30rem}
+.sm-win>svg,.ww-say svg,.ww-say img,.ww-bot,[class*="ww-bot"],.sm-kid,.kid{display:none!important}
+#mrAgain{display:none!important}
+.ww-hi>svg,.ww-lock svg,.dc-say>svg,.ww-hero-art,.isl-kid{display:none!important}
 /* v5.0 plain look (Lily, Dec 2026): white by day, black by night, one accent colour per app
    (science purple, English blue, maths orange). Comes last, so it wins over each app's old world palette. */
 :root:not(#_):not(#__){--acc:#2F6FED;--acc-deep:#1F4FB8;--acc-tint:#E6EEFD;
@@ -931,7 +938,7 @@ body *{text-shadow:none!important}
         <div class="dl-side">
           <div class="dl-streak" id="dlStreak"><div class="dl-s1"><span class="dl-fire">🔥</span><div><div class="dl-sn"><b id="dlSN">0</b> 天连胜</div><div class="dl-snote" id="dlSNote"></div></div></div>
             <div class="dl-wk" id="dlWk"></div><div class="dl-med" id="dlMed"></div></div>
-          <div class="dl-more"><button data-dlx="wGo">🚂 单词</button><button data-dlx="tPP">🔤 介词词组</button><button data-dlx="tRedo">🔁 错题</button><button data-dlx="tWW">✏️ 写作</button><button data-dlx="tGram">📝 语法</button><button data-dlx="stats">⭐ 我的进步</button></div>
+          <div class="dl-more"><button data-dlx="wGo">🔤 单词</button><button data-dlx="tPP">🧩 介词词组</button><button data-dlx="tRedo">🔁 错题</button><button data-dlx="tWW">✏️ 写作</button><button data-dlx="tGram">📝 语法</button><button data-dlx="stats">⭐ 我的进步</button></div>
         </div>
       </div>
     </div>
@@ -3138,16 +3145,16 @@ HOOK.finish=(n,s)=>{const mode=R.mode,cx=MAP.ctx;let m;if(cx&&cx.k==='w')tkDay()
     let b=S.badges.find(x=>x.id===id);if(!b){b={id,b:S.badges.length%BADGES.length,g:gold,d:dkey(new Date())};S.badges.push(b);}else if(gold)b.g=true;
     save();mapOpen(cx.k,true);chestOpen(b,ok,base);return true;}
   save();mapOpen(cx.k,true);mapResult(st,ok,base,cx);return true;};
-HOOK.quit=mode=>{if(MAP.ctx&&/^(mlv:|mrv:|mch:|pplearn:)/.test(mode||'')){mapOpen(MAP.ctx.k);return true;}return false;};
-HOOK.cardBack=()=>{if(MAP.ctx)mapOpen(MAP.ctx.k);else wordsView();};
-function mapBack(){if(MAP.ctx){mapOpen(MAP.ctx.k);return true;}return false;}
+HOOK.quit=mode=>{if(MAP.ctx&&/^(mlv:|mrv:|mch:|pplearn:)/.test(mode||'')){home();return true;}return false;};
+HOOK.cardBack=()=>{home();};
+function mapBack(){if(MAP.ctx){home();return true;}return false;}
 function starRow(n,big){return [0,1,2].map(i=>`<span class="mr-s${i<n?' on':''}${big?' big':''}">${STAR}</span>`).join('');}
 function mapResult(st,ok,base,cx){const what=cx.t==='l'?TR[cx.k].name(cx.i):'复习';
   $('mRes').innerHTML=`<div class="mr-card"><div class="mr-t">${esc(what)} · 完成！</div><div class="mr-stars">${starRow(st,1)}</div><div class="mr-big">${base} 题对 ${ok} 题</div>
-    <div class="mr-sub">${st<3?'下一站继续加油！':'太棒了，3 颗星！'}</div><div class="mr-btns"><button class="mr-b" id="mrAgain">退出 Exit</button><button class="mr-b go" id="mrGo">${cx.t==='l'||cx.t==='r'?'走到下一站 →':'回地图'}</button></div></div>`;
+    <div class="mr-sub">${st<3?'下一站继续加油！':'太棒了，3 颗星！'}</div><div class="mr-btns"><button class="mr-b" id="mrAgain">退出 Exit</button><button class="mr-b go" id="mrGo">${cx.t==='l'||cx.t==='r'?'下一课 →':'回首页'}</button></div></div>`;
   $('mRes').hidden=false;if(st===3)confetti();
   $('mrAgain').onclick=()=>{$('mRes').hidden=true;MAP.walk=null;home();};
-  $('mrGo').onclick=()=>{$('mRes').hidden=true;mapDraw(true);};}
+  $('mrGo').onclick=()=>{$('mRes').hidden=true;MAP.walk=null;cx.k==='w'?HOOK.task.mnext():home();};}
 
 /* ---------- treasure chest ---------- */
 function badgeSvg(b,locked){const k=BADGES[b.b][0],gold=b.g;return `<svg viewBox="-60 -60 120 130" class="bdg"><path d="M-20 34l-8 30 14-8 6 14 8-34z M20 34l8 30-14-8-6 14-8-34z" fill="${locked?'#24204a':gold?'#e5383b':'#4fb3ff'}"/><circle r="48" fill="${locked?'#3a3566':gold?'#ffc93a':'#b9c2d6'}" stroke="${locked?'#2a2650':gold?'#c98a00':'#7d879b'}" stroke-width="4"/><circle r="38" fill="${locked?'#1a1738':['#3b2f7a','#173d33','#16365c','#4a2a12'][b.b%4]}"/>${locked?'<text y="12" text-anchor="middle" font-size="32" font-weight="900" fill="#6e68a3">?</text>':BICON[k]}${gold&&!locked?'<path d="M30-40l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#fff3c4" stroke="#c98a00" stroke-width="1.5"/>':''}</svg>`;}
@@ -3236,7 +3243,7 @@ $('mBoard').addEventListener('click',e=>{const n=e.target.closest('.mn'),c=e.tar
   if(c){const ci=+c.dataset.c;if(c.classList.contains('lock'))return;mapStart({k,t:'c',c:ci});}});
 $('mBack').addEventListener('click',home);
 $('mTabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)mapOpen(b.dataset.k);});
-HOOK.tile.cards=()=>mapOpen('w');if(PHR)HOOK.tile.pp=()=>window.__pp?__pp.ppGo():mapOpen('p');
+HOOK.tile.cards=()=>HOOK.task.mnext();if(PHR)HOOK.tile.pp=()=>window.__pp?__pp.ppGo():mapOpen('p');
 HOOK.task.ppnew=()=>mapOpen('p');
 HOOK.noWordTasks=true;
 HOOK.tasks.push(t=>WL.filter(w=>S.wd[w.w]).length>=4?{k:'mrw',name:'复习单词 · Word review（10 题）',done:!!t.mrw}:null);
@@ -3998,7 +4005,7 @@ function spRail(){if($('railW'))$('railW').textContent=mapNextName('w');
   if($('railP')){if(TR.p)$('railP').textContent=mapNextName('p');else $('tPP').hidden=true;}}
 HOOK.home.push(spGauge,spRail);
 /* v4.75: one tap on the whole railway card goes to today's stop: word cards first, then phrases once today's new words are done. */
-function railGo(){mapOpen('w');}   /* v5.1: phrases have their own Go (介词词组), no stops to pick */
+function railGo(){HOOK.task.mnext();}   /* v5.1: phrases have their own Go (介词词组), no stops to pick */
 {const rc=$('railCard');rc.classList.add('en-one');rc.setAttribute('role','button');rc.setAttribute('tabindex','0');
   rc.addEventListener('click',e=>{if(e.target.closest('.rail-t'))return;railGo();});rc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();railGo();}});
   rc.querySelector('.rail-txt').insertAdjacentHTML('beforeend','<span class="en-rail-sub">一点就出发：今天先单词卡，做完接介词词组</span>');}
@@ -4019,7 +4026,7 @@ function dlWeek(k){if(weekTop().length)dlRound('week',k);else if(S.misses.length
 function dlPlan(){const t=tkDay(),a=dlApp(),L=[];
   if(a==='sci'){
     const sp=HOOK.tasks.map(f=>f(t)).find(x=>x&&x.k==='sp');
-    L.push({k:'sp',name:'太空探险下一站'+(sp?' · '+sp.name.replace(/^[^·]*·\s*/,''):''),done:!!t.sp,go:()=>__sp.start(__sp.cur())});
+    L.push({k:'sp',name:'科学下一课'+(sp?' · '+sp.name.replace(/^[^·]*·\s*/,''):''),done:!!t.sp,go:()=>__sp.start(__sp.cur())});
     const due=dueWords().length,nx=WS.findIndex(w=>!S.sets[w.title]),learned=WL.some(w=>S.wd[w.w]);
     L.push({k:'d2',name:due?'问答卡复习（'+due+' 张）':learned?'问答卡复习':'学一组新问答卡',done:!!t.d2||!!t.words,go:()=>due?dlRound('review','d2'):learned?dlRound('wall','d2'):nx>=0?(DAILY.t='d2',startCards(nx)):dlRound('mix','d2')});
     L.push({k:'d3',name:'本周常错题',done:!!t.d3,go:()=>dlWeek('d3')});
@@ -4027,12 +4034,12 @@ function dlPlan(){const t=tkDay(),a=dlApp(),L=[];
     {const tp=window.__pl&&__pl.curTopic();L.push({k:'d5',name:'这个单元的选择题 5 题',done:!!t.d5,go:()=>tp?dlRound('tp:'+tp,'d5'):dlRound('mix','d5')});}}
   else if(a==='eng'){
     L.push({k:'ww',name:'写作工坊 1 篇',done:Object.values(wwSt().done).includes(dkey(new Date())),go:()=>window.__wwNext()});
-    L.push({k:'mnext',name:'单词铁路下一站'+(TR.w&&S.map&&S.map.w?' · 第 '+(curIdx('w')+1)+' 站':''),done:!!t.mnext,go:HOOK.task.mnext});
+    L.push({k:'mnext',name:'单词下一课'+(TR.w&&S.map&&S.map.w?' · 第 '+(curIdx('w')+1)+' 课':''),done:!!t.mnext,go:HOOK.task.mnext});
     {const g=window.__pp?__pp.ppProg():null;L.push({k:'d3',name:'介词词组'+(g&&g.gi>=0?'（这一组会了 '+g.done+' / '+g.n+'）':''),done:!!t.d3,go:()=>{DAILY.t='d3';__pp.ppGo();if(R&&!R.tk&&/^pp/.test(R.mode))R.tk='d3';}});}
     L.push({k:'d4',name:'语法 5 题',done:!!t.d4,go:()=>dlRound('gram','d4')});
     L.push({k:'d5',name:'本周常错题',done:!!t.d5,go:()=>dlWeek('d5')});}
   else{
-    L.push({k:'isl',name:'数学小岛下一站',done:!!t.isl,go:HOOK.task.isl});
+    L.push({k:'isl',name:'数学下一课',done:!!t.isl,go:HOOK.task.isl});
     L.push({k:'d2',name:'计算 5 题',done:!!t.d2,go:()=>dlRound('calc','d2')});
     L.push({k:'d3',name:'本周常错题',done:!!t.d3,go:()=>dlWeek('d3')});
     L.push({k:'bar',name:'线段图 1 题',done:!!t.bar,go:HOOK.task.bar||HOOK.tile.bar});

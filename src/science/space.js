@@ -117,6 +117,9 @@ function smSlotOpts(j){const p=smPart(),sl=smSlots(p.frame),want=sl[j];SQ.slotOp
   const pool=[];const add=t=>{if(t&&t!==want&&!pool.some(x=>x.t===t)&&pool.length<3)pool.push(t);};
   smOpp(want).forEach(t=>add(t));p.extra.forEach(([t])=>add(t));sl.forEach(t=>add(t));
   const L=smShuf([{t:want,ok:1}].concat(pool.map(t=>({t,why:(p.extra.find(e=>e[0]===t)||[])[1]||''}))));SQ.slotOpt[j]=L;return L;}
+/* v5.6 (Lily): no space theme. Units are called by their plain names. */
+const SM_PLAIN={living:'生物与非生物',class:'生物分类',fungi:'真菌和细菌',mat:'材料',seed:'植物的生命周期',bfly:'动物的生命周期',mag:'磁铁',emag:'制作和使用磁铁',met1:'复习 1',tree:'植物的系统',body:'人体的系统',matter:'物质',light:'光',shadow:'影子',temp:'温度',heat:'热'};
+SM.forEach(p=>{if(SM_PLAIN[p.id])p.name=SM_PLAIN[p.id];else if(/^met/.test(p.id))p.name='复习 '+p.id.slice(3);p.icon='';});
 function smPart(){const f=SQ.flow[SQ.fx];return f&&f.j!=null?SQ.q.parts[f.j]:null;}
 /* left side: the question, the table, the question line of the part being done */
 function smProb(opt){opt=opt||{};const q=SQ.q,f=SQ.flow[SQ.fx],p=smPart();let h='';
@@ -262,7 +265,7 @@ function smMc(btn){const f=SQ.flow[SQ.fx],q=SQ.q,tip=$('smTip');let ok,say;
 function smNextQ(){const s=smSt(),it=SQ.it,key=SM[it.pi].id+':'+it.qi;
   /* every question counts for the day (streak, this week) and goes into the practice record */
   {const dk=dkey(new Date()),q=SQ.q,op=q.k==='pr'?q.parts.find(x=>x.k==='op'):null;S.days[dk]=(S.days[dk]||0)+1;
-   const e={d:dk,ts:Date.now(),c:SM[it.pi].seg==='P4'?'p4':'life',t:'太空探险 · Space Mission',k:op?smCirc(op.tpl)+' '+TPL[op.tpl][1]:'选择题',h:QB.hash('sm:'+key),ok:SQ.qok?1:0};
+   const e={d:dk,ts:Date.now(),c:SM[it.pi].seg==='P4'?'p4':'life',t:'科学闯关 · Science',k:op?smCirc(op.tpl)+' '+TPL[op.tpl][1]:'选择题',h:QB.hash('sm:'+key),ok:SQ.qok?1:0};
    if(!SQ.qok){e.q=(SM[it.pi].name+' · '+(q.k==='mcq'?q.q:(op||q.parts[0]).ask)).replace(/\s*\n\s*/g,' ').slice(0,160);e.a='（做错了）';e.r=q.k==='mcq'?q.opts[q.ans]:(op?op.ans:q.parts[0].ans).replace(/\*\*/g,'');}
    if(!Array.isArray(S.log))S.log=[];S.log.push(e);if(S.log.length>5000)S.log=S.log.slice(-5000);}
   if(SQ.kind!=='t'){if(SQ.qok){SQ.ok++;if(SQ.kind!=='s'||SQ.again)s.miss=s.miss.filter(x=>x!==key);}else if(!s.miss.includes(key))s.miss.push(key);}
@@ -279,7 +282,7 @@ function smFinish(){const s=smSt(),n=SQ.n,tot=SQ.list.length,ok=SQ.ok,stars=ok==
     <h2>${n.t==='s'||n.t==='r'?'插上旗子了！':ok===tot?'全对！':'练完了！'}</h2><div class="sm-stars">${[0,1,2].map(k=>`<span class="${k<stars?'on':''}" style="animation-delay:${.2+k*.25}s">★</span>`).join('')}</div>
     <div class="sm-rows"><div><b>${ok} / ${tot}</b>第一次就对</div>${SQ.mcN?`<div><b>${SQ.mcOk} / ${SQ.mcN}</b>选择题和读数</div>`:''}</div>
     ${p?`<div class="sm-medal"><span>🏅</span><div><b>星星勋章 · ${esc(p.en)}</b><small>${ok<tot?'做错的题放进错题重练了，太空站复习时会先出它们。':'这颗星全对！'}</small></div></div>`:''}
-    <div class="sm-row c">${n.t==='s'||n.t==='r'?`<button class="sm-btn" id="smNextStop">${nx&&nx.t!=='w'?'🚀 下一站：'+esc(smEn(nx))+' '+esc(smName(nx)):'回地图'}</button><button class="sm-btn gh" id="smToMap">回地图</button>`:`<button class="sm-btn" id="smHome">回首页</button>`}${n.t==='s'?'<button class="sm-btn gh" id="smAgain">退出 Exit</button>':''}</div></div>`;
+    <div class="sm-row c">${n.t==='s'||n.t==='r'?`<button class="sm-btn" id="smNextStop">${nx&&nx.t!=='w'?'下一课：'+esc(smName(nx)):'回首页'}</button><button class="sm-btn gh" id="smToMap">回地图</button>`:`<button class="sm-btn" id="smHome">回首页</button>`}${n.t==='s'?'<button class="sm-btn gh" id="smAgain">退出 Exit</button>':''}</div></div>`;
   if(ok>=tot*.75)confetti();}
 
 /* ---------- 句式工具箱 Answer toolbox ---------- */
@@ -303,18 +306,18 @@ $('smBack').addEventListener('click',home);$('toolBack').addEventListener('click
 $('smQBack').addEventListener('click',()=>{if(SQ&&SQ.q){const s=smSt();
     if(SQ.kind==='s'){s.resume={pi:SQ.n.i,i:SQ.i};if(SQ.qok===false){const it=SQ.it,key=SM[it.pi].id+':'+it.qi;if(!s.miss.includes(key))s.miss.push(key);
       const dk=dkey(new Date()),q=SQ.q,op=q.k==='pr'?q.parts.find(x=>x.k==='op'):null;if(!Array.isArray(S.log))S.log=[];
-      S.log.push({d:dk,ts:Date.now(),c:'life',t:'太空探险 · Space Mission',k:'中途退出',h:QB.hash('sm:'+key),ok:0,q:(SM[it.pi].name+' · '+(q.k==='mcq'?q.q:(op||q.parts[0]).ask)).slice(0,160),a:'（做错后退出）',r:(q.k==='mcq'?q.opts[q.ans]:(op?op.ans:q.parts[0].ans)).replace(/\*\*/g,'')});
+      S.log.push({d:dk,ts:Date.now(),c:'life',t:'科学闯关 · Science',k:'中途退出',h:QB.hash('sm:'+key),ok:0,q:(SM[it.pi].name+' · '+(q.k==='mcq'?q.q:(op||q.parts[0]).ask)).slice(0,160),a:'（做错后退出）',r:(q.k==='mcq'?q.opts[q.ans]:(op?op.ans:q.parts[0].ans)).replace(/\*\*/g,'')});
       s.resume.i=SQ.i+1;}
     s.quits=(s.quits||0)+1;save();}}
-  const k=SQ&&SQ.kind;SQ=null;if(k==='t')toolOpen();else if(k==='d')home();else smOpen();});
+  const k=SQ&&SQ.kind;SQ=null;if(k==='t')toolOpen();else home();});
 $('smNext').addEventListener('click',e=>{if(e.target.closest('#smGo'))plGo(smCur());});
 $('smMap').addEventListener('click',e=>{const n=e.target.closest('.sm-n');if(!n)return;const i=+n.dataset.i,L=smRoad();if(L[i].t==='w')return;
   if(n.classList.contains('lock')){n.classList.remove('shake');void n.getBBox();n.classList.add('shake');return;}plGo(i);});
 $('toolTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){TOOLTAB=b.dataset.tab;toolDraw();}});
 $('toolBody').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b&&!b.disabled)toolPlay(+b.dataset.tool);});
 $('vSpQ').addEventListener('click',e=>{
-  if(e.target.closest('#smNextStop')){smOpen(true);const L=smRoad(),c=smCur();if(c<L.length&&L[c].t!=='w')setTimeout(()=>plGo(c),SMWALK!=null?1400:0);return;}
-  if(e.target.closest('#smToMap')){smOpen(true);return;}
+  if(e.target.closest('#smNextStop')){const L=smRoad(),c=smCur();SMWALK=null;SQ=null;if(c<L.length&&L[c].t!=='w')smStart(c);else home();return;}
+  if(e.target.closest('#smToMap')){SQ=null;home();return;}
   if(e.target.closest('#smHome')){const k=SQ&&SQ.kind;SQ=null;if(k==='t')toolOpen();else home();return;}
   if(e.target.closest('#smAgain')){home();return;}
   if(!SQ)return;const f=SQ.flow[SQ.fx];if(!f)return;
@@ -333,7 +336,7 @@ $('vSpQ').addEventListener('click',e=>{
 });
 
 /* ---------- home: the big Space Mission tile, the toolbox, tasks, my progress ---------- */
-HOOK.tile.sp=()=>smOpen();HOOK.tile.tool=toolOpen;HOOK.tile.me=()=>$('bStats').click();
+HOOK.tile.sp=()=>{const c=smCur(),L=smRoad();if(c<L.length&&L[c].t!=='w')smStart(c);else smOpen();};   /* v5.6: no map, straight into the next unit */HOOK.tile.tool=toolOpen;HOOK.tile.me=()=>$('bStats').click();
 HOOK.noWordTasks=true;
 HOOK.home.push(()=>{const L=smRoad(),c=smCur(),n=L[Math.min(c,L.length-1)],el=$('smNote');
   const done=SM.filter((p,i)=>smSt().st[i]&&!p.meteor).length,tot=SM.filter(p=>!p.meteor).length;
@@ -342,7 +345,7 @@ HOOK.home.push(()=>{const L=smRoad(),c=smCur(),n=L[Math.min(c,L.length-1)],el=$(
   const r=smRec(),tn=$('toolNote');if(tn)tn.textContent=r>=0?'⭐ 推荐：'+smCirc(r)+' '+TPL[r][1]:'';});
 HOOK.tasks.push(t=>{const L=smRoad(),c=smCur();if(c>=L.length&&!t.sp)return null;const n=L[Math.min(c,L.length-1)];
   return{k:'sp',name:'太空探险下一站 · '+smName(n)+(n.t==='s'?'（'+SM[n.i].qs.length+' 题）':''),done:!!t.sp};});
-HOOK.task.sp=()=>{const c=smCur(),L=smRoad();if(c<L.length)plGo(c);else smOpen();};
+HOOK.task.sp=()=>HOOK.tile.sp();
 HOOK.tasks.push(t=>{const r=smRec();if(r<0&&!t.tool)return null;return{k:'tool',name:'句式工具箱 · '+(r>=0?smCirc(r)+' '+TPL[r][1]:'练一个句式'),done:!!t.tool};});
 HOOK.task.tool=()=>{const r=smRec();if(r>=0)toolPlay(r);else toolOpen();};
 /* 错题重练 also takes the planet questions he got wrong */
@@ -354,7 +357,7 @@ HOOK.meExtra.push(()=>{const s=smSt();let el=$('smShelf');if(!el){el=document.cr
   const med=SM.map((p,i)=>s.st[i]?`<span class="sm-med"><b>${p.icon}</b><i>${esc(p.name)}</i><em>${'★'.repeat(s.st[i])}</em></span>`:'').join('');
   const tp=TPL.map((t,i)=>{const a=s.tpl[i];return a&&a[0]?`<span>${smCirc(i)} ${t[1]} · ${a[1]}/${a[0]}</span>`:'';}).join('');
   el.innerHTML=`<h3>星星勋章 · Space Mission</h3>${med?`<div class="sm-shelf">${med}</div>`:'<p class="muted">在太空探险里过关，勋章会摆在这里。</p>'}${tp?`<h3>句式 · 第一次选对 / 做过</h3><div class="sm-tps">${tp}</div>`:''}`;});
-window.__sp={SQ:()=>SQ,road:smRoad,cur:smCur,start:smStart,S:()=>S,st:smSt,step:smStep};   /* for the tests */
+window.__sp={open:smOpen,SQ:()=>SQ,road:smRoad,cur:smCur,start:smStart,S:()=>S,st:smSt,step:smStep};   /* for the tests */
 /* turning the iPad or phone: redraw the map for the new width */
 {let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(!$('vSp').hidden)smDraw();},250);});}
 
@@ -381,11 +384,11 @@ function plOpen(i){if(i==null)i=PLN;PLN=i;const L=smRoad(),n=L[i],p=SM[n.i],s=pl
   show('vPl');}
 $('plSteps').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b)return;const k=b.dataset.pl,n=smRoad()[PLN],p=SM[n.i];
   if(k==='act')PL_ACT[p.id].go();else if(k==='go')smStart(PLN);else startRound('tp:'+p.id);});
-$('plBack').addEventListener('click',()=>smOpen());
+$('plBack').addEventListener('click',()=>home());
 /* a round of one planet's textbook units */
 HOOK.round=(function(old){return function(mode){if(/^tp:/.test(mode)){const id=mode.slice(3);return QB.topicQs(PL_TOP[id]||[],5,k=>!(S.seen||[]).includes(QB.hash(k)));}return old?old(mode):null;};})(HOOK.round);
 HOOK.side=(function(old){return function(mode){if(/^tp:/.test(mode)){const id=mode.slice(3);plSt().pm[id]=1;save();return {task:'tp',back:()=>plOpen(),label:'回到星球 →',sub:' 这颗星的选择题做完了。'};}return old?old(mode):null;};})(HOOK.side);
-HOOK.quit=(function(old){return function(mode){if(/^tp:/.test(mode||'')&&PLN!=null){plOpen();return true;}return old?old(mode):null;};})(HOOK.quit);
+HOOK.quit=(function(old){return function(mode){if(/^tp:/.test(mode||'')){home();return true;}return old?old(mode):null;};})(HOOK.quit);
 /* the star card on the home page opens my stars (the My stars tile is gone) */
 {const bd=document.querySelector('#vHome .board');if(bd){bd.classList.add('sm-board');bd.setAttribute('role','button');bd.setAttribute('tabindex','0');bd.insertAdjacentHTML('beforeend','<span class="sm-board-go">点这里看我的星星 →</span>');
   bd.addEventListener('click',()=>HOOK.tile.me());bd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();HOOK.tile.me();}});}}

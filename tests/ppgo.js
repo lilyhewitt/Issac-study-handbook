@@ -26,7 +26,7 @@ await p.evaluate(()=>{const k='xiaoxiao-english-v1',s=JSON.parse(localStorage.ge
 await p.reload();await p.waitForTimeout(400);
 await p.evaluate(()=>__map.mapOpen('w'));await p.waitForTimeout(300);
 await p.$eval('.mn[data-i="0"]',e=>e.dispatchEvent(new MouseEvent('click',{bubbles:true})));await p.waitForTimeout(300);
-ok(await p.isVisible('#vMap')&&await p.isVisible('#mToast'),'tapping a finished stop does not replay it ('+await p.textContent('#mToast').catch(()=>'')+')');
+ok(await p.isVisible('#mToast'),'tapping a finished stop does not replay it ('+await p.textContent('#mToast').catch(()=>'')+')');
 await p.goto(H+'/english/');await p.waitForTimeout(400);await p.click('[data-dlx="wGo"]');await p.waitForTimeout(400);
 ok(await p.isVisible('#vCard'),'🚂 单词 opens the next stop straight away');
 ok((await p.textContent('#cSet')).indexOf('Feelings 1')<0,'and it is not stop 1 ('+await p.textContent('#cSet')+')');

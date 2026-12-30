@@ -8,7 +8,7 @@ function dlWeek(k){if(weekTop().length)dlRound('week',k);else if(S.misses.length
 function dlPlan(){const t=tkDay(),a=dlApp(),L=[];
   if(a==='sci'){
     const sp=HOOK.tasks.map(f=>f(t)).find(x=>x&&x.k==='sp');
-    L.push({k:'sp',name:'太空探险下一站'+(sp?' · '+sp.name.replace(/^[^·]*·\s*/,''):''),done:!!t.sp,go:()=>__sp.start(__sp.cur())});
+    L.push({k:'sp',name:'科学下一课'+(sp?' · '+sp.name.replace(/^[^·]*·\s*/,''):''),done:!!t.sp,go:()=>__sp.start(__sp.cur())});
     const due=dueWords().length,nx=WS.findIndex(w=>!S.sets[w.title]),learned=WL.some(w=>S.wd[w.w]);
     L.push({k:'d2',name:due?'问答卡复习（'+due+' 张）':learned?'问答卡复习':'学一组新问答卡',done:!!t.d2||!!t.words,go:()=>due?dlRound('review','d2'):learned?dlRound('wall','d2'):nx>=0?(DAILY.t='d2',startCards(nx)):dlRound('mix','d2')});
     L.push({k:'d3',name:'本周常错题',done:!!t.d3,go:()=>dlWeek('d3')});
@@ -16,12 +16,12 @@ function dlPlan(){const t=tkDay(),a=dlApp(),L=[];
     {const tp=window.__pl&&__pl.curTopic();L.push({k:'d5',name:'这个单元的选择题 5 题',done:!!t.d5,go:()=>tp?dlRound('tp:'+tp,'d5'):dlRound('mix','d5')});}}
   else if(a==='eng'){
     L.push({k:'ww',name:'写作工坊 1 篇',done:Object.values(wwSt().done).includes(dkey(new Date())),go:()=>window.__wwNext()});
-    L.push({k:'mnext',name:'单词铁路下一站'+(TR.w&&S.map&&S.map.w?' · 第 '+(curIdx('w')+1)+' 站':''),done:!!t.mnext,go:HOOK.task.mnext});
+    L.push({k:'mnext',name:'单词下一课'+(TR.w&&S.map&&S.map.w?' · 第 '+(curIdx('w')+1)+' 课':''),done:!!t.mnext,go:HOOK.task.mnext});
     {const g=window.__pp?__pp.ppProg():null;L.push({k:'d3',name:'介词词组'+(g&&g.gi>=0?'（这一组会了 '+g.done+' / '+g.n+'）':''),done:!!t.d3,go:()=>{DAILY.t='d3';__pp.ppGo();if(R&&!R.tk&&/^pp/.test(R.mode))R.tk='d3';}});}
     L.push({k:'d4',name:'语法 5 题',done:!!t.d4,go:()=>dlRound('gram','d4')});
     L.push({k:'d5',name:'本周常错题',done:!!t.d5,go:()=>dlWeek('d5')});}
   else{
-    L.push({k:'isl',name:'数学小岛下一站',done:!!t.isl,go:HOOK.task.isl});
+    L.push({k:'isl',name:'数学下一课',done:!!t.isl,go:HOOK.task.isl});
     L.push({k:'d2',name:'计算 5 题',done:!!t.d2,go:()=>dlRound('calc','d2')});
     L.push({k:'d3',name:'本周常错题',done:!!t.d3,go:()=>dlWeek('d3')});
     L.push({k:'bar',name:'线段图 1 题',done:!!t.bar,go:HOOK.task.bar||HOOK.tile.bar});

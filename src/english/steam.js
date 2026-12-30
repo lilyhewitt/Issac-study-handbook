@@ -17,7 +17,7 @@ function spRail(){if($('railW'))$('railW').textContent=mapNextName('w');
   if($('railP')){if(TR.p)$('railP').textContent=mapNextName('p');else $('tPP').hidden=true;}}
 HOOK.home.push(spGauge,spRail);
 /* v4.75: one tap on the whole railway card goes to today's stop: word cards first, then phrases once today's new words are done. */
-function railGo(){mapOpen('w');}   /* v5.1: phrases have their own Go (介词词组), no stops to pick */
+function railGo(){HOOK.task.mnext();}   /* v5.1: phrases have their own Go (介词词组), no stops to pick */
 {const rc=$('railCard');rc.classList.add('en-one');rc.setAttribute('role','button');rc.setAttribute('tabindex','0');
   rc.addEventListener('click',e=>{if(e.target.closest('.rail-t'))return;railGo();});rc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();railGo();}});
   rc.querySelector('.rail-txt').insertAdjacentHTML('beforeend','<span class="en-rail-sub">一点就出发：今天先单词卡，做完接介词词组</span>');}

@@ -34,3 +34,10 @@ body.v5 .app:has(#vHome:not([hidden])){max-width:60rem!important}body.v5 #vHome{
 body.v5 #vHome:not([hidden]){display:block!important}
 .dl-hb{display:inline-block;font-size:.85rem;color:var(--ink-2);margin-bottom:.2rem}.dl-snd{font-size:1.1rem;background:var(--surface);border:0;border-radius:.6rem;padding:.15rem .45rem;vertical-align:middle;cursor:pointer}
 #mTabs [data-k="p"]{display:none!important}
+/* v5.6 (Lily): no themes, no maps, no characters. The map pages only ever show a result card now. */
+body.v5 #vMap .m-top,body.v5 #vMap .m-next,body.v5 #vMap .m-board{display:none!important}
+body.v5 #vMap .m-res{position:static!important;inset:auto!important;background:none!important}
+body.v5 #vMap .m-res>*{margin:2rem auto!important;max-width:30rem}
+.sm-win>svg,.ww-say svg,.ww-say img,.ww-bot,[class*="ww-bot"],.sm-kid,.kid{display:none!important}
+#mrAgain{display:none!important}
+.ww-hi>svg,.ww-lock svg,.dc-say>svg,.ww-hero-art,.isl-kid{display:none!important}
