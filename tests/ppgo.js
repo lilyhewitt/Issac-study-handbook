@@ -30,5 +30,10 @@ ok(await p.isVisible('#mToast'),'tapping a finished stop does not replay it ('+a
 await p.goto(H+'/english/');await p.waitForTimeout(400);await p.click('[data-dlx="wGo"]');await p.waitForTimeout(400);
 ok(await p.isVisible('#vCard'),'🚂 单词 opens the next stop straight away');
 ok((await p.textContent('#cSet')).indexOf('Feelings 1')<0,'and it is not stop 1 ('+await p.textContent('#cSet')+')');
+// v5.8: a group started yesterday but not finished goes to the back; today starts a new one
+{const first=await p.textContent('#cSet');
+ await p.evaluate(()=>{const k='xiaoxiao-english-v1',s=JSON.parse(localStorage.getItem(k));for(const t in s.wSeen)s.wSeen[t]='2020-01-01';localStorage.setItem(k,JSON.stringify(s));});
+ await p.goto(H+'/english/');await p.waitForTimeout(400);await p.click('[data-dlx="wGo"]');await p.waitForTimeout(400);
+ const second=await p.textContent('#cSet');ok(first.split(' · ')[0]!==second.split(' · ')[0],'next day: a different group ('+first+' → '+second+')');}
 ok(errs.length===0,'no page errors '+errs.slice(0,2).join(' | '));
 await b.close();console.log(`   ${pass} passed, ${fail} failed`);process.exit(fail?1:0);})();

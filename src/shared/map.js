@@ -123,7 +123,7 @@ function mapToast(t){let el=$('mToast');if(!el){el=document.createElement('div')
 function mapOpen(k,quiet){mapSt();save();MAP.k=k&&TR[k]?k:'w';MAP.ctx=null;show('vMap');$('mRes').hidden=true;
   document.querySelectorAll('#mTabs [data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===MAP.k));
   $('mTabs').hidden=Object.keys(TR).length<2;mapDraw(false);}
-function mapStart(cx){MAP.ctx=cx;
+function mapStart(cx){MAP.ctx=cx;if(cx.k==='w'&&cx.t==='l'){if(!S.wSeen||typeof S.wSeen!=='object')S.wSeen={};const nm=TR.w.name(cx.i);if(!S.wSeen[nm]){S.wSeen[nm]=dkey(new Date());save();}}
   if(cx.t==='l'){TR[cx.k].start(cx.i);return;}
   if(cx.t==='r')startRound('mrv:'+cx.k+':'+cx.r);else startRound('mch:'+cx.k+':'+cx.c);}
 /* positions: wide screens get rows of 4 (3 sets + a review) with round turns; phones get one zigzag column */
@@ -207,4 +207,10 @@ window.__map={R:()=>R,MAP,WL:()=>WL,mapOpen,wOrd};   /* for the tests */
 
 /* a daily-task fallback: the next stop on the word map, straight into its questions */
 HOOK.fill.push(t=>{mapSt();const L=road('w'),i=curIdx('w');if(i>=L.length&&!t.mnext)return null;return {k:'mnext',name:'单词铁路下一站 · Next stop',done:!!t.mnext};});
-HOOK.task.mnext=()=>{mapSt();const L=road('w'),i=curIdx('w');if(i>=L.length)return mapOpen('w');MAP.k='w';const x=L[i];mapStart(x.t==='l'?{k:'w',t:'l',i:x.i,idx:i}:{k:'w',t:'r',r:x.r,idx:i});};
+/* v5.8 (Lily): a new day brings a new word group. If yesterday's group was started but not finished,
+   it moves to the back of the line (it comes round again later) and today starts a group he has not seen. */
+function wFresh(){if(!S.wSeen||typeof S.wSeen!=='object')S.wSeen={};const today=dkey(new Date()),L=road('w'),i=curIdx('w'),x=L[i];
+  if(!x||x.t!=='l')return;const nm=TR.w.name(x.i),seen=S.wSeen[nm];
+  if(seen&&seen!==today){const o=wOrd(),si=o[x.i],rest=o.slice(x.i+1).filter(j=>!S.wSeen[WS[j].title]||S.wSeen[WS[j].title]===today);
+    if(rest.length){o.splice(x.i,1);o.push(si);delete S.wSeen[nm];save();}}}
+HOOK.task.mnext=()=>{mapSt();wFresh();const L=road('w'),i=curIdx('w');if(i>=L.length)return mapOpen('w');MAP.k='w';const x=L[i];mapStart(x.t==='l'?{k:'w',t:'l',i:x.i,idx:i}:{k:'w',t:'r',r:x.r,idx:i});};
