@@ -25,17 +25,14 @@
   --good:#3FC27A;--good-bg:#173322;--miss:#FF6B6B;--miss-bg:#3A1D1D;--hl:#4A3F14;--shade:rgba(0,0,0,.4);--star:#FFC233;color-scheme:dark}
 @media (min-width:700px){html:has(body.v5){font-size:22px!important}}
 body{background:var(--bg)!important;background-image:none!important;color:var(--ink)}
-body *{text-shadow:none!important}
-.sp-frame,#vHome .board,#vHome #bStats,#vHome .rail,#vHome .tiles6 .tile,.m-next,.tiles6 .sm-hero,.tiles6 .ww-hero,.tiles6 .isl-hero{background-image:none!important;box-shadow:none!important}
+body *{text-shadow:none!important}#vHome .board,#vHome #bStats,#vHome .rail,#vHome .tiles6 .tile,.m-next,.tiles6 .sm-hero,.tiles6 .ww-hero,.tiles6 .isl-hero{background-image:none!important;box-shadow:none!important}
 /* old dark-world screens, made plain */
 .sm-view,.sm-hnote b{color:var(--ink)}
 .sm-bk,.sm-pill,.sm-btn.gh{background:var(--track);color:var(--ink)}
 .sm-map,.sm-done{background:var(--bg)}.sm-map .sm-en{fill:var(--ink)}
-.sm-sp.on,.sm-tp.sel{background:var(--acc-tint);border-color:var(--acc);box-shadow:none}
-.sm-tp,.sm-o,.sm-chip,.sm-ck,.sm-tcard,.sm-tabs button{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.sm-sp.on,.sm-tp.sel{background:var(--acc-tint);border-color:var(--acc);box-shadow:none}.sm-tp,.sm-o,.sm-chip,.sm-tcard,.sm-tabs button{background:var(--bg);color:var(--ink);border-color:var(--line)}
 .sm-tpl,.sm-score,.sm-tcard .s{background:var(--bg)}
-.sm-tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.sm-btn.ok,.sm-ck.on .box{background:var(--good);box-shadow:none}
+.sm-tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}.sm-btn.ok{background:var(--good);box-shadow:none}
 .sm-btn,.sm-go,.sm-hgo{box-shadow:none}
 .sm-t th{background:var(--surface)}.sm-t td.sm-c{background:var(--paper)}.sm-t td.sm-c:hover,.sm-ask .sm-w:hover,.sm-stem .sm-w:hover{background:var(--acc-tint)}
 .sm-t td.bad{background:var(--miss-bg)}
@@ -51,3 +48,6 @@ body *{text-shadow:none!important}
 .isl-done{background:var(--good-bg)}.isl-now svg{background:var(--surface)}
 .isl-card{box-shadow:none}.isl-go{background:var(--acc);box-shadow:none}
 .board,.tasks,.plink,.redo,.iconbtn,.tile.empty{box-shadow:none!important}
+/* v5.10 readability fixes */
+body.v5 .need b,body.v5 .need>span:first-child,body.v5 .need{color:inherit}
+body.v5 .need b:first-child{color:var(--acc)!important}

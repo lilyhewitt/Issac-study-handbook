@@ -109,5 +109,4 @@ function dgSvg(d,placed,spots,bad){const L=dgLay(d);let o=L.g;
     if(s.br)o+=`<path d="${s.br}" class="${s.lead?'dg-lead':'dg-br'} e"/>`;
     o+=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="7" class="dg-sp${bad===id?' bad':''}" data-s="${id}" role="button" aria-label="放在这里"/>`;});
   return`<svg viewBox="0 0 ${L.W} ${L.H}" class="dg" role="img" aria-label="diagram"><defs><marker id="dgAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arh"/></marker></defs>${o}</svg>`;}
-function dgKey(d,id){const s=dgLay(d).spot(id);return s?s.key:id;}
 window.__dg={lay:dgLay,dec:dgDecoys,svg:dgSvg};   /* for the tests */

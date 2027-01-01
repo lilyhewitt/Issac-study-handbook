@@ -150,7 +150,7 @@ def edition(app):
     # v5.0 plain look, last so it wins: white by day, black by night, one accent per app
     ACC = {'science': ('#7B4FE0', '#5A34B8', '#EFE9FD', '#A788FF', '#7B5CE0', '#241B3D'),
            'english': ('#2F6FED', '#1F4FB8', '#E6EEFD', '#6B97FF', '#4A74D8', '#18233D'),
-           'math':    ('#E8731C', '#B85410', '#FDEEDF', '#FF9A4D', '#D9772E', '#3A2614')}[app]
+           'math':    ('#E8731C', '#B85410', '#FDEEDF', '#E0701A', '#D9772E', '#3A2614')}[app]
     css = read('shared', 'plain.css')
     for k, v in zip(('__ACCNT__', '__ACCND__', '__ACCN__', '__ACCT__', '__ACCD__', '__ACC__'), (ACC[5], ACC[4], ACC[3], ACC[2], ACC[1], ACC[0])):
         css = css.replace(k, v)

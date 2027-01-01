@@ -705,25 +705,22 @@ body.v5 #vMap .m-res>*{margin:2rem auto!important;max-width:30rem}
   --brass:var(--acc);--brass-hi:var(--acc);--brass-lo:var(--line);--brass-dk:var(--line);--copper:var(--acc);--copper-dk:var(--acc-deep);--patina:var(--acc);--iron:var(--surface);--iron-dk:var(--track);--cream:var(--ink);
   --o-sun:var(--acc);--o-or:var(--acc);--o-ord:var(--acc-deep);--o-s2:var(--surface);--o-paper:var(--paper);--o-pink:var(--ink);
   color-scheme:light}
-@media (prefers-color-scheme: dark){:root:not(#_):not(#__):not([data-theme="light"]){--acc:#FF9A4D;--acc-deep:#D9772E;--acc-tint:#3A2614;
+@media (prefers-color-scheme: dark){:root:not(#_):not(#__):not([data-theme="light"]){--acc:#E0701A;--acc-deep:#D9772E;--acc-tint:#3A2614;
   --bg:#121212;--surface:#1E1E20;--paper:#18181A;--ink:#F2F2F2;--ink-2:#A3A6AC;--line:#34353A;--track:#2A2B30;
   --good:#3FC27A;--good-bg:#173322;--miss:#FF6B6B;--miss-bg:#3A1D1D;--hl:#4A3F14;--shade:rgba(0,0,0,.4);--star:#FFC233;color-scheme:dark}}
-:root:not(#_):not(#__)[data-theme="dark"]{--acc:#FF9A4D;--acc-deep:#D9772E;--acc-tint:#3A2614;
+:root:not(#_):not(#__)[data-theme="dark"]{--acc:#E0701A;--acc-deep:#D9772E;--acc-tint:#3A2614;
   --bg:#121212;--surface:#1E1E20;--paper:#18181A;--ink:#F2F2F2;--ink-2:#A3A6AC;--line:#34353A;--track:#2A2B30;
   --good:#3FC27A;--good-bg:#173322;--miss:#FF6B6B;--miss-bg:#3A1D1D;--hl:#4A3F14;--shade:rgba(0,0,0,.4);--star:#FFC233;color-scheme:dark}
 @media (min-width:700px){html:has(body.v5){font-size:22px!important}}
 body{background:var(--bg)!important;background-image:none!important;color:var(--ink)}
-body *{text-shadow:none!important}
-.sp-frame,#vHome .board,#vHome #bStats,#vHome .rail,#vHome .tiles6 .tile,.m-next,.tiles6 .sm-hero,.tiles6 .ww-hero,.tiles6 .isl-hero{background-image:none!important;box-shadow:none!important}
+body *{text-shadow:none!important}#vHome .board,#vHome #bStats,#vHome .rail,#vHome .tiles6 .tile,.m-next,.tiles6 .sm-hero,.tiles6 .ww-hero,.tiles6 .isl-hero{background-image:none!important;box-shadow:none!important}
 /* old dark-world screens, made plain */
 .sm-view,.sm-hnote b{color:var(--ink)}
 .sm-bk,.sm-pill,.sm-btn.gh{background:var(--track);color:var(--ink)}
 .sm-map,.sm-done{background:var(--bg)}.sm-map .sm-en{fill:var(--ink)}
-.sm-sp.on,.sm-tp.sel{background:var(--acc-tint);border-color:var(--acc);box-shadow:none}
-.sm-tp,.sm-o,.sm-chip,.sm-ck,.sm-tcard,.sm-tabs button{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.sm-sp.on,.sm-tp.sel{background:var(--acc-tint);border-color:var(--acc);box-shadow:none}.sm-tp,.sm-o,.sm-chip,.sm-tcard,.sm-tabs button{background:var(--bg);color:var(--ink);border-color:var(--line)}
 .sm-tpl,.sm-score,.sm-tcard .s{background:var(--bg)}
-.sm-tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.sm-btn.ok,.sm-ck.on .box{background:var(--good);box-shadow:none}
+.sm-tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}.sm-btn.ok{background:var(--good);box-shadow:none}
 .sm-btn,.sm-go,.sm-hgo{box-shadow:none}
 .sm-t th{background:var(--surface)}.sm-t td.sm-c{background:var(--paper)}.sm-t td.sm-c:hover,.sm-ask .sm-w:hover,.sm-stem .sm-w:hover{background:var(--acc-tint)}
 .sm-t td.bad{background:var(--miss-bg)}
@@ -739,6 +736,9 @@ body *{text-shadow:none!important}
 .isl-done{background:var(--good-bg)}.isl-now svg{background:var(--surface)}
 .isl-card{box-shadow:none}.isl-go{background:var(--acc);box-shadow:none}
 .board,.tasks,.plink,.redo,.iconbtn,.tile.empty{box-shadow:none!important}
+/* v5.10 readability fixes */
+body.v5 .need b,body.v5 .need>span:first-child,body.v5 .need{color:inherit}
+body.v5 .need b:first-child{color:var(--acc)!important}
 </style>
 <script>
 /* Records sync (GitHub copy only). The child's device pushes each app's records to a small Firebase database
@@ -1231,8 +1231,9 @@ const T={pv:'Place value · 数位',as:'Add & subtract · 加减',md:'Times & di
  cmp:'More & fewer · 比多比少',grp:'Groups · 分组',wtime:'Time problems · 时间应用题',wmon:'Money problems · 钱的应用题',mass:'Mass problems · 质量应用题',len:'Length problems · 长度应用题',ap:'Area & perimeter · 面积周长',btd:'Times & difference · 几倍和相差',bbs:'Bigger to smaller · 知道大的求小的',b3:'Three amounts · 三个量',bba:'Before & after · 前后变化',sense:'Does it make sense? · 说得通吗',
  p4n:'Ch1 Numbers to 100 000 · 第1章 十万以内的数',p4pat:'Ch1 Number patterns · 第1章 数的规律',p4r:'Ch1 Rounding · 第1章 四舍五入',p4f:'Ch2 Factors & multiples · 第2章 因数和倍数',
  p4m:'Ch3 Multiplication · 第3章 乘法',p4d:'Ch3 Division · 第3章 除法',p4t:'Ch4 Tables & line graphs · 第4章 表格和折线图',p4fr:'Ch5 Fractions (I) · 第5章 分数（一）',p4fr2:'Ch6 Fractions (II) · 第6章 分数（二）',
- p4a:'Ch7 Angles · 第7章 角',p4rs:'Ch8 Rectangles & squares · 第8章 长方形和正方形'};
-const CH=['十万以内的数','因数和倍数','整数四则','表格和折线图','分数（一）','分数（二）','角','长方形和正方形'];
+ p4a:'Ch7 Angles · 第7章 角',p4rs:'Ch8 Rectangles & squares · 第8章 长方形和正方形',
+ p4dc:'Ch9 Decimals · 第9章 小数',p4do:'Ch10 Decimal sums · 第10章 小数四则',p4sy:'Ch11 Symmetry · 第11章 对称'};
+const CH=['十万以内的数','因数和倍数','整数四则','表格和折线图','分数（一）','分数（二）','角','长方形和正方形','小数','小数四则','对称'];
 
 /* ================= CALCULATION ================= */
 G('calc',T.pv,1,.7,()=>{let s;do{s=S_(ri(1000,9999));}while(new Set(s).size<4||s.includes('0'));const n=+s,pos=ri(0,3),d=+s[pos],v=d*10**(3-pos),zpl=['千','百','十','个'][pos];
@@ -1533,6 +1534,78 @@ G('p4',T.p4rs,1,1,()=>{const sq=Math.random()<.4,a=ri(6,15),b=sq?a:ri(3,a-2),ask
 G('p4',T.p4rs,2,1,()=>{const t=pick([30,35,40,45,50,55,60,65]),x=90-t,px=20+130/Math.tan(t*Math.PI/180),lab=(r,an,tx)=>`<text x="${(20+r*Math.cos(an*Math.PI/180)).toFixed(1)}" y="${(154-r*Math.sin(an*Math.PI/180)).toFixed(1)}" text-anchor="middle" class="fg-l">${tx}</text>`;
   const fig=`<svg viewBox="0 0 300 172" role="img" aria-label="rectangle"><rect x="20" y="20" width="260" height="130" class="fg-ang"/><line x1="20" y1="150" x2="${px.toFixed(1)}" y2="20" class="fg-ang"/>`+lab(54,t/2,t+'°')+lab(54,(t+90)/2,'x')+RCN([10,290,290,10],[16,16,166,166],['A','B','C','D'])+'</svg>';
   return mk({fig,q:'ABCD is a rectangle. Find ∠x.',zh:'ABCD 是长方形。求 ∠x。',a:x+'°',d:[[(180-t)+'°','keyword','这里不是一条直线。D 是长方形的角，是 90°。'],[t+'°','who',`${t}° 是另一个角，题目问的是 x。`],[(90+t)+'°','calc','两个角合起来是 90°，要用减法。']],fill:{n:x,step:5,f:v=>v+'°'},ex:`长方形的每个角都是 90°：∠x = 90° − ${t}° = ${x}°。`});});
+
+
+/* ===== Ch9 Decimals · Ch10 four operations on decimals · Ch11 line symmetry (P4 semester 2) =====
+   all arithmetic is done in whole hundredths / thousandths, so no floating-point slips */
+const DX=(n,k)=>(n/10**k).toFixed(k);                       /* 347,2 -> "3.47" */
+const PLC=[['ones','个位'],['tenths','十分位'],['hundredths','百分位'],['thousandths','千分位']];
+G('p4',T.p4dc,1,1,()=>{const k=ri(2,3);let n;do{n=ri(10**k+1,10*10**k-1);}while(String(n).includes('0')||new Set(String(n)).size<String(n).length);
+  const s=DX(n,k),pos=ri(1,k),d=+String(n)[pos],v=DX(d*10**(k-pos),k).replace(/0+$/,'');
+  return mk({q:`In ${s}, what is the value of the digit ${d}?`,zh:`${s} 里的数字 ${d} 代表多少？`,a:v,
+    d:[[S_(d),'place','这是数字本身，要看它在哪一位。'],[DX(d,pos===1?2:pos-1),'place','往左/往右看错了一位。'],[DX(d,pos+1),'place','往右多数了一位。'],[S_(d*10),'place']],
+    ex:`${d} 在${PLC[pos][1]}（${PLC[pos][0]}），所以代表 ${v}。`});});
+G('p4',T.p4dc,1,1,()=>{const k=ri(1,3),den=10**k,num=k===1?ri(1,9):k===2?pick([ri(1,9),ri(11,99)]):pick([ri(1,9),ri(11,99),ri(101,999)]),a=DX(num,k);
+  const alt=[DX(num,k+1),DX(num,k+2),S_(num),DX(num,Math.max(0,k-1))].filter(x=>x!==DX(num,k));
+  return mk({q:`Write ${num}/${den} as a decimal.`,zh:`把 ${num}/${den} 写成小数。`,a,d:alt.map(x=>[x,'place','分母有几个 0，小数点后就有几位。']),
+    ex:`${den} 有 ${k} 个 0 → 小数点后 ${k} 位：${num}/${den} = ${a}。`});});
+const DF=[['0.5','1/2'],['0.25','1/4'],['0.75','3/4'],['0.2','1/5'],['0.4','2/5'],['0.6','3/5'],['0.8','4/5'],['0.05','1/20'],['0.125','1/8']];
+G('p4',T.p4dc,2,.8,()=>{const [d,f]=pick(DF.slice(0,7)),k=d.length-2,den=10**k,num=Math.round(+d*den);
+  return mk({q:`Express ${d} as a fraction in its simplest form.`,zh:`把 ${d} 写成最简分数。`,a:f,
+    d:[[`${num}/${den}`,'frac','对了一半：还要约分成最简。'],[`1/${num}`,'frac'],[`${num}/${den*10}`,'place'],[`${f.split('/')[1]}/${f.split('/')[0]}`,'frac','分子分母倒过来了。']],
+    ex:`${d} = ${num}/${den}，分子分母同时除以 ${num/ +f.split('/')[0]} → ${f}。`});});
+G('p4',T.p4dc,1,1,()=>{/* which is the greatest / smallest: same digits, different places — the classic 0.5 vs 0.45 trap */
+  const a=ri(1,9),b=ri(1,9),big=Math.random()<.5;let L=[DX(a*100+b*10,3),DX(a*10+b,3),DX(a*100+b,3),DX(b*100+a*10,3)].map(x=>x.replace(/0+$/,'').replace(/\.$/,''));
+  L=[...new Set(L)];if(L.length<4)L.push(DX(a*100+b*10+ri(1,9),3));
+  const sorted=L.slice().sort((x,y)=>+x-+y),ans=big?sorted[sorted.length-1]:sorted[0];
+  return mk({q:`Which is the ${big?'greatest':'smallest'}?`,zh:`哪个${big?'最大':'最小'}？`,a:ans,d:L.filter(x=>x!==ans).map(x=>[x,'place','不是看小数点后面有几位，要从十分位开始一位一位比。']),
+    ex:`从十分位比起，一样再比百分位：${sorted.join(' < ')}。${big?'最大':'最小'}的是 ${ans}。`});});
+G('p4',T.p4dc,2,1,()=>{const to=pick([0,1,2]),k=to+1;let n;do{n=ri(10**k+1,99*10**k);}while(n%10===0||n%100<10);const v=n/10**k,r=Math.round(n/10)/10**to;
+  const a=r.toFixed(to),down=(Math.floor(n/10)/10**to).toFixed(to),up=(Math.ceil(n/10)/10**to).toFixed(to),wrong=a===down?up:down;
+  const nm=['the nearest whole number','1 decimal place','2 decimal places'][to],zn=['最接近的整数','1 位小数','2 位小数'][to];
+  return mk({q:`Round ${DX(n,k)} to ${nm}.`,zh:`把 ${DX(n,k)} 四舍五入到${zn}。`,a,d:[[wrong,'round','看下一位：5 或以上进 1，4 或以下舍去。'],[DX(n,k),'round','还没四舍五入。'],[(Math.floor(n/100)/10**Math.max(0,to-1)).toFixed(Math.max(0,to-1)),'place','保留的位数不对。']],
+    ex:`看${['十分位','百分位','千分位'][to]}是 ${n%10}：${n%10>=5?'5 或以上，进 1':'4 或以下，舍去'} → ${a}。`});});
+G('p4',T.p4dc,1,.8,()=>{const k=ri(1,2),st=1,more=Math.random()<.5,n=ri(2*10**k+11,9*10**k),sd=DX(st,k),a=DX(more?n+st:n-st,k);
+  return mk({q:`What is ${sd} ${more?'more':'less'} than ${DX(n,k)}?`,zh:`比 ${DX(n,k)} ${more?'多':'少'} ${sd} 是多少？`,a,
+    d:[[DX(more?n-st:n+st,k),'keyword','more 是加，less 是减。'],[DX(more?n+st*10:n-st*10,k),'place','加在了错的数位上。'],[DX(more?n*10+st:n*10-st,k+1),'place','加在了下一位上。']],fill:{n,step:1,f:x=>DX(x,k)},
+    ex:`${DX(n,k)} ${more?'+':'−'} ${sd} = ${a}。`});});
+G('p4',T.p4do,1,1.2,()=>{let a,b;do{a=ri(120,899);b=ri(105,699);}while(!carry(a,b));const k=pick([1,2]),ad=Math.random()<.5;
+  if(ad)return mk({q:`${DX(a,2)} + ${DX(b,k)} = ___`,zh:'小数加法：小数点对齐。',a:DX(a+b*10**(2-k),2),d:[[DX(a+b,2),'place','小数点没对齐。'],[DX(noCarry(a,b*10**(2-k)),2),'calc','忘了进位。'],[DX(a+b*10**(2-k)+10,2),'calc']],fill:{n:a+b*10**(2-k),step:100,f:x=>DX(x,2)},
+    ex:`小数点对齐，从最右边加起：${DX(a,2)} + ${DX(b*10**(2-k),2)} = ${DX(a+b*10**(2-k),2)}。`});
+  const bb=b*10**(2-k),big=Math.max(a+bb,bb+150),sm=bb;let A=big;if(!borrow(A,sm))A+=7;
+  return mk({q:`${DX(A,2)} − ${DX(b,k)} = ___`,zh:'小数减法：小数点对齐。',a:DX(A-sm,2),d:[[DX(absDig(A,sm),2),'calc','不够减要借 1，不能大减小。'],[DX(A-sm+10,2),'calc','借了位忘了减 1。'],[DX(A-b,2),'place','小数点没对齐。']],fill:{n:A-sm,step:10,f:x=>DX(x,2)},
+    ex:`小数点对齐，不够减就借：${DX(A,2)} − ${DX(sm,2)} = ${DX(A-sm,2)}。`});});
+G('p4',T.p4do,1,1,()=>{const m=ri(3,9),k=pick([1,2]),n=k===1?ri(12,99):ri(102,999),p=n*m;
+  return mk({q:`${DX(n,k)} × ${m} = ___`,zh:'小数乘一位数。',a:DX(p,k),d:[[DX(p,k+1),'place','积的小数位数 = 原来的小数位数。'],[DX(p,k-1||0),'place'],[DX(mulNoCarry(n,m),k),'calc','忘了进位。']],fill:{n:p,step:k===1?10:100,f:x=>DX(x,k)},
+    ex:`先当整数算：${n} × ${m} = ${p}；${DX(n,k)} 有 ${k} 位小数，积也要 ${k} 位：${DX(p,k)}。`});});
+G('p4',T.p4do,2,1,()=>{const m=ri(2,9),k=2,q=ri(102,499),n=q*m;
+  return mk({q:`${DX(n,k)} ÷ ${m} = ___`,zh:'小数除以一位数。',a:DX(q,k),d:[[DX(q,k-1),'place','商的小数点要和被除数的小数点对齐。'],[DX(q,k+1),'place'],[DX(q+ (q%10<9?1:-1),k),'calc']],fill:{n:q,step:10,f:x=>DX(x,k)},
+    ex:`${m} × ${DX(q,k)} = ${DX(n,k)}，所以 ${DX(n,k)} ÷ ${m} = ${DX(q,k)}。`});});
+G('p4',T.p4do,2,1.2,()=>{const [nm,zn]=pick([['Mei Ling','美玲'],['Ahmad','阿末'],['Priya','普丽雅'],['Ben','本']]),m=ri(3,6),c=ri(125,895),tot=c*m,kind=ri(0,1);
+  if(kind)return mk({q:`${nm} bought ${m} storybooks. Each storybook cost $${DX(c,2)}. How much did ${nm} pay altogether?`,zh:`${zn}买了 ${m} 本故事书，每本 $${DX(c,2)}。一共付了多少钱？`,a:'$'+DX(tot,2),
+    d:[['$'+DX(c+m*100,2),'keyword','每本都一样贵，是乘法，不是加 '+m+'。'],['$'+DX(c,2),'step1'],['$'+DX(tot+100,2),'calc']],fill:{n:tot,step:10,f:x=>'$'+DX(x,2)},ex:`${m} 本 × $${DX(c,2)} = $${DX(tot,2)}。`});
+  return mk({q:`${nm} shared $${DX(tot,2)} equally among ${m} friends. How much did each friend get?`,zh:`${zn}把 $${DX(tot,2)} 平均分给 ${m} 个朋友。每人得多少？`,a:'$'+DX(c,2),
+    d:[['$'+DX(tot-m*100,2),'keyword','平均分是除法。'],['$'+DX(c,1),'place'],['$'+DX(tot,2),'step1']],ex:`平均分 → 除法：$${DX(tot,2)} ÷ ${m} = $${DX(c,2)}。`});});
+G('p4',T.p4do,2,1,()=>{const [mt,mz]=pick(MAT),L=ri(3,6)*100,a=ri(105,L/2-20),b=ri(35,L-a-40),left=L-a-b;
+  return mk({q:`A piece of ${mt} was ${L/100} m long. Siti cut off ${DX(a,2)} m and then another ${DX(b,2)} m. How much ${mt} was left?`,zh:`一条${mz}长 ${L/100} m。Siti 先剪下 ${DX(a,2)} m，又剪下 ${DX(b,2)} m。还剩多少？`,a:DX(left,2)+' m',
+    d:[[DX(L-a,2)+' m','step1','还有第二段也要减掉。'],[DX(a+b,2)+' m','who','这是剪掉的，题目问剩下的。'],[DX(L-a-b+100,2)+' m','calc','整米借位时多算了 1 m。']],fill:{n:left,step:10,f:x=>DX(x,2)+' m'},
+    ex:`剪掉的：${DX(a,2)} + ${DX(b,2)} = ${DX(a+b,2)} m；剩下：${L/100}.00 − ${DX(a+b,2)} = ${DX(left,2)} m。`});});
+/* symmetry: four labelled dashed lines on one shape, only one is a line of symmetry */
+const SYF=[
+ ['rectangle','长方形','<rect x="60" y="50" width="200" height="100" class="fg-ang"/>',[[160,35,160,165],[45,100,275,100]],[[55,45,265,155],[110,35,110,165],[45,72,275,72]]],
+ ['square','正方形','<rect x="90" y="30" width="140" height="140" class="fg-ang"/>',[[160,18,160,182],[78,18,242,182],[78,100,242,100]],[[125,18,125,182],[78,65,242,65],[115,18,205,182]]],
+ ['triangle','等腰三角形','<path d="M160 25L250 170H70Z" class="fg-ang"/>',[[160,12,160,182]],[[55,120,265,120],[120,12,120,182],[80,30,240,175]]],
+ ['heart','心形','<path d="M160 172C70 112 70 40 120 40C145 40 160 60 160 70C160 60 175 40 200 40C250 40 250 112 160 172Z" class="fg-ang"/>',[[160,22,160,186]],[[60,90,260,90],[125,22,125,186],[90,40,230,170]]],
+ ['arrow','箭头','<path d="M50 75H190V45L270 100L190 155V125H50Z" class="fg-ang"/>',[[38,100,282,100]],[[150,32,150,168],[38,80,282,80],[110,32,110,168]]]];
+G('p4',T.p4sy,1,1.2,()=>{const [en,zn,shape,good,bad]=pick(SYF),L=shuf([[pick(good),1]].concat(shuf(bad).slice(0,3).map(x=>[x,0]))),lt='ABCD';
+  const fig=`<svg viewBox="0 0 320 200" role="img" aria-label="${en} with four dashed lines">${shape}`+L.map(([[x1,y1,x2,y2]],i)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="fg-ax" style="stroke-dasharray:6 5;stroke-width:2"/><text x="${x2+(x2>=x1&&y2===y1?6:x2>x1?4:-4)}" y="${y2+(y2===y1?5:13)}" text-anchor="${x2>x1?'start':'middle'}" class="fg-l">${lt[i]}</text>`).join('')+'</svg>';
+  const k=L.findIndex(x=>x[1]);
+  return mk({fig,q:`Which dashed line is a line of symmetry of the ${en}?`,zh:`哪条虚线是这个${zn}的对称轴？`,a:'Line '+lt[k],az:lt[k]+' 线',
+    d:L.map((x,i)=>i===k?null:['Line '+lt[i],'sense','沿这条线对折，两边不能完全重合。',lt[i]+' 线']).filter(Boolean),
+    ex:`想象沿 ${lt[k]} 线对折：两边完全重合，所以 ${lt[k]} 线是对称轴。${en==='rectangle'?'长方形的对角线不是对称轴（正方形的才是）。':''}其他线对折后两边大小不一样。`});});
+G('p4',T.p4sy,1,1,()=>{const SYM='AHMTUVWY'.split(''),NO='FGJLNPRSZ'.split('');const a=pick(SYM),d=shuf(NO).slice(0,3);
+  const one=Math.random()<.5;if(one)return mk({q:'Which letter has a line of symmetry?',zh:'哪个字母有对称轴？',a,d:d.map(x=>[x,'sense','对折后两边不能重合。']),ex:`${a} 沿中间对折，两边能重合。${d.join('、')} 都不行。`});
+  const b=pick(NO),s=shuf(SYM).slice(0,3);return mk({q:'Which letter does NOT have a line of symmetry?',zh:'哪个字母没有对称轴？',a:b,d:s.map(x=>[x,'who','这个有对称轴。题目问的是“没有”的。']),ex:`${s.join('、')} 都能对折重合；${b} 怎么折都不重合。`});});
 
 /* ---------- the four kinds of bar-model problems from the end-of-year paper, in small steps with the model shown ---------- */
 function tws(k){return k===2?'twice':k+' times';}
@@ -1963,7 +2036,7 @@ function key(q){return (q.p||'')+'|'+q.q+(q.fig?'|'+hash(q.fig):'')+'|'+q.opts.s
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
 function make(c,l,fresh,ok2){let pool=GENS.filter(g=>g.c===c&&g.l===l);if(!pool.length)pool=GENS.filter(g=>g.c===c);let q;
   /* this week's chapters (QB.focus = [3,5] …; a plain number from an older save still works): 7 in 10 from them, the rest reviews earlier chapters */
-  const F0=W.QB&&W.QB.focus,F=Array.isArray(F0)?F0:F0?[F0]:[];if(c==='p4'&&F.length){const ch=g=>+((/^Ch(\d)/.exec(g.t)||[])[1]||0),top=Math.max(...F),cur=GENS.filter(g=>g.c==='p4'&&F.includes(ch(g))),prev=pool.filter(g=>ch(g)<top&&!F.includes(ch(g)));
+  const F0=W.QB&&W.QB.focus,F=Array.isArray(F0)?F0:F0?[F0]:[];if(c==='p4'&&F.length){const ch=g=>+((/^Ch(\d+)/.exec(g.t)||[])[1]||0),top=Math.max(...F),cur=GENS.filter(g=>g.c==='p4'&&F.includes(ch(g))),prev=pool.filter(g=>ch(g)<top&&!F.includes(ch(g)));
     /* the chosen chapters take turns evenly, however many question types each one has */
     if(cur.length){if(Math.random()<.7||!prev.length){const has=F.filter(f=>cur.some(g=>ch(g)===f)),f=has[Math.floor(Math.random()*has.length)],cf=cur.filter(g=>ch(g)===f),cl=cf.filter(g=>g.l===l);pool=cl.length?cl:cf;}else pool=prev;}}
   const one=()=>{const g=wpick(pool,x=>x.w);const x=g.f();(Array.isArray(x)?x:[x]).forEach(y=>{y.c=c;y.t=g.t;y.l=g.l;});return x;};
@@ -2349,7 +2422,6 @@ function dgSvg(d,placed,spots,bad){const L=dgLay(d);let o=L.g;
     if(s.br)o+=`<path d="${s.br}" class="${s.lead?'dg-lead':'dg-br'} e"/>`;
     o+=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="7" class="dg-sp${bad===id?' bad':''}" data-s="${id}" role="button" aria-label="放在这里"/>`;});
   return`<svg viewBox="0 0 ${L.W} ${L.H}" class="dg" role="img" aria-label="diagram"><defs><marker id="dgAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arh"/></marker></defs>${o}</svg>`;}
-function dgKey(d,id){const s=dgLay(d).spot(id);return s?s.key:id;}
 window.__dg={lay:dgLay,dec:dgDecoys,svg:dgSvg};   /* for the tests */
 
 const ISL_RING=['#FFB5C8','#B6A8FF','#8FE0C8','#FFD15C','#9FD8FF','#FFB98F'];

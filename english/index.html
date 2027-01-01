@@ -614,9 +614,7 @@ body{background:
   radial-gradient(circle at 85% 0%,rgba(217,168,69,.13),transparent 40%),
   radial-gradient(circle at 0% 100%,rgba(79,179,160,.10),transparent 45%),
   linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/36px 36px,
-  linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/36px 36px,var(--bg) fixed}
-/* brass frame + four rivets, one recipe for every panel */
-.sp-frame,#vHome .board,#vHome #bStats,#vHome .rail,#vHome .tiles6 .tile:not(.ww-hero):not(.rail-t),.m-next{
+  linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/36px 36px,var(--bg) fixed}/* brass frame + four rivets,#vHome .board,#vHome #bStats,#vHome .rail,#vHome .tiles6 .tile:not(.ww-hero):not(.rail-t),.m-next{
   border:3px solid var(--brass-lo);box-shadow:inset 0 0 0 2px rgba(246,217,138,.22),0 5px 0 #0a1418;
   background-image:radial-gradient(circle at 10px 10px,var(--brass-hi) 0 2px,var(--brass-lo) 3px 4.5px,transparent 5px),
     radial-gradient(circle at calc(100% - 10px) 10px,var(--brass-hi) 0 2px,var(--brass-lo) 3px 4.5px,transparent 5px),
@@ -800,17 +798,14 @@ body.v5 #vMap .m-res>*{margin:2rem auto!important;max-width:30rem}
   --good:#3FC27A;--good-bg:#173322;--miss:#FF6B6B;--miss-bg:#3A1D1D;--hl:#4A3F14;--shade:rgba(0,0,0,.4);--star:#FFC233;color-scheme:dark}
 @media (min-width:700px){html:has(body.v5){font-size:22px!important}}
 body{background:var(--bg)!important;background-image:none!important;color:var(--ink)}
-body *{text-shadow:none!important}
-.sp-frame,#vHome .board,#vHome #bStats,#vHome .rail,#vHome .tiles6 .tile,.m-next,.tiles6 .sm-hero,.tiles6 .ww-hero,.tiles6 .isl-hero{background-image:none!important;box-shadow:none!important}
+body *{text-shadow:none!important}#vHome .board,#vHome #bStats,#vHome .rail,#vHome .tiles6 .tile,.m-next,.tiles6 .sm-hero,.tiles6 .ww-hero,.tiles6 .isl-hero{background-image:none!important;box-shadow:none!important}
 /* old dark-world screens, made plain */
 .sm-view,.sm-hnote b{color:var(--ink)}
 .sm-bk,.sm-pill,.sm-btn.gh{background:var(--track);color:var(--ink)}
 .sm-map,.sm-done{background:var(--bg)}.sm-map .sm-en{fill:var(--ink)}
-.sm-sp.on,.sm-tp.sel{background:var(--acc-tint);border-color:var(--acc);box-shadow:none}
-.sm-tp,.sm-o,.sm-chip,.sm-ck,.sm-tcard,.sm-tabs button{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.sm-sp.on,.sm-tp.sel{background:var(--acc-tint);border-color:var(--acc);box-shadow:none}.sm-tp,.sm-o,.sm-chip,.sm-tcard,.sm-tabs button{background:var(--bg);color:var(--ink);border-color:var(--line)}
 .sm-tpl,.sm-score,.sm-tcard .s{background:var(--bg)}
-.sm-tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.sm-btn.ok,.sm-ck.on .box{background:var(--good);box-shadow:none}
+.sm-tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}.sm-btn.ok{background:var(--good);box-shadow:none}
 .sm-btn,.sm-go,.sm-hgo{box-shadow:none}
 .sm-t th{background:var(--surface)}.sm-t td.sm-c{background:var(--paper)}.sm-t td.sm-c:hover,.sm-ask .sm-w:hover,.sm-stem .sm-w:hover{background:var(--acc-tint)}
 .sm-t td.bad{background:var(--miss-bg)}
@@ -826,6 +821,9 @@ body *{text-shadow:none!important}
 .isl-done{background:var(--good-bg)}.isl-now svg{background:var(--surface)}
 .isl-card{box-shadow:none}.isl-go{background:var(--acc);box-shadow:none}
 .board,.tasks,.plink,.redo,.iconbtn,.tile.empty{box-shadow:none!important}
+/* v5.10 readability fixes */
+body.v5 .need b,body.v5 .need>span:first-child,body.v5 .need{color:inherit}
+body.v5 .need b:first-child{color:var(--acc)!important}
 </style>
 <script>
 /* Records sync (GitHub copy only). The child's device pushes each app's records to a small Firebase database
@@ -1591,6 +1589,21 @@ const DEM=[
 ['Look at ___ flowers in my hand. I picked them from the garden.',['these','this','that','those'],'在手里（近）、很多朵 → **these**。'],
 ['___ is my house over there, the one with the red roof.',['That','This','These','Those'],'over there 远处、一栋 → **That**。'],
 ];
+
+/* comparing: -er / -est, more / most, good-better-best (P4 grammar) */
+const CMPW=[['tall','taller','tallest'],['fast','faster','fastest'],['small','smaller','smallest'],['cold','colder','coldest'],['big','bigger','biggest'],['hot','hotter','hottest'],
+ ['heavy','heavier','heaviest'],['happy','happier','happiest'],['busy','busier','busiest'],['beautiful','more beautiful','most beautiful'],['difficult','more difficult','most difficult'],
+ ['expensive','more expensive','most expensive'],['good','better','best'],['bad','worse','worst']];
+const CMPS=[[1,'My brother is ___ than me.','tall'],[1,'A cheetah is ___ than a horse.','fast'],[1,'Today is ___ than yesterday. I need a jacket.','cold'],[1,'An elephant is ___ than a dog.','big'],
+ [1,'Of all the children in the class, Ravi is the ___.','tall'],[1,'This is the ___ day of the year so far. It is 35°C!','hot'],[1,'My bag is ___ than yours because it has more books.','heavy'],
+ [2,'This painting is ___ than the one in the hall.','beautiful'],[2,'Which is the ___ watch in the shop? I want to know the price.','expensive'],[2,'The second test was ___ than the first one. Many pupils could not finish it.','difficult'],
+ [2,'Mum feels much ___ today than yesterday. Her cold is gone.','good'],[2,'It was the ___ storm we had ever seen. Many trees fell down.','bad'],[2,'Sunday is the ___ day of the week for my parents.','busy'],
+ [1,'The mouse is the ___ animal in the story.','small'],[2,'My marks this term are ___ than last term, so I must work harder.','bad']];
+bank('gram','Comparing · 比较级和最高级',1,CMPS,x=>x[0],([l,q,w])=>{const [b,c,t]=CMPW.find(x=>x[0]===w),sup=/the ___/.test(q);
+  const a=sup?t:c,more=/^more /.test(c),irr=w==='good'||w==='bad';
+  const d=sup?[c,b,irr?(w==='good'?'goodest':'baddest'):more?b.replace(/e$/,'')+'est':'most '+t]:[t,b,irr?(w==='good'?'gooder':'badder'):more?b+'er':'more '+c];
+  return mk({q,zh:sup?'三个或更多里面“最……” → 最高级。':'两个比较、后面有 than → 比较级。',a,d,
+    ex:sup?`“the ___ of all / in the …” 是最高级 → **${t}**。`:`有 **than**，两个在比较 → **${c}**。${irr?`（${b} 是不规则的：${b} → ${c} → ${t}）`:more?`（长的词前面加 more）`:''}`});});
 G('gram','this · that · these · those',1,.5,()=>{const [q,o,ex]=pick(DEM);return mk({q,zh:'近还是远？一个还是很多？',a:o[0],d:o.slice(1),ex});});
 
 const PLUR=[['box',['boxes','boxs','boxies','boxses']],['baby',['babies','babys','babyes','babis']],['leaf',['leaves','leafs','leafes','leavs']],['child',['children','childs','childrens','childes']],['mouse',['mice','mouses','mices','mousies']],['tooth',['teeth','tooths','teeths','toothes']],['foot',['feet','foots','feets','footes']],['sheep',['sheep','sheeps','sheepes','sheepies']],['man',['men','mans','mens','manes']],['knife',['knives','knifes','knifs','knivs']],['story',['stories','storys','storyes','storeis']],['bus',['buses','buss','busies','bussies']],['toy',['toys','toies','toyes','toyses']],['potato',['potatoes','potatos','potatoies','potatoss']],['woman',['women','womans','womens','womanes']],['goose',['geese','gooses','geeses','goosies']],['city',['cities','citys','cityes','citis']],['watch',['watches','watchs','watchies','watchess']],['dish',['dishes','dishs','dishies','dishess']],['wolf',['wolves','wolfs','wolfes','wolvs']],['brush',['brushes','brushs','brushies','brushess']],['monkey',['monkeys','monkies','monkeyes','monkeis']]];

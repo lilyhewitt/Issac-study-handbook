@@ -10,10 +10,10 @@
 .lb-ex.next{border-color:var(--acc)}
 .lb-ex .ic{font-size:2.2rem;line-height:1}
 .lb-ex h3{margin:0;font:800 1.15rem var(--f-display)}
-.lb-ex .zh{color:#aab3ee;font-size:.92rem}
+.lb-ex .zh{color:var(--ink-2,#5b6170);font-size:.92rem}
 .lb-ex .need{font-size:.82rem;color:var(--ink-2);background:var(--bg);border-radius:0.625rem;padding:0.375rem 0.625rem;line-height:1.5}
 .lb-ex .need b{color:#ffd166}
-.lb-ex .unit{align-self:flex-start;font-size:.75rem;color:#aab3ee;border:1px solid var(--line);border-radius:0.5rem;padding:0 0.45rem}
+.lb-ex .unit{align-self:flex-start;font-size:.75rem;color:var(--ink-2,#5b6170);border:1px solid var(--line);border-radius:0.5rem;padding:0 0.45rem}
 .lb-ex .st{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;font-size:.85rem;padding-top:0.375rem}
 .lb-go{background:var(--acc);color:#fff;border-radius:0.75rem;padding:0.4rem 0.9rem;font-weight:800;box-shadow:0 4px 0 var(--acc-deep);white-space:nowrap}
 .lb-ok{color:#7ee2a8;font-weight:700}
@@ -27,7 +27,7 @@
 .lb-card h4{margin:0 0 0.5rem;font:800 1.05rem var(--f-display)}
 .lb-pic svg{width:100%;height:auto;display:block;border-radius:0.75rem}
 .lb-pt{font-weight:800;font-size:1.1rem;margin-top:0.625rem}
-.lb-pd{color:#aab3ee;font-size:.92rem;margin-top:0.125rem;line-height:1.5}
+.lb-pd{color:var(--ink-2,#5b6170);font-size:.92rem;margin-top:0.125rem;line-height:1.5}
 .lb-hd{display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.5rem}
 .lb-hd h4{margin:0}
 .lb-dots{display:flex;gap:0.375rem}
@@ -51,7 +51,7 @@
 .lb-opt.ok{background:var(--good-bg);border-color:var(--good)}
 .lb-opt.no{background:#6b2a2a;border-color:#ff7a6b}
 .lb-tbl{width:100%;border-collapse:separate;border-spacing:0 0.4rem;font-size:1rem}
-.lb-tbl th{color:#aab3ee;font-weight:500;text-align:left;font-size:.85rem;padding:0 0.5rem}
+.lb-tbl th{color:var(--ink-2,#5b6170);font-weight:500;text-align:left;font-size:.85rem;padding:0 0.5rem}
 .lb-tbl td{background:var(--bg);padding:0.45rem 0.6rem;vertical-align:middle}
 .lb-tbl td:first-child{border-radius:0.625rem 0 0 0.625rem}.lb-tbl td:last-child{border-radius:0 0.625rem 0.625rem 0}
 .lb-in{width:5.5rem;font:800 1.15rem var(--f-body);color:#ffd166;background:transparent;border:none;border-bottom:2px solid #ffd166;text-align:center;padding:0.2rem 0}
