@@ -2944,13 +2944,21 @@ const PP_KNOW=3;
 /* answers he got right before v5.1 count too: each step up the review ladder was a right answer */
 function ppOk(id){const x=(S.pp||{})[id];if(!x)return 0;return Math.max(x.ok||0,x.box||0);}
 function ppKnown(id){return ppOk(id)>=PP_KNOW;}
-function ppCur(){ppSt();return PPD.findIndex((g,i)=>PPL.some(p=>p.g===i&&!ppKnown(p.id)));}
+/* v5.9 (Lily): a new day brings a new phrase group too. Groups go in ppOrd order; a group practised on an earlier day
+   and still not known moves to the back (it comes round again), so each day starts a group he did not do yesterday. */
+function ppOrd(){if(!Array.isArray(S.ppOrd)||S.ppOrd.length!==PPD.length)S.ppOrd=PPD.map((g,i)=>i);return S.ppOrd;}
+function ppOpen(gi){return PPL.some(p=>p.g===gi&&!ppKnown(p.id));}
+function ppCur(){ppSt();const o=ppOrd(),j=o.findIndex(gi=>ppOpen(gi));return j<0?-1:o[j];}
+function ppFresh(){if(!S.ppSeen||typeof S.ppSeen!=='object')S.ppSeen={};const today=dkey(new Date()),o=ppOrd(),gi=ppCur();if(gi<0)return;
+  const seen=S.ppSeen[gi];if(seen&&seen!==today){const others=o.filter(g=>g!==gi&&ppOpen(g)&&(!S.ppSeen[g]||S.ppSeen[g]===today));
+    if(others.length){o.splice(o.indexOf(gi),1);o.push(gi);delete S.ppSeen[gi];save();}}}
+function ppMark(gi){if(!S.ppSeen||typeof S.ppSeen!=='object')S.ppSeen={};if(!S.ppSeen[gi]){S.ppSeen[gi]=dkey(new Date());save();}}
 function ppProg(){const gi=ppCur();if(gi<0)return{gi,done:PPL.length,n:PPL.length};const L=PPL.filter(p=>p.g===gi);return{gi,done:L.filter(p=>ppKnown(p.id)).length,n:L.length};}
 function ppGo(){ppSt();if(ppDue().length>=3)return startRound('ppreview');
-  const gi=ppCur();if(gi<0)return startRound('ppall');if(!S.ppg[PPD[gi].t])return ppCards(gi);startRound('ppgo:'+gi);}
+  ppFresh();const gi=ppCur();if(gi<0)return startRound('ppall');ppMark(gi);if(!S.ppg[PPD[gi].t])return ppCards(gi);startRound('ppgo:'+gi);}
 HOOK.round=(function(old){return function(mode){if(/^ppgo:\d+$/.test(mode)){const gi=+mode.slice(5);
-    let L=QB.shuf(PPL.filter(p=>p.g===gi&&!ppKnown(p.id)));const nx=PPL.filter(p=>p.g===gi+1&&!ppKnown(p.id));
-    if(L.length<4&&nx.length&&S.ppg[(PPD[gi+1]||{}).t])L=L.concat(QB.shuf(nx).slice(0,4-L.length));
+    let L=QB.shuf(PPL.filter(p=>p.g===gi&&!ppKnown(p.id)));const nx=[];
+    if(false)L=L.concat(QB.shuf(nx).slice(0,4-L.length));
     return L.slice(0,8).map(p=>ppOk(p.id)>=2?QB.PPX.sentence(p):QB.PPX.word(p));}
   return old?old(mode):undefined;};})(HOOK.round);
 HOOK.side=(function(old){return function(mode){if(/^ppgo:/.test(mode)||/^pplearn:/.test(mode)||mode==='ppreview'){const g=ppProg();

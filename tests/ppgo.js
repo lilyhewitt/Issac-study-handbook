@@ -35,5 +35,10 @@ ok((await p.textContent('#cSet')).indexOf('Feelings 1')<0,'and it is not stop 1 
  await p.evaluate(()=>{const k='xiaoxiao-english-v1',s=JSON.parse(localStorage.getItem(k));for(const t in s.wSeen)s.wSeen[t]='2020-01-01';localStorage.setItem(k,JSON.stringify(s));});
  await p.goto(H+'/english/');await p.waitForTimeout(400);await p.click('[data-dlx="wGo"]');await p.waitForTimeout(400);
  const second=await p.textContent('#cSet');ok(first.split(' · ')[0]!==second.split(' · ')[0],'next day: a different group ('+first+' → '+second+')');}
+// v5.9: phrases too: yesterday's group (not yet known) goes to the back
+{const g1=await p.evaluate(()=>__pp.ppCur());await p.evaluate(()=>{const k='xiaoxiao-english-v1',s=JSON.parse(localStorage.getItem(k));s.ppSeen=s.ppSeen||{};s.ppSeen[JSON.parse(localStorage.getItem('xx-last-g')||'null')]=0;localStorage.setItem(k,JSON.stringify(s));});
+ await p.evaluate(g=>{const k='xiaoxiao-english-v1',s=JSON.parse(localStorage.getItem(k));s.ppSeen={};s.ppSeen[g]='2020-01-01';localStorage.setItem(k,JSON.stringify(s));},g1);
+ await p.goto(H+'/english/');await p.waitForTimeout(400);await p.click('[data-dlx="tPP"]');await p.waitForTimeout(400);
+ const g2=await p.evaluate(()=>__pp.ppCur());ok(g2!==g1,'next day: a different phrase group ('+g1+' → '+g2+')');}
 ok(errs.length===0,'no page errors '+errs.slice(0,2).join(' | '));
 await b.close();console.log(`   ${pass} passed, ${fail} failed`);process.exit(fail?1:0);})();
